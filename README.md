@@ -58,6 +58,8 @@ Open a fresh Claude Code session at the **target project root**. Try a request t
 
 Expect a recommendation for `/ambition-fix`, not a test run or an edit. With no arguments or prior context, `/ambition` asks what you want to accomplish. You can ask in English or Chinese.
 
+**Optional:** Run `/ambition-setup` to identify what matters here, where verification is allowed and one gap worth closing. It inspects the project without running tests or writing files by default. Rerun after a major change, or skip it and use `/ambition` directly.
+
 If the command is missing, check the working directory, reopen the session, and look for disabled skills or a personal command with the same name. Claude Code decides when to invoke a skill in ordinary chat. Use the slash command to select it explicitly. See [how Claude Code discovers skills](https://code.claude.com/docs/en/skills).
 
 ## A pelican on a bicycle
@@ -113,6 +115,7 @@ After verified implementation, a light closeout stays silent unless something me
 
 | When you need to… | Use | What to expect |
 | --- | --- | --- |
+| Calibrate Ambition for a project | [`/ambition-setup`](skills/ambition-setup/SKILL.md) | Project constraints, verification entry points and unknowns, without installing tools |
 | Turn a rough idea into a prompt | [`/ambition-reframe`](skills/ambition-reframe/SKILL.md) | A copyable brief, without execution |
 | Understand an unfamiliar system | [`/ambition-discover`](skills/ambition-discover/SKILL.md) | A traced path, assumptions, and open questions |
 | Decide what to build first | [`/ambition-plan`](skills/ambition-plan/SKILL.md) | Testable slices, dependencies, and trade-offs |

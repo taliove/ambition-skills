@@ -24,6 +24,7 @@ For substantive work, invoke the owner **before project actions**. In its argume
 Invoke the linked command via Skill. If unavailable or unregistered, read its file and follow it directly. Never bypass a denial. Report missing files and how to restore them. Execute requested work rather than returning a command. Never route back to yourself.
 
 - Rewrite a request, teach prompting, or produce a prompt only → [/ambition-reframe](../ambition-reframe/SKILL.md)
+- Calibrate Ambition to project conventions and verification boundaries, only on request → [/ambition-setup](../ambition-setup/SKILL.md). Never a prerequisite.
 - Understand a system, interview the user, Grill an idea, or challenge assumptions → [/ambition-discover](../ambition-discover/SKILL.md). For interactive code explorers, trace here first, then render with design.
 - Compare architectures, plan parallel work, or split a brief into testable packages → [/ambition-plan](../ambition-plan/SKILL.md)
 - Build a product or feature, refactor locally without changing behavior, or own delivery end to end → [/ambition-build](../ambition-build/SKILL.md)

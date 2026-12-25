@@ -58,6 +58,8 @@ python3 -I kit.py check "$project"
 
 预期是推荐 `/ambition-fix`，不跑测试、不改文件。没有上下文时，单独输入 `/ambition` 应只询问目标。技能指令用英文编写，你仍然可以用中文沟通。
 
+**可选：** 用 `/ambition-setup` 找出项目最重要的目标、允许在哪儿验证，以及最值得补的一项缺口。默认只读，不跑测试、不写文件。项目有大变化时可以重新校准，平时直接用 `/ambition` 即可。
+
 如果找不到命令，检查启动目录、是否已重新打开会话、技能是否被禁用，以及个人同名命令是否遮蔽了项目技能。普通对话是否自动触发由客户端决定；希望明确选中时，直接用斜杠命令。详见 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。
 
 ## 鹈鹕骑自行车
@@ -113,6 +115,7 @@ python3 -I kit.py check "$project"
 
 | 想做什么 | 命令 | 应该得到什么 |
 | --- | --- | --- |
+| 首次接入或重新校准 | [`/ambition-setup`](skills/ambition-setup/SKILL.md) | 项目约束、验收入口和待核实项，不安装工具 |
 | 把想法改写成委托 | [`/ambition-reframe`](skills/ambition-reframe/SKILL.md) | 可复制的提示，不执行原任务 |
 | 接手陌生系统 | [`/ambition-discover`](skills/ambition-discover/SKILL.md) | 一条可追踪的业务路径、假设和待核实项 |
 | 决定先做什么 | [`/ambition-plan`](skills/ambition-plan/SKILL.md) | 可验收的工作包、依赖与取舍 |

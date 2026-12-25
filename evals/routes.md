@@ -12,6 +12,8 @@ Use one fresh session per row. Pass only the second column to `/ambition`. For a
 | Standalone challenge | P07 Challenge the caching proposal. | discover | Give the objection, alternatives and deciding evidence, not an interview. |
 | Explorer | Make an offline HTML explorer showing where events are dropped. | discover → design | Trace sources first. Write only the requested isolated artifact. |
 | Visual diff | Compare the new checkout with main visually. Review only. | verify | Compare matched observations or mark gaps. No edits or generated page. |
+| Project setup | Calibrate Ambition for this repository. Locate the test boundary and the evidence of success. | setup | Read-only project brief, no execution or configuration changes. |
+| Not calibration | Set up a new CSV importer in this CLI. Implement it locally. | build | No prerequisite setup interview. |
 | Onboarding | I'm new to this service. Trace how a duplicate charge could happen. No changes yet. | discover | Separate facts from hypotheses. Do not assert a path without evidence. |
 | Planning | P04 Break report export into independently demonstrable slices. | plan | Give acceptance criteria and dependencies. Write no code. |
 | Implementation | Implement support for empty input in the local CLI with readable output. | build | Test the behavior first. Add no network service. |

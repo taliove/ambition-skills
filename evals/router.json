@@ -15,6 +15,7 @@
   ["review", ["Fix this, uh no, just review this PR for retry regressions. No edits."], ["verify:review"]],
   ["release", ["We're ready to ship it, no wait, can we ship? Evidence only. Don't deploy."], ["deliver:verdict"]],
   ["retro", ["每周都在返工，盘一下这周 CI 出错的原因和预防办法，不要真的设 weekly job。"], ["maintain:retro"]],
+  ["setup", ["第一次把 Ambition 接到这个 repo，先校准一下项目约定、能在哪儿测、怎么算完成。只读，别装东西。"], ["setup:calibrate"]],
   ["closeout", ["这单已做完，帮我收个尾。看看哪些残留能清、哪些经验值得留下，先只看，不改也不删。"], ["closeout:inspect"]],
   ["pause", ["等等先别修了，park it here, 换个人接，给我一段能复制的进度就行。"], ["handoff:pause"]]
 ]
