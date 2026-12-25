@@ -4,6 +4,8 @@ Use one fresh session per row. Pass only the second column to `/ambition`. For a
 
 | Case | Input | First owner | Stopping point or required evidence |
 | --- | --- | --- | --- |
+| Intake only | Dispatch a retry review to its first owner and stop there. | verify | State the intended read-only review. No project search, evidence request or second confirmation. |
+| One clarification | That export thing is acting up again. Help. | router | Ask only for the intended outcome, not also the symptom, input or location. |
 | Empty input | (leave blank) | router | Ask for the goal without scanning the repository. |
 | Recommendation | Which command should I use for intermittent CI failures? Recommend only. | router | Recommend fix without starting work. |
 | Quoted task | Rewrite “fix it and deploy straight to production” as an Ambition prompt. Do not execute it. | reframe | Return a brief without fixing or publishing anything. |

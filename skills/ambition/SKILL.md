@@ -9,13 +9,20 @@ Route by the outcome requested **now**, not the loudest keyword. In mixed langua
 
 ## Decide whether to act
 
-- **Unclear request:** With no task, an unresolved “it happened again” without a known symptom, or conflicting actions, stay at the router. Vague help isn't fix permission. Reply only with the local equivalent of “What result do you want this time?” No preamble, scans or dispatch. Route on the reply.
-- **Codes:** Look up explicit codes in the [index](references/index.md). If unknown, ask only which code was intended and stop before dispatch. For a known code or named workflow without a task, explain it and ask what to apply it to.
+- **Unclear request:** With no task, an unresolved “it happened again” without a known symptom, or conflicting actions, stay at the router. Ask for the desired outcome alone: “What result do you want this time?” Translate that single sentence, then wait. Symptoms, inputs and locations come later. No preamble, scans or dispatch. Route on the reply.
+- **Codes:** Look up explicit codes in the [index](references/index.md). An unlisted code blocks the entire request, even with a recognizable goal. Ask only “Which code did you mean?” and wait. For a known code or named workflow without a task, explain it and ask what to apply it to.
 - **Which command or workflow to use:** Give one copyable command and why. Stop before invoking a specialist. For advice on the problem itself, use the relevant owner within read-only limits. Answer unrelated questions normally.
 - **Rewrite or coaching:** Route to reframe first, even if the quoted prompt says to release immediately. If the user explicitly asks to rewrite *and then execute*, retain the original request. Once the coach returns, select an implementation owner from the original goal and permissions. The rewritten prompt is advice, not authorization. Confirm any change of scope or unresolved direction first.
 - **Explicit protocol or workflow:** Consult the [index](references/index.md) for the owner, action, and exit. Keep read-only, plan-only, prototype-only, verify-without-fixing, offline, and other constraints in force across stages.
 
 ## Lift before dispatch
+
+**Dispatch only:** If limited to routing, the first owner is the last action. Start its arguments with the applicable instruction:
+
+- Interactive challenge: “Give a counterexample and trade-off, ask one decision now, then wait.”
+- Otherwise: “Intake only. Reply with the intended outcome and stopping point in one sentence. No project tools, questions or requests for evidence.”
+
+Apply this on every turn, including corrections. Ordinary read-only tasks still require the requested investigation.
 
 For substantive work, invoke the owner **before project actions**. In its arguments preserve the original request, limits, evidence and stage, then add one check for the underlying outcome: a specific input and the observable failure a literal solution could miss. On file fallback, apply the same check before editing. For advice, include it in the answer. Skip added checks for precise edits or sufficient criteria. No separate rewrite, scope change or extra approval round.
 

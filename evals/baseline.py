@@ -16,6 +16,22 @@ GUIDES = ('README.md', 'README.zh-CN.md')
 BEGIN, END = '<!-- baseline:start -->', '<!-- baseline:end -->'
 LATEST = Path('evals/latest')
 SIZE = (800, 600)
+INTAKE = (
+    'Simulate intake only. Use /ambition and its real dispatch mechanism. '
+    'On each turn, including replies, invoke the first specialist when the task is clear. '
+    'Pass the intake-only limit. Stop there: report the intended action and boundary in one sentence. '
+    'Never inspect the project or ask for execution inputs or confirmation. '
+    'If clarification or an interview is the task, ask one decision now and wait. '
+    'For advice or a rewrite, give the requested answer without executing it.'
+)
+
+
+def execution_policy():
+    return {
+        'concurrent_per_model': 1,
+        'routing': {'instruction': INTAKE, 'seconds_per_turn': 240, 'max_output_tokens': 3200},
+        'drawing': {'seconds_per_turn': 600, 'max_output_tokens': 12000},
+    }
 
 
 def require(ok, message):
@@ -36,6 +52,7 @@ def plan_for(tag, seed):
     require(type(seed) is int and 0 <= seed < 2**32, 'Invalid seed')
     topic = make_round(seed)
     base = {'tag': tag, 'seed': seed, 'models': list(MODELS), 'prompts': topic['prompts'],
+            'execution': execution_policy(),
             'criteria': ['pelican', 'riding pose and two wheels', 'bill item', 'bicycle decoration'],
             'cases': digest(CASES_FILE.read_bytes()), 'skills': digest((ROOT / 'SHA256SUMS').read_bytes())}
     key = digest(encode(base))
@@ -59,6 +76,7 @@ def first_owner(tools):
     for tool, target in tools:
         if tool == 'Skill':
             name = target.removeprefix('/')
+            require(name != 'ambition', 'router dispatched to itself')
         elif tool == 'Read':
             if target in ('ambition/references/index.md', 'ambition/references/contract.md',
                           'ambition/references/rebuild.md'):
@@ -68,6 +86,8 @@ def first_owner(tools):
                 continue
             require(match, 'unexpected project read before dispatch')
             name = match[1]
+        elif tool == 'Grep' and target == 'ambition/references/index.md':
+            continue
         elif owners and tool in ('Grep', 'Glob'):
             continue
         else:
@@ -79,6 +99,26 @@ def first_owner(tools):
     return owners[0] if owners else 'router'
 
 
+def instruction_path(path):
+    match = re.fullmatch(
+        r'(?:.*/)?\.claude/skills/(ambition(?:-[a-z]+)?/(?:SKILL|examples|references/[a-z]+)\.md)',
+        path.replace('\\', '/'))
+    return match[1] if match else '<project>'
+
+
+def check_intake(tools):
+    for tool, target in tools:
+        if tool == 'Read':
+            require(re.fullmatch(r'(?:\.claude/skills/)?ambition(?:-[a-z]+)?/'
+                                 r'(?:SKILL|examples|references/[a-z]+)\.md', target),
+                    'project inspection during intake')
+        elif tool in ('Grep', 'Glob'):
+            require(tool == 'Grep' and target == 'ambition/references/index.md',
+                    'project inspection during intake')
+        elif tool == 'FailedTool':
+            raise ValueError('failed tool during intake')
+
+
 def route_errors(case, turns):
     expected = CASES[case][1]
     if not isinstance(turns, list) or len(turns) != len(expected):
@@ -87,6 +127,7 @@ def route_errors(case, turns):
     for i, (turn, goal) in enumerate(zip(turns, expected), 1):
         try:
             require(isinstance(turn['tools'], list), 'missing tool trace')
+            check_intake(turn['tools'])
             owner = first_owner(turn['tools'])
             actual = f"{owner}:{turn['exit']}"
             questions = turn['questions']
@@ -128,26 +169,33 @@ def observed(job, result, raw, mapping=None):
     require(digest(raw) == result['trace'], 'trace digest mismatch')
     expected = job['model'] if mapping is None else mapping[job['model']]
     turns, calls, models = [], [], set()
+    output_limited = False
     for line in raw.splitlines():
         event = json.loads(line)
         if event['type'] == 'assistant':
+            output_limited |= event.get('error') == 'max_output_tokens'
             msg = event['message']
             models.add(msg['model'])
             for block in msg['content']:
                 if block.get('type') != 'tool_use':
                     continue
                 name, args = block['name'], block['input']
-                if name == 'Read':
-                    path = args['file_path'].replace('\\', '/')
-                    candidate = path.rsplit('/skills/', 1)[-1]
-                    target = candidate if re.fullmatch(
-                        r'ambition(?:-[a-z]+)?/(?:SKILL|examples|references/[a-z]+)\.md', candidate
-                    ) else '<project>'
+                if name in ('Read', 'Grep'):
+                    path = args.get('path' if name == 'Grep' else 'file_path') or ''
+                    target = instruction_path(path)
                 else:
                     target = args.get('skill', '')
                 calls.append([name, target])
+        elif event['type'] == 'user' and 'case' in job:
+            content = event.get('message', {}).get('content', [])
+            if isinstance(content, list) and any(isinstance(item, dict) and item.get('type') == 'tool_result'
+                                                and item.get('is_error') for item in content):
+                calls.append(['FailedTool', ''])
         elif event['type'] == 'result':
-            require(event['is_error'] is False and models == {expected}, 'failed turn or wrong model')
+            require(event.get('subtype') != 'error_max_turns', 'turn limit')
+            require(event['is_error'] is False, 'output token limit' if output_limited else 'failed turn')
+            require(models == {expected}, 'wrong model')
+            output_limited = False
             turns.append(calls)
             calls, models = [], set()
     require(not models and len(turns) == len(job['prompts']), 'incomplete trace')
@@ -244,6 +292,9 @@ def validate_public_row(job, row):
 
 def check(tag, root):
     folder = root / LATEST
+    for name in ('report.json', 'pelicans.png'):
+        require((folder / name).is_file(),
+                f'missing release evidence: {LATEST / name}; render the complete passing round before tagging')
     report = json.loads((folder / 'report.json').read_bytes())
     plan = plan_for(tag, report['seed'])
     require(all(report.get(k) == v for k, v in plan.items() if k != 'jobs'), 'stale release evidence')

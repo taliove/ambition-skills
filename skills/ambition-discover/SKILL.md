@@ -12,7 +12,7 @@ Read the [shared contract](../ambition/references/contract.md). Stay read-only. 
 Use this instead of a standalone interview or critique. Before each turn, including after a handoff, check what is settled and how many questions were asked.
 
 - Once the outcome, boundaries and a failure example are clear, summarize them in one sentence and stop. Don't ask about implementation details.
-- Otherwise, ask about the most consequential unresolved assumption and wait. Use up to three short sentences: counterexample, recommendation with cost, one question. Example: “Silent retries can charge twice. I'd delay confirmation until we know the result. Is that wait acceptable?”
+- Otherwise, ask about the most consequential unresolved assumption and wait. Use up to three short sentences: counterexample, recommendation with cost, one question. If two facts could vary independently, ask for just one, even if both fit in one sentence. Example: “Silent retries can charge twice. I'd delay confirmation until we know the result. Is that wait acceptable?”
 - Finish within **3 questions** unless the latest answer reveals a new material conflict. **Never exceed 5 per task**, counting follow-ups across skills. At the limit, name unresolved choices and their owners, then pause those branches. Answers grant no implementation permission.
 
 ## Other requests

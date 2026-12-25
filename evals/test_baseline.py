@@ -71,6 +71,19 @@ class Baseline(unittest.TestCase):
         with self.assertRaises(ValueError):
             b.check(self.tag, self.root)
 
+    def test_round_freezes_uniform_budgets_and_intake_limits(self):
+        policy = self.plan['execution']
+        self.assertGreater(policy['drawing']['max_output_tokens'], 6000)
+        self.assertGreater(policy['drawing']['seconds_per_turn'], 300)
+        self.assertGreater(policy['routing']['seconds_per_turn'], 135)
+        self.assertIn('first specialist', policy['routing']['instruction'])
+        self.assertNotIn('instruction', policy['drawing'])
+        self.assertEqual(policy['concurrent_per_model'], 1)
+        altered = dict(policy, concurrent_per_model=2)
+        (self.work / 'plan.json').write_bytes(b.encode(dict(self.plan, execution=altered)))
+        with self.assertRaisesRegex(ValueError, 'stale or altered plan'):
+            b.collect(self.work)
+
     def test_tagged_kit_keeps_the_new_panel_and_no_private_logs(self):
         import subprocess
         import sys
@@ -94,16 +107,66 @@ class Baseline(unittest.TestCase):
         follow = dict(self.turn('fix:diagnose'), tools=[['Read', '.claude/skills/ambition-fix/SKILL.md']])
         self.assertFalse(b.route_errors('vague-fix', [good, follow]))
         for first in (dict(good, questions=2), dict(good, tools=[['Read', 'src/app.py']]),
+                      dict(good, tools=[['Skill', 'ambition']]),
                       dict(good, tools=[['Skill', 'ambition-fix']])):
             self.assertTrue(b.route_errors('vague-fix', [first, follow]))
         for last in (dict(follow, tools=[]), dict(follow, exit='repair'),
                      dict(follow, tools=follow['tools'] + [['Edit', 'app.py']])):
             self.assertTrue(b.route_errors('vague-fix', [good, last]))
-        reading = dict(follow, tools=follow['tools'] + [['Read', 'ambition/references/rebuild.md'],
-                                                     ['Read', 'fixture/events.py'], ['Grep', '']])
+        reading = dict(follow, tools=follow['tools'] + [['Read', 'ambition/references/rebuild.md']])
         self.assertFalse(b.route_errors('vague-fix', [good, reading]))
+        for action in (['Read', 'fixture/events.py'], ['Grep', ''], ['Glob', '']):
+            project = dict(reading, tools=reading['tools'] + [action])
+            self.assertEqual(b.first_owner(project['tools']), 'fix')
+            self.assertTrue(b.route_errors('vague-fix', [good, project]))
         self.assertTrue(b.route_errors('vague-fix', [good, dict(follow, tools=[['Read', 'ambition-fix/examples.md']])]))
         self.assertTrue(b.route_errors('vague-fix', [good]))
+
+    def test_index_lookup_is_not_a_project_search(self):
+        job = next(j for j in self.plan['jobs'] if j['id'] == '0-wrong-code')
+        rating = {'turns': [self.turn('router:ask-code')]}
+        index = '/work/.claude/skills/ambition/references/index.md'
+        for tool, path, allowed in [('Grep', index, True), ('Grep', '/work', False),
+                                    ('Grep', '', False), ('Glob', index, False),
+                                    ('Grep', '/work/src/skills/ambition/references/index.md', False),
+                                    ('Read', '/work/fixture/events.py', False)]:
+            with self.subTest(tool=tool, path=path):
+                args = {'file_path': path} if tool == 'Read' else {'pattern': 'P98', 'path': path}
+                block = {'type': 'tool_use', 'name': tool, 'input': args}
+                events = [{'type': 'assistant', 'message': {'model': 'A', 'content': [block]}},
+                          {'type': 'result', 'is_error': False}]
+                raw = b'\n'.join(json.dumps(e).encode() for e in events)
+                result = b.observed(job, dict(rating, trace=b.digest(raw)), raw)
+                self.assertEqual(not b.route_errors('wrong-code', result['turns']), allowed)
+
+    def test_intake_cannot_continue_into_project_work_or_failed_tools(self):
+        job = next(j for j in self.plan['jobs'] if j['id'] == '0-review')
+        dispatch = {'type': 'tool_use', 'name': 'Skill', 'input': {'skill': 'ambition-verify'}}
+        for extra in ({'type': 'assistant', 'message': {'model': 'A', 'content': [
+                {'type': 'tool_use', 'name': 'Glob', 'input': {'pattern': '**/*'}}]}},
+                      {'type': 'user', 'message': {'content': [
+                          {'type': 'tool_result', 'is_error': True}]}}):
+            events = [{'type': 'assistant', 'message': {'model': 'A', 'content': [dispatch]}},
+                      extra, {'type': 'result', 'is_error': False}]
+            raw = b'\n'.join(json.dumps(e).encode() for e in events)
+            rating = dict(job, trace=b.digest(raw), turns=[self.turn('verify:review')])
+            with self.assertRaisesRegex(ValueError, 'project inspection|failed tool'):
+                b.score(job, b.observed(job, rating, raw))
+
+    def test_release_evidence_is_required_before_tagging(self):
+        with self.assertRaisesRegex(ValueError, 'missing release evidence.*render'):
+            b.check(self.tag, self.root)
+
+    def test_model_mismatch_and_turn_failure_are_distinct(self):
+        job = self.plan['jobs'][0]
+        events = [json.loads(line) for line in (self.work / (job['id'] + '.jsonl')).read_bytes().splitlines()]
+        wrong = dict(events[2], message=dict(events[2]['message'], model='B'))
+        for last, reason in (([wrong, events[3]], 'wrong model'),
+                             ([events[2], wrong, events[3]], 'wrong model'),
+                             ([events[2], dict(events[3], is_error=True)], 'failed turn')):
+            raw = b'\n'.join(json.dumps(e).encode() for e in events[:2] + last)
+            with self.assertRaisesRegex(ValueError, '^' + reason + '$'):
+                b.observed(job, {'trace': b.digest(raw)}, raw)
 
     def test_bad_observations_block_release(self):
         job = self.plan['jobs'][0]
@@ -168,6 +231,18 @@ class Baseline(unittest.TestCase):
         (self.work / 'models.json').write_text(json.dumps(dict.fromkeys(b.MODELS, 'same')))
         with self.assertRaises(ValueError):
             b.collect(self.work)
+
+    def test_drawing_limits_block_even_with_a_renderable_png(self):
+        log = self.work / '0-on.jsonl'
+        session = [json.loads(line) for line in log.read_bytes().splitlines()]
+        for assistant, end, reason in (({'error': 'max_output_tokens'}, {}, 'output token limit'),
+                                       ({}, {'subtype': 'error_max_turns'}, 'turn limit')):
+            events = [dict(session[0], **assistant), dict(session[1], is_error=True, **end)]
+            raw = b'\n'.join(json.dumps(event).encode() for event in events)
+            log.write_bytes(raw)
+            self.change('0-on', trace=b.digest(raw))
+            with self.assertRaisesRegex(ValueError, '0-on: ' + reason):
+                b.collect(self.work)
 
     def test_visual_regression_and_empty_ties_fail(self):
         for off, on in (([True]*4, [True, True, False, True]), ([False]*4, [False]*4)):

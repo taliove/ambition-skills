@@ -1,6 +1,6 @@
 # Protocol index
 
-**A** codes assign engineering responsibilities. **P** codes specify a step and where it ends. Accept `A1`, `P03`, or `A05 + P14`; leading zeros are optional. Keep the letters distinct. Ask which series a bare number belongs to if ambiguous. Clarify unlisted codes before acting. If given only a code, explain its purpose and ask what to apply it to.
+**A** codes assign engineering responsibilities. **P** codes specify a step and where it ends. Accept `A1`, `P03`, or `A05 + P14`; leading zeros are optional. Keep the letters distinct. Ask which series a bare number belongs to if ambiguous. An unlisted code has no owner. Stop at the router and ask for the intended code alone, even if the topic suggests a specialist. If given only a code, explain its purpose and ask what to apply it to.
 
 Find `ambition-` plus the owner in the third column via the [router's links](../SKILL.md), without restarting the router. For an explicit code, **perform only the work in that row**. Borrow the specialist's method without expanding the deliverable. For a rewrite, extract the method without executing it.
 
