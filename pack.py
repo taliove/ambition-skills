@@ -1,0 +1,49 @@
+"""Build a deterministic standalone bundle from an explicit allowlist."""
+import argparse
+import hashlib
+import sys
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+from kit import FILES, HERE, local_file, payload, source_file
+
+SUPPORT = ('README.md', 'kit.py', 'pack.py', 'test_kit.py', 'SHA256SUMS',
+           'evals/routes.md', 'evals/evals.json', 'evals/fixture/events.py')
+
+
+def checksums():
+    return ''.join(f'{hashlib.sha256(source_file(path).read_bytes()).hexdigest()}  '
+                   f'{path.as_posix()}\n' for path in FILES)
+
+
+def pack(destination):
+    docs = {name: local_file(HERE, Path(name)).read_bytes() for name in SUPPORT}
+    skills = {f'skills/{path.as_posix()}': data for path, data in payload().items()}
+    with ZipFile(destination, mode='x') as archive:
+        for name, data in sorted({**docs, **skills}.items()):
+            item = ZipInfo(f'ambition-kit/{name}')
+            item.create_system = 3
+            item.external_attr = 0o100644 << 16
+            archive.writestr(item, data, compress_type=ZIP_DEFLATED)
+    print(f'{hashlib.sha256(destination.read_bytes()).hexdigest()}  {destination}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    options = parser.add_mutually_exclusive_group(required=True)
+    options.add_argument('--checksums', action='store_true', help='print candidate SHA256SUMS')
+    options.add_argument('destination', type=Path, nargs='?')
+    args = parser.parse_args()
+    try:
+        if args.checksums:
+            print(checksums(), end='')
+        else:
+            pack(args.destination)
+    except (OSError, ValueError) as error:
+        print(f'打包失败：{error}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

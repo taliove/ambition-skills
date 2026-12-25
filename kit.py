@@ -1,0 +1,94 @@
+"""Offline, project-only distribution of the Ambition skill suite."""
+import argparse
+import hashlib
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PACKAGED = (HERE / 'skills').is_dir()
+SOURCE = HERE / 'skills' if PACKAGED else HERE.parent / '.claude/skills'
+COMMANDS = ('ambition', 'ambition-reframe', 'ambition-discover', 'ambition-plan',
+            'ambition-build', 'ambition-fix', 'ambition-design', 'ambition-optimize',
+            'ambition-verify', 'ambition-deliver', 'ambition-maintain', 'ambition-handoff')
+FILES = tuple(Path(name, 'SKILL.md') for name in COMMANDS) + (
+    Path('ambition/references/contract.md'), Path('ambition/references/index.md'),
+    Path('ambition/references/rebuild.md'), Path('ambition-reframe/examples.md'),
+)
+
+
+def parse_manifest(text):
+    rows = tuple(line.split('  ', 1) for line in text.splitlines())
+    if len(rows) != len(FILES) or any(len(row) != 2 for row in rows):
+        raise ValueError('校验清单不完整，请重新获取完整套件')
+    if any(not re.fullmatch('[0-9a-f]{64}', digest) for digest, _ in rows):
+        raise ValueError('校验值格式不正确')
+    hashes = {name: digest for digest, name in rows}
+    if set(hashes) != {path.as_posix() for path in FILES}:
+        raise ValueError('校验清单与套件不匹配')
+    return {path: hashes[path.as_posix()] for path in FILES}
+
+
+def local_file(base, relative):
+    path = base
+    for part in relative.parts:
+        path = path / part
+        if path.is_symlink() or getattr(path, 'is_junction', lambda: False)():
+            raise ValueError(f'拒绝链接路径：{path}')
+        if not path.exists():
+            continue
+        expected = path.is_file if path == base / relative else path.is_dir
+        if not expected():
+            raise ValueError(f'路径类型不符：{path}')
+    return path
+
+
+def source_file(rel):
+    base = HERE if PACKAGED else HERE.parent
+    return local_file(base, (SOURCE / rel).relative_to(base))
+
+
+def payload():
+    hashes = parse_manifest(local_file(HERE, Path('SHA256SUMS')).read_text('utf-8'))
+    contents = {rel: source_file(rel).read_bytes() for rel in hashes}
+    for rel, data in contents.items():
+        if hashlib.sha256(data).hexdigest() != hashes[rel]:
+            raise ValueError(f'源文件校验失败：{rel}')
+    return contents
+
+
+def distribute(project, install):
+    if not project.is_dir() or project == Path.home().resolve():
+        raise ValueError(f'需要现有项目根目录，不能为用户主目录：{project}')
+    root = Path('.claude/skills')
+    contents = payload()
+    targets = {local_file(project, root / rel): data for rel, data in contents.items()}
+    for target, data in targets.items():
+        if target.exists() and target.read_bytes() != data:
+            raise ValueError(f'内容不一致：{target}，请先比较并备份现有版本')
+    for target, data in targets.items():
+        if install and not target.exists():
+            local_file(project, target.relative_to(project))
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open('xb') as stream:
+                stream.write(data)
+        if target.read_bytes() != data:
+            raise ValueError(f'复核失败：{target}')
+    print(f'已核验 {len(COMMANDS)} 个技能，{len(contents)} 个文件：{project / root}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('install', 'check'))
+    parser.add_argument('project', type=Path, help='现有项目根目录')
+    args = parser.parse_args()
+    try:
+        distribute(args.project.resolve(), args.action == 'install')
+    except (OSError, ValueError) as error:
+        print(f'未完成：{error}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

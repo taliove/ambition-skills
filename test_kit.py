@@ -1,0 +1,130 @@
+"""Exercise the public project skill surface, not model keyword matching."""
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SKILLS = ROOT / 'skills' if (ROOT / 'skills').is_dir() else ROOT.parent / '.claude/skills'
+ENTRY = SKILLS / 'ambition/SKILL.md'
+
+
+class Navigation(unittest.TestCase):
+    def test_protocols_resolve_offline(self):
+        pending = [ENTRY]
+        seen = set()
+        while pending:
+            path = pending.pop().resolve()
+            if path in seen:
+                continue
+            self.assertTrue(path.is_relative_to(SKILLS.resolve()))
+            self.assertTrue(path.is_file(), f'missing reference: {path}')
+            seen.add(path)
+            pending.extend(path.parent / link for link in re.findall(
+                r'\]\(([^)]+\.md)\)', path.read_text('utf-8')))
+        index = (ENTRY.parent / 'references/index.md').read_text('utf-8')
+        codes = re.findall(r'^\| ([AP]\d\d) \|', index, re.M)
+        expected = [f'{letter}{n:02}' for letter, size in [('A', 18), ('P', 32)]
+                    for n in range(1, size + 1)]
+        self.assertCountEqual(expected, codes)
+        for line in index.splitlines():
+            if re.match(r'^\| [AP]\d\d \|', line):
+                target = line.split('|')[3].strip()
+                self.assertIn(SKILLS / f'ambition-{target}/SKILL.md', seen)
+
+    def test_router_reaches_all_public_skills(self):
+        self.assertTrue(ENTRY.is_file(), 'missing /ambition')
+        routes = set(re.findall(r'\[/(ambition-[a-z-]+)\]\(\.\./\1/SKILL.md\)', ENTRY.read_text('utf-8')))
+        self.assertIn('ambition-reframe', routes)
+        self.assertEqual(routes, {p.parent.name for p in SKILLS.glob('ambition-*/SKILL.md')})
+        for name in routes | {'ambition'}:
+            text = (SKILLS / name / 'SKILL.md').read_text('utf-8')
+            header, body = text.removeprefix('---\n').split('\n---\n', 1)
+            self.assertIn(f'name: {name}', header.splitlines())
+            self.assertRegex(header, r'(?m)^description: \S.+')
+            self.assertNotIn('disable-model-invocation: true', header)
+            self.assertTrue(body.strip())
+
+
+class Distribution(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.target = Path(folder.name) / '项目 with spaces'
+        self.target.mkdir()
+        self.root = self.target / '.claude/skills'
+
+    def cli(self, action, success=True):
+        result = subprocess.run([sys.executable, '-B', ROOT / 'kit.py', action, self.target],
+                                capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0 if success else 1, result.stderr)
+        return result.stdout if success else result.stderr
+
+    def test_manifest_rejects_incomplete_or_unrelated_entries(self):
+        from kit import parse_manifest
+        valid = (ROOT / 'SHA256SUMS').read_text('utf-8')
+        row = valid.splitlines()[0]
+        changed = valid.replace('ambition/SKILL.md', '../notes.md')
+        duplicate = valid.replace('ambition-reframe/SKILL.md', 'ambition/SKILL.md')
+        for raw in ('', row, valid + row, changed, duplicate, '!' + valid[1:],
+                    valid.replace('ambition/SKILL.md', 'ambition/local-notes.md')):
+            with self.subTest(suffix=raw[-25:]), self.assertRaises(ValueError):
+                parse_manifest(raw)
+
+    def test_redirected_project_skills_are_refused(self):
+        outside = self.target.parent / 'shared'
+        outside.mkdir()
+        (self.target / '.claude').symlink_to(outside, target_is_directory=True)
+        self.cli('install', False)
+        self.assertEqual([], list(outside.iterdir()))
+
+    def test_collision_stops_before_any_write(self):
+        other = self.root / 'ambition-verify/SKILL.md'
+        other.parent.mkdir(parents=True)
+        other.write_text('team version', 'utf-8')
+        self.cli('install', False)
+        self.assertEqual('team version', other.read_text('utf-8'))
+        self.assertEqual([other], list(self.root.rglob('*.md')))
+
+    def test_checksums_are_reproducible(self):
+        printed = subprocess.check_output([sys.executable, '-B', ROOT / 'pack.py', '--checksums'])
+        self.assertEqual(printed.decode().splitlines(), (ROOT / 'SHA256SUMS').read_text().splitlines())
+
+    def test_check_is_read_only(self):
+        self.cli('check', False)
+        self.assertFalse((self.target / '.claude').exists())
+        self.cli('install')
+        local = self.root / 'ambition/SKILL.md'
+        local.write_text('team edit', 'utf-8')
+        self.cli('check', False)
+        self.assertEqual('team edit', local.read_text('utf-8'))
+
+    def test_team_archive_roundtrip(self):
+        import zipfile
+        archive = self.target / 'kit.zip'
+        dest = self.target / 'offline'
+        subprocess.run([sys.executable, '-B', ROOT / 'pack.py', archive], check=True)
+        with zipfile.ZipFile(archive) as bundle:
+            self.assertTrue(all(name.startswith('ambition-kit/') for name in bundle.namelist()))
+            bundle.extractall(dest)
+        standalone = dest / 'ambition-kit/kit.py'
+        subprocess.run([sys.executable, standalone, 'install', self.target], check=True)
+        self.cli('check')
+        (standalone.parent / 'skills/ambition/SKILL.md').write_text('changed', 'utf-8')
+        result = subprocess.run([sys.executable, standalone, 'check', self.target],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('源文件校验失败', result.stderr)
+
+    def test_install_and_check(self):
+        self.cli('install')
+        self.cli('install')
+        self.cli('check')
+        for file in SKILLS.glob('ambition*/**/*.md'):
+            self.assertEqual(file.read_bytes(), (self.root / file.relative_to(SKILLS)).read_bytes())
+
+
+if __name__ == '__main__':
+    unittest.main()
