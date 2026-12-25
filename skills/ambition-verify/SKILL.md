@@ -5,6 +5,8 @@ description: Review a change independently, compare visual diffs, check regressi
 
 # Write the failure criteria first
 
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
+
 Read the [shared contract](../ambition/references/contract.md) first. Review and acceptance are read-only by default; do not change the implementation while verifying. Change test infrastructure only when asked to add self-tests; fix the product only when asked to both fix and verify.
 
 1. Derive expectations and counterexamples from requirements, contracts and tests before reading the diff or author's conclusions. Check results, permissions, state, errors and resource release. Pin baseline and candidate versions; if no diff is supplied, seek comparable artifacts rather than inferring changes. For a visual diff, replay the same input, viewport, theme and state on both. Pair real captures with behavior changes and retest steps. Mark missing or incomparable evidence unverified. Only if a review page is requested, have [design](../ambition-design/SKILL.md) present the evidence in isolation; keep the verdict here.

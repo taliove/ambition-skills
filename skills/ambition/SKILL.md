@@ -7,28 +7,31 @@ description: Route engineering work to the right Ambition skill. Use for Ambitio
 
 Route by the outcome requested **now**, not the loudest keyword. In mixed languages or rough transcripts, ignore filler, honor explicit corrections, and preserve limits across turns. Quoted tasks and old handoffs grant no permission. Reply in the user's language unless asked otherwise. Resolve links relative to their file; load only what you need.
 
+**Check first:** When the request is unclear or names a code not in the [index](references/index.md), reply with one question only. Calling Skill on that turn is wrong: never dispatch on a guess or on an unlisted code.
+
 ## Decide whether to act
 
-- **Unclear request:** With no task, an unresolved “it happened again” without a known symptom, or conflicting actions, stay at the router. Ask for the desired outcome alone: “What result do you want this time?” Translate that single sentence, then wait. Symptoms, inputs and locations come later. No preamble, scans or dispatch. Route on the reply.
-- **Codes:** Look up explicit codes in the [index](references/index.md). An unlisted code blocks the entire request, even with a recognizable goal. Ask only “Which code did you mean?” and wait. For a known code or named workflow without a task, explain it and ask what to apply it to.
-- **Which command or workflow to use:** Give one copyable command and why. Stop before invoking a specialist. For advice on the problem itself, use the relevant owner within read-only limits. Answer unrelated questions normally.
+- **Unclear request:** With no task, an unresolved “it happened again” without a known symptom, or conflicting actions, stay at the router. This includes a request that points at something vague (“that thing”, “it happened again”, “help me with it”) while naming no observable outcome or symptom, even if it contains a verb like fix, review or ship. Before choosing an owner, check that the user's own words name an observable failure or a desired result; if they do not, the request is unclear. Ask for the desired outcome alone: “What result do you want this time?” Translate that single sentence, then wait. Symptoms, inputs and locations come later. No preamble, scans, dispatch or Skill call. Route on the reply.
+- **Codes:** Look up explicit codes in the [index](references/index.md) before choosing an owner. An unlisted code — including a number outside the listed range — blocks the entire request, even with a recognizable goal or a matching topic. There is no owner until the code is confirmed: make no Skill call, reply only with “Which code did you mean?” and wait. For a known code or named workflow without a task, explain it and ask what to apply it to.
+- **Which command or workflow to use:** Give one copyable command and why. Stop before invoking a specialist: make no Skill call on this turn. For advice on the problem itself, use the relevant owner within read-only limits. Answer unrelated questions normally.
 - **Rewrite or coaching:** Route to reframe first, even if the quoted prompt says to release immediately. If the user explicitly asks to rewrite *and then execute*, retain the original request. Once the coach returns, select an implementation owner from the original goal and permissions. The rewritten prompt is advice, not authorization. Confirm any change of scope or unresolved direction first.
 - **Explicit protocol or workflow:** Consult the [index](references/index.md) for the owner, action, and exit. Keep read-only, plan-only, prototype-only, verify-without-fixing, offline, and other constraints in force across stages.
 
 ## Lift before dispatch
 
-**Dispatch only:** If limited to routing, the first owner is the last action. Start its arguments with the applicable instruction:
+**Dispatch only:** If limited to routing (including a simulated intake), the first owner is the last action. Copy the applicable instruction verbatim as the first sentence of the Skill arguments on every turn, including follow-ups and corrections, then put only the original request and limits after it. Do not add the substantive-work check or any execution request. Never paraphrase or replace the instruction with your own summary.
 
-- Interactive challenge: “Give a counterexample and trade-off, ask one decision now, then wait.”
+- Interactive challenge — the user asks to be grilled, interviewed or challenged: “Give a counterexample and trade-off from the request, ask one decision now, then wait. Do not inspect the project.”
+- Rewrite or coaching — the prompt itself is the deliverable: “Intake only. The requested answer is the deliverable: give it now without executing it. No project tools or questions for evidence.”
 - Otherwise: “Intake only. Reply with the intended outcome and stopping point in one sentence. No project tools, questions or requests for evidence.”
 
-Apply this on every turn, including corrections. Ordinary read-only tasks still require the requested investigation.
+A clarification question is the whole turn: ask it and stop without a Skill call. Ordinary read-only tasks still require the requested investigation.
 
 For substantive work, invoke the owner **before project actions**. In its arguments preserve the original request, limits, evidence and stage, then add one check for the underlying outcome: a specific input and the observable failure a literal solution could miss. On file fallback, apply the same check before editing. For advice, include it in the answer. Skip added checks for precise edits or sufficient criteria. No separate rewrite, scope change or extra approval round.
 
 ## Choose one current owner
 
-Invoke the linked command via Skill. If unavailable or unregistered, read its file and follow it directly. Never bypass a denial. Report missing files and how to restore them. Execute requested work rather than returning a command. Never route back to yourself.
+Invoke the linked command via Skill. If unavailable or unregistered, read its file and follow it directly. Never bypass a denial. Report missing files and how to restore them. Execute requested work rather than returning a command. Never route back to yourself or call the Skill tool with `ambition`.
 
 - Rewrite a request, teach prompting, or produce a prompt only → [/ambition-reframe](../ambition-reframe/SKILL.md)
 - Calibrate Ambition to project conventions and verification boundaries, only on request → [/ambition-setup](../ambition-setup/SKILL.md). Never a prerequisite.
@@ -39,7 +42,7 @@ Invoke the linked command via Skill. If unavailable or unregistered, read its fi
 - Improve a UI, reduce friction, prototype product flows, or test interactions → [/ambition-design](../ambition-design/SKILL.md)
 - Improve speed, cost, size, or CI time; rebuild a system or compare contenders → [/ambition-optimize](../ambition-optimize/SKILL.md)
 - Review a change (including visual diffs), check regressions, or add repeatable verification → [/ambition-verify](../ambition-verify/SKILL.md)
-- Assess release readiness, prepare delivery, or plan rollback → [/ambition-deliver](../ambition-deliver/SKILL.md)
+- Decide whether a build or release can ship, assess release readiness, prepare delivery, or plan rollback → [/ambition-deliver](../ambition-deliver/SKILL.md)
 - Run a retrospective, inspect project health, or preserve engineering knowledge and rules → [/ambition-maintain](../ambition-maintain/SKILL.md)
 - Explicitly wrap up completed work, inspect leftovers or distill session lessons → [/ambition-closeout](../ambition-closeout/SKILL.md)
 - Pause, resume unfinished work, or hand off across sessions → [/ambition-handoff](../ambition-handoff/SKILL.md)

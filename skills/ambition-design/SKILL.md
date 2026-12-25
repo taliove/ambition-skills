@@ -5,6 +5,8 @@ description: Review or improve a UI, compare isolated prototypes, test accessibi
 
 # Let the same user finish the same task
 
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
+
 Read the [shared contract](../ambition/references/contract.md) and project visual guidelines. Reuse existing tokens and components.
 
 **Explicitly requested interactive explainer or review page:** Ground it in a source trace or matched comparison. Build one isolated offline HTML artifact, not competing prototypes. Let the reader change an input or switch versions, see what changed and trace why to source. Label observations, simulation assumptions and unknowns separately. Verify controls and outputs using steps 3–4, then stop. Leave the product untouched.

@@ -5,6 +5,8 @@ description: Diagnose regressions, flaky tests, failing CI, duplicate submission
 
 # Reproduce the failure before fixing it
 
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
+
 Read the [shared contract](../ambition/references/contract.md) first. Confirm the expected contract and impact, and keep a redacted excerpt of the failing sample, version, conditions, and original error. For production incidents, do only authorized read-only analysis, give isolated reproduction and mitigation advice, and never operate on production directly.
 
 1. Work backward from the error the user sees to the first boundary that deviated from expectations. Reproduce with the same input, state two distinguishable explanations, and change one variable for a controlled comparison. If you cannot reproduce, narrow the conditions, report what you ruled out and the next signal you can collect, and do not change code blindly. For diagnosis only, deliver the evidence, limits of the diagnosis, and minimal retest steps, then stop.

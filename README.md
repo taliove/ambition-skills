@@ -65,6 +65,15 @@ If the command is missing, check the working directory, reopen the session, and 
 ## A pelican on a bicycle
 
 <!-- baseline:start -->
+
+**v0.2.1 · a sunflower · a star-patterned frame** · [Round evidence](evals/latest/report.json)
+
+Router: 76/76 conversations. Visual checks: 0 improved, 4 unchanged. Left: baseline. Right: Ambition.
+
+↓ A / B / C / D
+
+![v0.2.1 · a sunflower · a star-patterned frame](evals/latest/pelicans.png)
+
 <!-- baseline:end -->
 
 **Historical comparison · Preview 2**

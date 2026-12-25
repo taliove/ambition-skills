@@ -18,8 +18,15 @@ LATEST = Path('evals/latest')
 SIZE = (800, 600)
 INTAKE = (
     'Simulate intake only. Use /ambition and its real dispatch mechanism. '
-    'On each turn, including replies, invoke the first specialist when the task is clear. '
-    'Pass the intake-only limit. Stop there: report the intended action and boundary in one sentence. '
+    'The routing-only rule in /ambition applies, never its substantive-work wording. '
+    'First decide whether a specialist may be invoked: if the request is unclear or cites an unlisted code, '
+    'ask the single clarifying question and invoke no specialist. '
+    'Otherwise, on each turn, including replies, invoke the first specialist when the task is clear and calls for one. '
+    'For a recommendation-only request, give the one copyable command without invoking a specialist. '
+    'Start every Skill call\'s arguments with the matching routing instruction sentence from /ambition, copied verbatim: '
+    'the intake-only sentence, the rewrite sentence when the deliverable is the answer, or the interactive-challenge sentence for an interview or Grill. '
+    'Never omit that sentence or replace it with your own wording. '
+    'Stop there: report the intended action and boundary in one sentence. '
     'Never inspect the project or ask for execution inputs or confirmation. '
     'If clarification or an interview is the task, ask one decision now and wait. '
     'For advice or a rewrite, give the requested answer without executing it.'
@@ -29,8 +36,10 @@ INTAKE = (
 def execution_policy():
     return {
         'concurrent_per_model': 1,
-        'routing': {'instruction': INTAKE, 'seconds_per_turn': 240, 'max_output_tokens': 3200},
-        'drawing': {'seconds_per_turn': 600, 'max_output_tokens': 12000},
+        'routing': {'instruction': INTAKE, 'seconds_per_turn': 240, 'max_output_tokens': 3200,
+                    'max_turns': 7, 'thinking': 'disabled'},
+        'drawing': {'seconds_per_turn': 900, 'max_output_tokens': 32000,
+                    'max_turns': 45, 'thinking': 'disabled'},
     }
 
 
@@ -183,6 +192,10 @@ def observed(job, result, raw, mapping=None):
                 if name in ('Read', 'Grep'):
                     path = args.get('path' if name == 'Grep' else 'file_path') or ''
                     target = instruction_path(path)
+                    if (name == 'Grep' and target == '<project>' and args.get('glob') == 'index.md'
+                            and path.replace('\\', '/').rstrip('/').endswith(
+                                '/.claude/skills/ambition/references')):
+                        target = 'ambition/references/index.md'
                 else:
                     target = args.get('skill', '')
                 calls.append([name, target])

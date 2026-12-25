@@ -65,6 +65,15 @@ python3 -I kit.py check "$project"
 ## 鹈鹕骑自行车
 
 <!-- baseline:start -->
+
+**v0.2.1 · a sunflower · a star-patterned frame** · [当轮证据](evals/latest/report.json)
+
+入口对话：76/76。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
+
+↓ A / B / C / D
+
+![v0.2.1 · a sunflower · a star-patterned frame](evals/latest/pelicans.png)
+
 <!-- baseline:end -->
 
 **历史对照 · Preview 2**

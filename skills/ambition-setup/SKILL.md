@@ -5,7 +5,7 @@ description: Calibrate Ambition for an existing or empty repository, or refresh 
 
 # What would prove this project works?
 
-**Routing only?** State the intended check and stop. Do not inspect the project.
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
 
 For calibration, read the [shared contract](../ambition/references/contract.md). Use only Glob for filenames and Read for relevant files by default. No shell or repository-wide content searches. Never inspect credentials, environment values, private settings or home directories. Start with project instructions, docs, manifests and CI. Installed skills are tools, not product evidence.
 

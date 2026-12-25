@@ -5,6 +5,8 @@ description: Implement a feature, build a product from scratch, run unattended d
 
 # Turn the goal into a path that works end to end
 
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
+
 Read the [shared contract](../ambition/references/contract.md) first. For planning only, deliver the [plan](../ambition-plan/SKILL.md) and stop. When implementing, you own integration; the links below are on-demand stages, not a to-do list for the user.
 
 1. Define done with one real user action: the starting point, the output or persisted effect, how recovery works after failure, and the old behavior that must not break. Check project conventions, how the project starts, and its current state; use [discovery](../ambition-discover/SKILL.md) for ambiguous requirements and [decomposition](../ambition-plan/SKILL.md) only when work crosses boundaries. Make ordinary reversible choices yourself; look for existing solutions before deciding. Without repository evidence, start from a contract the user confirms.

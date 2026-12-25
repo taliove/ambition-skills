@@ -5,6 +5,8 @@ description: Trace a system read-only, ground an interactive explainer in source
 
 # Start from one real input
 
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
+
 Read the [shared contract](../ambition/references/contract.md). Stay read-only. Choose the requested outcome:
 
 ## Grill (interactive challenge only)
@@ -12,7 +14,7 @@ Read the [shared contract](../ambition/references/contract.md). Stay read-only. 
 Use this instead of a standalone interview or critique. Before each turn, including after a handoff, check what is settled and how many questions were asked.
 
 - Once the outcome, boundaries and a failure example are clear, summarize them in one sentence and stop. Don't ask about implementation details.
-- Otherwise, ask about the most consequential unresolved assumption and wait. Use up to three short sentences: counterexample, recommendation with cost, one question. If two facts could vary independently, ask for just one, even if both fit in one sentence. Example: “Silent retries can charge twice. I'd delay confirmation until we know the result. Is that wait acceptable?”
+- Otherwise, ask about the most consequential unresolved assumption and wait. Use up to three short sentences: counterexample, recommendation with cost, one question. Ask exactly one question per turn: end with one question sentence containing a single question mark, and add no other question sentence or tag question. If two facts could vary independently, ask for just one, even if both fit in one sentence. Example: “Silent retries can charge twice. I'd delay confirmation until we know the result. Is that wait acceptable?”
 - Finish within **3 questions** unless the latest answer reveals a new material conflict. **Never exceed 5 per task**, counting follow-ups across skills. At the limit, name unresolved choices and their owners, then pause those branches. Answers grant no implementation permission.
 
 ## Other requests

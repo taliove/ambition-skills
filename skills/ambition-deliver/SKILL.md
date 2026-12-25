@@ -5,6 +5,8 @@ description: Decide whether a specific build can ship, verify the packaged artif
 
 # Hand it to the next real user
 
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
+
 Read the [shared contract](../ambition/references/contract.md) first. Distinguish "works locally", "ready to deploy", and "already live". When asked only for a decision, write no files; preparing a delivery does not authorize a release, push, or production migration.
 
 **When P31 is specified or only a refactoring diff report is requested**, follow [step 7 of the rebuild](../ambition/references/rebuild.md) and stop. Report measured improvement, stretch goal attainment, and release readiness separately. Continue only if release preparation was also requested.

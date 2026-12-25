@@ -5,6 +5,8 @@ description: Measure and improve performance, cost, CI time, bundle size, or cod
 
 # Keep the best measured result
 
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
+
 Read the [shared contract](../ambition/references/contract.md) first. For a full rebuild, follow the [seven-step protocol](../ambition/references/rebuild.md) in order; for a single-point optimization, run only the relevant experiments. Stop at the requested review or baseline. For P06, present one reversible candidate for review and stop.
 
 1. **Define the comparison first.** Define the primary metric, unit, direction, minimum meaningful improvement, the user's hard limits, and stretch goal. Write down a practice that improves the number while hurting users, then rule it out with guardrails such as correctness, success rate, tail latency, resources, and compatibility. Keep version, device, build, workload, and cache conditions constant; keep raw samples, commands, run counts, medians, and variance. Measure the old version and known failures first. Without a trustworthy baseline, measure first; do not touch the optimization target.

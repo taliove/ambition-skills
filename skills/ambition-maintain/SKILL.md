@@ -5,6 +5,8 @@ description: Run a one-off engineering health check, weekly review, or retrospec
 
 # Make the same mistake harder to repeat
 
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
+
 Read the [shared contract](../ambition/references/contract.md) first. Distinguish a one-time inspection, a one-time fix, and a recurring schedule. With inspection-only authorization, stay read-only. When asked to schedule recurring work but authorization is missing, deliver an executable draft and state clearly "not created".
 
 1. Start from one real correction or a comparable time window; record the trigger, wrong result, impact, and why existing defenses failed. Rank by user loss, frequency, fix cost, and reversibility. For a mistaken decision, identify the missing context and replay the choice with and without it. Without recent evidence, identify where to gather it; don't invent cleanup tasks.

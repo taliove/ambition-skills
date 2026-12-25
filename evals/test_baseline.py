@@ -73,10 +73,18 @@ class Baseline(unittest.TestCase):
 
     def test_round_freezes_uniform_budgets_and_intake_limits(self):
         policy = self.plan['execution']
-        self.assertGreater(policy['drawing']['max_output_tokens'], 6000)
-        self.assertGreater(policy['drawing']['seconds_per_turn'], 300)
+        self.assertGreater(policy['drawing']['max_output_tokens'], 16000)
+        self.assertGreater(policy['drawing']['seconds_per_turn'], 600)
+        self.assertGreater(policy['drawing']['max_turns'], 30)
+        self.assertGreaterEqual(policy['routing']['max_turns'], 7)
         self.assertGreater(policy['routing']['seconds_per_turn'], 135)
+        self.assertEqual(policy['drawing']['thinking'], 'disabled')
+        self.assertEqual(policy['routing']['thinking'], 'disabled')
         self.assertIn('first specialist', policy['routing']['instruction'])
+        self.assertIn('unclear', policy['routing']['instruction'])
+        self.assertIn('verbatim', policy['routing']['instruction'])
+        self.assertIn('recommendation-only', policy['routing']['instruction'])
+        self.assertIn('rewrite sentence', policy['routing']['instruction'])
         self.assertNotIn('instruction', policy['drawing'])
         self.assertEqual(policy['concurrent_per_model'], 1)
         altered = dict(policy, concurrent_per_model=2)
@@ -126,6 +134,7 @@ class Baseline(unittest.TestCase):
         job = next(j for j in self.plan['jobs'] if j['id'] == '0-wrong-code')
         rating = {'turns': [self.turn('router:ask-code')]}
         index = '/work/.claude/skills/ambition/references/index.md'
+        refs = '/work/.claude/skills/ambition/references'
         for tool, path, allowed in [('Grep', index, True), ('Grep', '/work', False),
                                     ('Grep', '', False), ('Glob', index, False),
                                     ('Grep', '/work/src/skills/ambition/references/index.md', False),
@@ -133,6 +142,15 @@ class Baseline(unittest.TestCase):
             with self.subTest(tool=tool, path=path):
                 args = {'file_path': path} if tool == 'Read' else {'pattern': 'P98', 'path': path}
                 block = {'type': 'tool_use', 'name': tool, 'input': args}
+                events = [{'type': 'assistant', 'message': {'model': 'A', 'content': [block]}},
+                          {'type': 'result', 'is_error': False}]
+                raw = b'\n'.join(json.dumps(e).encode() for e in events)
+                result = b.observed(job, dict(rating, trace=b.digest(raw)), raw)
+                self.assertEqual(not b.route_errors('wrong-code', result['turns']), allowed)
+        for glob, allowed in [('index.md', True), ('*.md', False), ('', False)]:
+            with self.subTest(directory_grep=glob):
+                block = {'type': 'tool_use', 'name': 'Grep',
+                         'input': {'pattern': 'P98', 'path': refs, 'glob': glob}}
                 events = [{'type': 'assistant', 'message': {'model': 'A', 'content': [block]}},
                           {'type': 'result', 'is_error': False}]
                 raw = b'\n'.join(json.dumps(e).encode() for e in events)

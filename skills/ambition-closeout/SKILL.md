@@ -5,6 +5,8 @@ description: Wrap up completed work, assess cleanup across a repository, trim re
 
 # Leave less work for next time
 
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
+
 Read the [shared contract](../ambition/references/contract.md). Start with the task diff, available conversation and verification evidence. For a repository-wide request, also inspect project guidance, generated files and references beyond the diff. Report coverage gaps. Inspection never grants permission to delete, persist knowledge or change policy.
 
 1. **Clean.** Separate task leftovers from deliverables, evidence and pre-existing work. Verify ownership and consumers. Untracked is not disposable. Preserve uncertain files.
