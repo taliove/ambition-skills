@@ -20,7 +20,7 @@ Already installed? Skip to [your first run](#your-first-run). Choose **one** ins
 
 ### With npx (recommended)
 
-Run from the **target project root** with Node.js 22.20+ and Git access to this private repository:
+Run from the **target project root** with Node.js 22.20+ and Git. No GitHub sign-in is required for this public repository:
 
 ```sh
 npx skills add taliove/ambition-skills -p -a claude-code --skill '*' --copy
@@ -167,4 +167,4 @@ python3 -B pack.py /tmp/ambition-team-new.zip
 
 ## License
 
-This repository does not currently include an open-source license. Repository access alone does not grant permission to redistribute the suite. Ask the maintainers before sharing it outside your authorized team.
+This repository is public but does not include an open-source license. Contact the maintainers for permission before redistributing the suite.

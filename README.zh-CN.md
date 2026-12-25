@@ -20,7 +20,7 @@
 
 ### 使用 npx（推荐）
 
-需要 Node.js 22.20+，并已通过 Git 获得该私有仓库的读取权限。在**目标项目根目录**运行：
+需要 Node.js 22.20+ 和 Git。仓库公开可读，无需登录 GitHub。在**目标项目根目录**运行：
 
 ```sh
 npx skills add taliove/ambition-skills -p -a claude-code --skill '*' --copy
@@ -167,4 +167,4 @@ python3 -B pack.py /tmp/ambition-team-new.zip
 
 ## 许可
 
-本仓库目前没有附带开源许可证。能访问仓库不代表获得了再分发权限。如需向已授权团队以外的人员分享，请先联系维护者确认。
+本仓库公开可读，目前未附带开源许可证。如需再分发这套技能，请先联系维护者获得授权。
