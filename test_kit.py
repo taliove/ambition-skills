@@ -175,6 +175,17 @@ class Distribution(unittest.TestCase):
                 self.assertTrue(installed.is_file(), f'Missing license for {skill.parent.name}')
                 self.assertEqual(installed.read_bytes(), notice.read_bytes())
 
+    def test_online_preview_uses_the_release_asset_and_keeps_an_offline_link(self):
+        asset = 'https://github.com/taliove/ambition-skills/releases/download/v0.1.0-preview.2/pelicans.png'
+        for guide in ('README.md', 'README.zh-CN.md'):
+            text = (ROOT / guide).read_text('utf-8')
+            if (ROOT / 'evals/baseline.py').exists():
+                self.assertIn(asset, re.findall(r'!\[[^\]]+\]\(([^)]+)\)', text))
+            self.assertRegex(text, r'(?<!!)\[[^\]]+\]\(evals/preview-2/pelicans\.png\)')
+        kit = self.unpack_team_archive()
+        for guide in ('README.md', 'README.zh-CN.md'):
+            self.assertNotIn(asset, (kit / guide).read_text('utf-8'))
+
     def test_both_guides_embed_the_packaged_png_and_link_the_svg(self):
         import struct
         kit = self.unpack_team_archive()

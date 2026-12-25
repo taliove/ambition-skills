@@ -71,9 +71,9 @@ If the command is missing, check the working directory, reopen the session, and 
 
 Three models, one request: **draw a pelican riding a bicycle as a standalone SVG**. Each row compares the same model in two fresh Docker containers. The left received the plain prompt. The right had Preview 2 installed and received the same prompt prefixed with `/ambition`.
 
-![Three pairs of pelican illustrations. Left: baseline. Right: Ambition. Rows: DeepSeek V4.1 Flash, GPT-6.3 Astra and Claude Sonnet 5.5.](evals/preview-2/pelicans.png)
+![Three pairs of pelican illustrations. Left: baseline. Right: Ambition. Rows: DeepSeek V4.1 Flash, GPT-6.3 Astra and Claude Sonnet 5.5.](https://github.com/taliove/ambition-skills/releases/download/v0.1.0-preview.2/pelicans.png)
 
-[Open the original SVG](evals/preview-2/pelicans.svg) · [View individual drawings](evals/preview-2/README.md#all-svg-attempts)
+[Repository PNG](evals/preview-2/pelicans.png) · [Open the original SVG](evals/preview-2/pelicans.svg) · [View individual drawings](evals/preview-2/README.md#all-svg-attempts)
 
 This is the entire third round, not a best-of selection. Sonnet wrote the bottom-right SVG before timing out. DeepSeek used the router without a recorded specialist call. Across all three prompt variants, **8/9 baseline runs and 5/9 Ambition runs** left a renderable SVG. These examples don't establish a visual winner.
 

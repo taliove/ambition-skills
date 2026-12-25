@@ -17,6 +17,8 @@ SUPPORT = ('LICENSE', 'README.md', 'README.zh-CN.md', 'kit.py', 'pack.py', 'test
            'evals/routes.md', 'evals/evals.json', 'evals/pelican.py', 'evals/fixture/events.py') + tuple(
                f'evals/preview-2/{name}' for name in COMPARISON)
 
+PREVIEW_ASSET = b'https://github.com/taliove/ambition-skills/releases/download/v0.1.0-preview.2/pelicans.png'
+
 
 def checksums():
     return ''.join(f'{hashlib.sha256(source_file(path).read_bytes()).hexdigest()}  '
@@ -30,6 +32,8 @@ def pack(destination):
     skills = {f'skills/{path.as_posix()}': data for path, data in payload().items()}
     with ZipFile(destination, mode='x') as archive:
         for name, data in sorted({**docs, **skills}.items()):
+            if name in ('README.md', 'README.zh-CN.md'):
+                data = data.replace(PREVIEW_ASSET, b'evals/preview-2/pelicans.png')
             item = ZipInfo(f'ambition-kit/{name}')
             item.create_system = 3
             item.external_attr = 0o100644 << 16

@@ -71,9 +71,9 @@ python3 -I kit.py check "$project"
 
 给三个模型同一道题：**用一个独立 SVG 文件画一只骑自行车的鹈鹕**。每行是同一个模型在两个全新 Docker 容器里的结果。左侧直接发送原始提示，右侧安装 Preview 2，给同一段提示加上 `/ambition` 前缀。
 
-![三组鹈鹕骑车原图对照。左侧为基线，右侧为 Ambition。从上到下依次为 DeepSeek V4.1 Flash、GPT-6.3 Astra 和 Claude Sonnet 5.5。](evals/preview-2/pelicans.png)
+![三组鹈鹕骑车原图对照。左侧为基线，右侧为 Ambition。从上到下依次为 DeepSeek V4.1 Flash、GPT-6.3 Astra 和 Claude Sonnet 5.5。](https://github.com/taliove/ambition-skills/releases/download/v0.1.0-preview.2/pelicans.png)
 
-[查看 SVG 原图](evals/preview-2/pelicans.svg) · [逐张查看各模型的作品](evals/preview-2/README.md#all-svg-attempts)
+[仓库内 PNG](evals/preview-2/pelicans.png) · [查看 SVG 原图](evals/preview-2/pelicans.svg) · [逐张查看各模型的作品](evals/preview-2/README.md#all-svg-attempts)
 
 这里展示的是完整第三轮，没有跨轮挑图。右下角的 Sonnet 在超时前写出了文件；DeepSeek 使用了入口，但没有记录到专用技能调用。合计三轮不同题面，基线组有 **8/9** 次留下可渲染的 SVG，Ambition 组为 **5/9**。这组样例不足以判定哪一边画得更好。
 
