@@ -39,6 +39,7 @@ class Navigation(unittest.TestCase):
         self.assertTrue(ENTRY.is_file(), f'missing /ambition: {ENTRY}')
         routes = set(re.findall(r'\[/(ambition-[a-z-]+)\]\(\.\./\1/SKILL.md\)', ENTRY.read_text('utf-8')))
         self.assertIn('ambition-reframe', routes)
+        self.assertIn('ambition-closeout', routes)
         self.assertEqual(routes, {p.parent.name for p in SKILLS.glob('ambition-*/SKILL.md')})
         for name in routes | {'ambition'}:
             text = (SKILLS / name / 'SKILL.md').read_text('utf-8')
@@ -112,6 +113,18 @@ class Distribution(unittest.TestCase):
             bundle.extractall(self.target)
         return self.target / 'ambition-kit'
 
+    def test_paired_outcomes_ship_with_their_rubric(self):
+        kit = self.unpack_team_archive()
+        cases = json.loads((kit / 'evals/outcomes.json').read_text('utf-8'))
+        self.assertTrue((kit / 'evals/OUTCOMES.md').read_text('utf-8').strip())
+        self.assertEqual({case['kind'] for case in cases}, {'lift', 'closeout'})
+        self.assertEqual(len(cases), len({case['id'] for case in cases}))
+        for case in cases:
+            with self.subTest(case=case['id']):
+                self.assertTrue(case['prompt'].strip() and case['setup'].strip())
+                self.assertIsInstance(case['checks'], list)
+                self.assertTrue(case['checks'] and all(check.strip() for check in case['checks']))
+
     def test_packaged_behavior_cases_cover_the_installed_suite(self):
         kit = self.unpack_team_archive()
         cases = json.loads((kit / 'evals/evals.json').read_text('utf-8'))['evals']
@@ -173,6 +186,21 @@ class Distribution(unittest.TestCase):
         self.assertEqual(preview[:8], b'\x89PNG\r\n\x1a\n')
         self.assertEqual(struct.unpack('>II', preview[16:24]), (1680, 2160))
         self.assertTrue(preview.endswith(b'\x00\x00\x00\x00IEND\xaeB`\x82'))
+
+    def test_pelican_round_is_shared_and_replayable(self):
+        kit = self.unpack_team_archive()
+        command = [sys.executable, '-I', str(kit / 'evals/pelican.py')]
+        generated = json.loads(subprocess.check_output(command))
+        replay = subprocess.check_output([*command, '--seed', str(generated['seed'])])
+        self.assertEqual(json.loads(replay), generated)
+        self.assertEqual(generated['models'], ['A', 'B', 'C', 'D'])
+        prompts = generated['prompts']
+        self.assertEqual(set(prompts), {'off', 'on'})
+        self.assertEqual(prompts['on'], '/ambition ' + prompts['off'])
+        for detail in ('pelican riding a bicycle', generated['item'], generated['decoration'],
+                       'pelican.svg', '800 by 600', 'rsvg-convert'):
+            self.assertTrue(detail)
+            self.assertIn(detail, prompts['off'])
 
     def test_published_comparison_matches_the_packaged_artifacts(self):
         import hashlib

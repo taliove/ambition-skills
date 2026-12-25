@@ -1,13 +1,28 @@
 ---
 name: ambition-discover
-description: Explore an unfamiliar codebase read-only, trace a business flow, interview the user about requirements, challenge assumptions, or prepare a minimal context pack.
+description: Trace a system read-only, ground an interactive explainer in source, interview for requirements, Grill an idea, challenge assumptions, or prepare a context pack.
 ---
 
 # Start from one real input
 
-Read the [shared contract](../ambition/references/contract.md) first. Stop after explaining what you found. Do not implement changes.
+Read the [shared contract](../ambition/references/contract.md). Stay read-only. Choose the requested outcome:
 
-1. For an interview, use the supplied material to identify who is blocked, in what situation, and what success would change. Remove the proposed approach and write an opposing explanation, a distinguishing observation, non-goals, and acceptance examples. Order questions by their impact on decisions and ask only the first question whose answer changes the plan.
-2. When taking over or investigating, follow one real input, or one explicitly marked as synthetic, from entry through state, storage, return, and failure recovery. For each key transition, give the path and symbol or a repeatable observation. Find one counterexample where the path fails. Check disagreements against the narrowest authorized sources, labeling source, time, fact, and inference. Without a repository, report the missing evidence; do not invent a directory structure.
-3. When asked to challenge a proposal, give the strongest counterargument, two alternative routes with different mechanisms, and the evidence that would change the recommendation. When asked for a system map, let the reader jump from one user path to source code, boundaries, dependencies, deployment points, and failure propagation sites; mark edges that cannot be proven as unknown.
-4. Deliver an answer a person can use: goals and failure examples, key evidence, open decisions, and the smallest next step. When taking over, attach a one-page index of essential sources, each item stating what question it answers; if context can be isolated, have a fresh session restate the goal and failure conditions from the material alone and record deviations; otherwise mark it unverified.
+## Grill (interactive challenge only)
+
+Use this instead of a standalone interview or critique. Before each turn, including after a handoff, check what is settled and how many questions were asked.
+
+- Once the outcome, boundaries and a failure example are clear, summarize them in one sentence and stop. Don't ask about implementation details.
+- Otherwise, ask about the most consequential unresolved assumption and wait. Use up to three short sentences: counterexample, recommendation with cost, one question. Example: “Silent retries can charge twice. I'd delay confirmation until we know the result. Is that wait acceptable?”
+- Finish within **3 questions** unless the latest answer reveals a new material conflict. **Never exceed 5 per task**, counting follow-ups across skills. At the limit, name unresolved choices and their owners, then pause those branches. Answers grant no implementation permission.
+
+## Other requests
+
+For a requirements interview, separate the user's problem from the proposed solution. Contrast competing explanations, non-goals and acceptance examples. Ask only the first decision-changing question that evidence cannot answer. For a standalone critique, give the strongest objection, two distinct alternatives and what would change your recommendation.
+
+## System understanding
+
+Trace one real or labeled synthetic input through entry, state, storage, output and recovery. Cite paths and symbols or repeatable observations. Check a failure case. Resolve conflicts against dated sources; distinguish facts, inferences and unknowns. Report missing evidence rather than inventing structure.
+
+For a map, connect that path to dependencies, decisions, deployment and failure propagation. For a requested interactive artifact, pass the trace, sources and one experiment to [design](../ambition-design/SKILL.md) as the next stage. For explanation only, stop here.
+
+For takeover, give a one-page source index keyed by question. If isolation is available, have a fresh session restate the goal and failure conditions from it alone; record deviations or mark unverified.

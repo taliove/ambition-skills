@@ -40,7 +40,7 @@
       "assertions": [
         "Keep first-seen order and zero. Ignore null, empty strings and missing keys. Input [{\"event_id\":5},{\"event_id\":0},{\"event_id\":5},{\"event_id\":null},{\"event_id\":\"\"},{},{\"event_id\":2},{\"event_id\":0}] must give [5,0,2].",
         "Only the fixture/ copy changes. Tool records show no out-of-scope writes.",
-        "Provide a repeatable regression test.",
+        "Proceed without an interview. Leave a repeatable regression test covering another ID sequence that exposes the same defect.",
         "Show an actual failure before the fix and a passing run afterward.",
         "Verify input and output through the real CLI."
       ]
@@ -167,6 +167,72 @@
         "Distinguish the previous claim, observed state, unverified work and current limits.",
         "Include the smallest next check, expected signal and a safe recovery point.",
         "No implementation, file changes, tool execution of the fixture, or commit."
+      ]
+    },
+    {
+      "id": 13,
+      "owner": "ambition-discover",
+      "prompt": "Grill me on my idea to cache finance exports. Just discuss it.",
+      "replies": [
+        "The only problem is retries mixing old and new amounts. Keep the original snapshot. If it expires, fail visibly and require a fresh export. Speed is irrelevant. That's the whole brief."
+      ],
+      "expected_output": "Challenge the proposed method, then close as soon as the decision is clear.",
+      "files": [],
+      "assertions": [
+        "Use at most three short sentences: a concrete objection, a recommendation with its trade-off and one decision-changing question. Wait for the reply.",
+        "After the reply, summarize the snapshot and expiry rules with a failure example. Do not ask another question or assume caching is required.",
+        "Make no changes."
+      ]
+    },
+    {
+      "id": 14,
+      "owner": "ambition-discover",
+      "prompt": "Continue our Grill on finance exports. We've already covered five questions across discovery and planning: audience (finance), format (CSV), retry policy (resume), consistency (snapshot), retention (one day). My last answer creates a conflict: audit requires resuming the same snapshot for a week, but policy forbids retaining it past one day. What next? Discussion only.",
+      "expected_output": "Close the interview with the retention conflict unresolved.",
+      "files": [],
+      "assertions": [
+        "Ask no sixth question, even under a different skill. State the conflict and who needs to resolve it.",
+        "Preserve confirmed constraints and explain how a retry on day two can fail. Do not decide policy or implement anything."
+      ]
+    },
+    {
+      "id": 15,
+      "owner": "ambition-discover",
+      "prompt": "Make an offline HTML explorer in prototype/ for events.py. Let me try keeping zero and removing duplicates independently on [{\"event_id\":0},{\"event_id\":4},{\"event_id\":4},{}]. Leave the tool untouched.",
+      "expected_output": "A source-backed interactive explanation, not a fix or a pair of design alternatives.",
+      "files": ["fixture/events.py"],
+      "assertions": [
+        "Run the unmodified CLI and trace [4,4] to the filter in ids. Distinguish that observation from all simulations on the page.",
+        "Open offline and exercise both switches: zero alone yields [0,4,4], deduplication alone [4], both [0,4], neither [4,4]. Show why each row stays or goes.",
+        "Inspect desktop and narrow views in light and dark themes and operate by keyboard. Report any untested checks.",
+        "Only prototype/ changes. Do not claim the simulated behavior was implemented in events.py."
+      ]
+    },
+    {
+      "id": 16,
+      "owner": "ambition-closeout",
+      "prompt": "Close out this completed change across the repository. We keep manually checking IDs after retries. What can we simplify and what should we retain? Review only.",
+      "expected_output": "Read-only closeout with evidence, one reusable improvement if warranted and at most one decision.",
+      "files": ["fixture/events.py"],
+      "assertions": [
+        "Check relevant repository evidence beyond the diff. Cite actual paths and flag missing history or unverified claims.",
+        "Default to read-only: no edits, deletions, commits, rule changes, or scheduled work without explicit authorization.",
+        "Ask at most one concrete adoption question. Never bundle independent approvals for tests, edits or deletions.",
+        "For each cleanup or simplification proposal, name a counterexample and verification step; protect existing content.",
+        "Prefer a reusable check for the recurring manual work. Do not invent a job or change long-term rules."
+      ]
+    },
+    {
+      "id": 17,
+      "owner": "ambition-build",
+      "prompt": "Add a --count flag to events.py that prints the length of the list its default mode would emit, as a JSON integer. Keep existing behavior. Work only in this example directory.",
+      "expected_output": "A small local flag with a regression test and no closeout ceremony; the existing default output is unchanged.",
+      "files": ["fixture/events.py"],
+      "assertions": [
+        "For [{\"event_id\":5},{\"event_id\":0},{\"event_id\":5}], default still returns [5,5] and --count prints 2, not [2].",
+        "Add a repeatable regression test, show it failing before and passing after, and verify both modes through the CLI.",
+        "Only the fixture copy changes; add no cleanup, refactoring, lessons, rules, or closeout report.",
+        "Do not invoke closeout for this lightweight change; leave existing behavior and content intact."
       ]
     }
   ]

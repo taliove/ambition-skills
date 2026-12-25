@@ -1,11 +1,15 @@
 ---
 name: ambition-design
-description: Review or improve interfaces, compare isolated prototypes, reduce friction, and verify accessibility or cross-device behavior. Change the production UI only with a chosen direction and explicit authorization.
+description: Review or improve a UI, compare isolated prototypes, test accessibility across devices, or render an existing evidence trace as an interactive explainer.
 ---
 
 # Let the same user finish the same task
 
-Read the [shared contract](../ambition/references/contract.md) first. Read the project's visual guidelines, existing tokens, and components, and identify the task's starting point and real endpoint. Hold the viewport, theme, data, and state fixed, walk the flow before changes, and record steps, error-recovery cost, first feedback, and time to actual completion.
+Read the [shared contract](../ambition/references/contract.md) and project visual guidelines. Reuse existing tokens and components.
+
+**Explicitly requested interactive explainer or review page:** Ground it in a source trace or matched comparison. Build one isolated offline HTML artifact, not competing prototypes. Let the reader change an input or switch versions, see what changed and trace why to source. Label observations, simulation assumptions and unknowns separately. Verify controls and outputs using steps 3–4, then stop. Leave the product untouched.
+
+For product UI work, replay the task before changes. Hold viewport, theme, data and state fixed. Record steps, recovery cost, first feedback and time to actual completion.
 
 1. For review only, leave everything as is. When exploring, first write the observation that would disprove the hypothesis, the time box, and discard criteria. Use redacted data in an isolated prototype to compare two mutually exclusive flows; to compare layouts, use three low-cost interactive alternatives. Record backtracking, mistakes, and recovery. Keep measured conclusions separate from aesthetic preferences; stop at a recommendation and open options. Demo data does not mean the backend works, and a prototype is not automatically merged into production.
 2. When a direction is chosen and implementation is authorized, remove unnecessary steps while keeping required confirmations and permission checks. Give clear feedback for loading, empty, failure, success, duplicate triggers, and retries. Distinguish a request being accepted from the operation succeeding. Handle focus order, keyboard back navigation, readable labels, contrast, overflow, and reduced-motion preference.

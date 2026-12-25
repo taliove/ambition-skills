@@ -26,6 +26,13 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.14'
+      - name: Test release scoring on synthetic observations
+        run: |
+          python3 -m pip install --only-binary=:all: Pillow==12.2.0
+          python3 -B evals/test_baseline.py
+      - name: Require current routing evidence and pelican pairs before tag artifacts
+        if: github.ref_type == 'tag'
+        run: python3 -B evals/baseline.py check "$GITHUB_REF_NAME"
       - name: Verify source, offline installation, recovery and reproducibility
         run: bash ci/verify.sh "$RUNNER_TEMP/candidate"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

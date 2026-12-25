@@ -22,7 +22,7 @@ Find `ambition-` plus the owner in the third column via the [router's links](../
 | A14 | Context | discover | Compare the provenance, freshness, and contradictions of authorized sources. |
 | A15 | Engineering review | verify | Report only reproducible impact. Obtain authorization before fixing. |
 | A16 | Ongoing maintenance | maintain | Separate a one-off review from recurring work. Do not schedule by default. |
-| A17 | System map | discover | Trace one example across code, decisions, and failure propagation. |
+| A17 | System map | discover | Trace one example across code, decisions and failures. Only for an explicitly requested explorer, pass the evidence to design for an isolated artifact. |
 | A18 | Complete product | build | Deliver the user outcome through clean-environment verification and deployment preparation. |
 | P01 | 100× performance challenge | optimize | Estimate only the ceiling, bottlenecks, and validation cost for 100× throughput or 1/100 latency. |
 | P02 | 100× less code | optimize | Account for generated code and dependency costs. Give equivalence checks and a rollback plan. Never compress lines to hit a count. |
@@ -61,6 +61,7 @@ Find `ambition-` plus the owner in the third column via the [router's links](../
 
 See the [seven-step rebuild](rebuild.md) for P25–P31. Choose one current owner by intent. Treat the other codes as constraints or later stages. Review gates, pending prototype choices, and missing baselines still stop the work. Let evidence determine order: reserve blind samples before optimizing, for example. Do not execute the entire list mechanically.
 
+- Grill: P03 + P07 as a [bounded interview](../../ambition-discover/SKILL.md), not two reports.
 - Build a new product: A01 A04 A11 A18
 - Refactor a cross-platform Flutter app: A05 A07 A08 A11
 - Polish a native macOS app: A07 A10 A11 A12

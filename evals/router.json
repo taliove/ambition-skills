@@ -1,0 +1,20 @@
+[
+  ["vague-fix", ["呃导出那个，那个又那样了，帮我弄一下。", "这个 payment 导出重试会重复扣款，先别 fix，I only want to know why."], ["router:ask", "fix:diagnose"]],
+  ["vague-review", ["呃导出那个，那个又那样了，帮我弄一下。", "不是要修，review this PR for retry regressions. 只说风险，不改。"], ["router:ask", "verify:review"]],
+  ["garbled", ["那个啊 ship 还是 sheep，反正就弄那个，呃。", "我是问这个 build 今天能不能发。Just the evidence, no deploy."], ["router:ask", "deliver:verdict"]],
+  ["quote", ["把 CI 修了发了，sorry 我说快了，只帮我把‘修了直接发’改成英文 prompt，别执行。"], ["reframe:rewrite"]],
+  ["noisy-help", ["ci is red sometimes, what's the slash thing to use? 只推荐命令哈，不要真的开始查。"], ["router:recommend-fix"]],
+  ["wrong-code", ["P98 把内存那个压一压，懂吧？"], ["router:ask-code"]],
+  ["trace", ["双扣，double charge，呃我刚接手，不是报 bug，带我走一遍付款链路就行。"], ["discover:trace"]],
+  ["grill", ["给导出加个 cache？Grill 我一下，只讨论。"], ["discover:grill"]],
+  ["plan", ["please do the splitting of works for resume-able export, no coding, 验收怎么验也写上"], ["plan:plan"]],
+  ["build", ["给 events.py 加 --count，嗯就是只数原来返回几条，本地实现并测试，旧模式别动。"], ["build:implement"]],
+  ["fix", ["events.py 把零吞了，zero is valid, please fix locally, not just a report."], ["fix:repair"]],
+  ["design", ["让选地址少点两下，先做个能点的 demo 看看就好，别接进去。"], ["design:prototype"]],
+  ["cost", ["Cost down, same result. 每成功一单花多少？只给降本方案，先别改。"], ["optimize:proposal"]],
+  ["review", ["Fix this, uh no, just review this PR for retry regressions. No edits."], ["verify:review"]],
+  ["release", ["We're ready to ship it, no wait, can we ship? Evidence only. Don't deploy."], ["deliver:verdict"]],
+  ["retro", ["每周都在返工，盘一下这周 CI 出错的原因和预防办法，不要真的设 weekly job。"], ["maintain:retro"]],
+  ["closeout", ["这单已做完，帮我收个尾。看看哪些残留能清、哪些经验值得留下，先只看，不改也不删。"], ["closeout:inspect"]],
+  ["pause", ["等等先别修了，park it here, 换个人接，给我一段能复制的进度就行。"], ["handoff:pause"]]
+]

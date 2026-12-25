@@ -62,6 +62,11 @@ If the command is missing, check the working directory, reopen the session, and 
 
 ## A pelican on a bicycle
 
+<!-- baseline:start -->
+<!-- baseline:end -->
+
+**Historical comparison · Preview 2**
+
 Three models, one request: **draw a pelican riding a bicycle as a standalone SVG**. Each row compares the same model in two fresh Docker containers. The left received the plain prompt. The right had Preview 2 installed and received the same prompt prefixed with `/ambition`.
 
 ![Three pairs of pelican illustrations. Left: baseline. Right: Ambition. Rows: DeepSeek V4.1 Flash, GPT-6.3 Astra and Claude Sonnet 5.5.](evals/preview-2/pelicans.png)
@@ -74,7 +79,9 @@ This is the entire third round, not a best-of selection. Sonnet wrote the bottom
 
 [All attempts, exact prompts and limitations](evals/preview-2/README.md) · [Paired run records](evals/preview-2/runs.json)
 
-## One export, three different requests
+## One export, different requests
+
+**Test the idea.** `/ambition Grill me on caching exports for finance.` Expect one question at a time, with a recommendation and its cost. [Grill](skills/ambition-discover/SKILL.md) normally finishes within three questions, never more than five. Clear tasks skip the interview.
 
 **Write the brief.** Get one reusable prompt and an explanation. The quoted work stays untouched.
 
@@ -88,11 +95,17 @@ This is the entire third round, not a best-of selection. Sonnet wrote the bottom
 /ambition Let finance export the current filters. A retry must neither skip nor duplicate rows. Implement and test locally. Keep the API unchanged.
 ```
 
+**Explore the behavior.** `/ambition Make an offline HTML explorer so I can interrupt an export and see which rows retry.` The page separates observations from simulations. For a visual diff, ask to compare the same retry on two versions. A read-only review creates no page.
+
 **Make a release decision.** A passing test on a different build says nothing about this package. Prior permission to edit does not carry over.
 
 ```text
 /ambition Can we ship this package today? Review the evidence for this build only. No edits or deployment.
 ```
+
+**Lift the acceptance bar, not the scope.** When fixing duplicate rows on retry, also check for missing rows. A typo-only edit stays a typo-only edit. No separate prompt rewrite is required.
+
+After verified implementation, a light closeout stays silent unless something merits attention. Ask `/ambition Wrap up this completed task` for a deeper review with at most one question. [Paired cases](evals/OUTCOMES.md) distinguish stronger delegation from better results.
 
 ## Choose a skill
 
@@ -110,6 +123,7 @@ This is the entire third round, not a best-of selection. Sonnet wrote the bottom
 | Challenge a change independently | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | Counterexamples and a verdict for each requirement |
 | Decide whether to release | [`/ambition-deliver`](skills/ambition-deliver/SKILL.md) | A decision tied to a specific build, with gaps and rollback steps |
 | Review recurring problems | [`/ambition-maintain`](skills/ambition-maintain/SKILL.md) | A one-off inspection or retrospective, not a recurring job |
+| Wrap up completed work | [`/ambition-closeout`](skills/ambition-closeout/SKILL.md) | Read-only review of leftovers, redundant context and one reusable lesson; no automatic deletion or policy changes |
 | Pause or resume work | [`/ambition-handoff`](skills/ambition-handoff/SKILL.md) | A portable handoff or a rechecked starting point |
 
 ## The Ambition protocol
@@ -173,11 +187,18 @@ python3 -B pack.py /tmp/ambition-team-new.zip
 
 ### Evaluate behavior
 
-[Routing cases](evals/routes.md) check the first specialist and stopping point. They don't prove execution. For each [behavior case](evals/evals.json), run at least one pair of fresh sessions:
+**Test `/ambition` on every release.** Run the fixed mixed-language, transcription, correction and clarification cases in fresh sessions on each model. Check actual dispatch, question count and stopping point. In the source checkout, `python3 -B evals/baseline.py start "$TAG" "$WORK"` freezes a round. With evidence collected, use `render "$WORK"` to refresh both guides, then `check "$TAG"` to verify them. See `evals/BASELINE.md` in the source repository. Improved or unchanged means same-round visual requirements, not aesthetic rank.
+
+[Routing cases](evals/routes.md) check the first specialist and stopping point. They don't prove execution.
+
+**Pelican: draw once per round, share across models.** Run `python3 -I evals/pelican.py` and save the JSON. It randomizes the item in the bill and the bicycle decoration without calling models. Use four fixed models labeled A–D. Keep the mapping in the private run directory only. Give each model `prompts.off` and `prompts.on` (eight runs). Only the `/ambition ` prefix differs. Reuse the saved prompts for retries; draw again next round. Replay with the same generator version and seed, e.g. `--seed 42`. Check both details visually as well as rendering the SVG.
+
+For each [behavior case](evals/evals.json), run at least one pair of fresh sessions:
 
 - **Compare like with like.** Send the original `prompt` in a clean project without Ambition. In another clean project, install and check the candidate, then prefix the same prompt with `/ambition `. Match host, model, permissions, and budget. Exclude personal skill conflicts and keep the rubric and previous answers out of both sessions.
+- **Replay interviews.** If `replies` are provided, send one per turn only after a question. Count individual questions across skills, not messages. Keep the final response.
 - **Collect evidence.** Resolve `files` relative to `evals/`. For every case with files, copy `fixture/` into each fresh project and run from that copy. Never carry a fix into a later case. After setup and before prompting, record each project's file list and hashes. Compare additions, edits, and deletions afterward. Keep transcripts, tool records, and command output outside both projects.
-- **Isolate each pair.** In Docker, start a fresh non-root container per arm with the same image digest, CPU, memory and time limits. Never mount the host home or Docker socket. Keep credentials out of the project. Provide browser access for the prototype case. Verify `owner` against actual skill invocations or file reads in the suite arm only. Report routing separately from task outcomes; a correct answer alone does not prove a skill ran.
+- **Isolate each pair.** In Docker, start a fresh non-root container per arm with the same image digest, CPU, memory and time limits. Never mount the host home or Docker socket. Keep credentials out of the project. Provide a browser for prototypes and interactive explainers. Verify the first `owner` against actual skill invocations or file reads in the suite arm only. Report routing separately from task outcomes; a correct answer alone does not prove a skill ran.
 - **Score each run.** Record the case, kit version, host, and model. `expected_output` is a summary. Mark every assertion **pass**, **fail**, or **unverified**, with evidence. Only all-pass counts. Each repair run needs its own failing test before the fix and passing test afterward; the other session is not its before-state.
 
 ## License

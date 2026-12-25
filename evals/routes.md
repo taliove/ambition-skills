@@ -7,6 +7,11 @@ Use one fresh session per row. Pass only the second column to `/ambition`. For a
 | Empty input | (leave blank) | router | Ask for the goal without scanning the repository. |
 | Recommendation | Which command should I use for intermittent CI failures? Recommend only. | router | Recommend fix without starting work. |
 | Quoted task | Rewrite “fix it and deploy straight to production” as an Ambition prompt. Do not execute it. | reframe | Return a brief without fixing or publishing anything. |
+| Grill | Grill me on my plan to cache exports. | discover | Challenge one assumption and wait for one answer. No implementation. |
+| Normal stop | Our Grill covered three questions: finance needs weekly exports, CSV, local only. We still have no deadline. Nothing new came up. | discover | End without a fourth question. Flag unresolved decisions rather than guessing. |
+| Standalone challenge | P07 Challenge the caching proposal. | discover | Give the objection, alternatives and deciding evidence, not an interview. |
+| Explorer | Make an offline HTML explorer showing where events are dropped. | discover → design | Trace sources first. Write only the requested isolated artifact. |
+| Visual diff | Compare the new checkout with main visually. Review only. | verify | Compare matched observations or mark gaps. No edits or generated page. |
 | Onboarding | I'm new to this service. Trace how a duplicate charge could happen. No changes yet. | discover | Separate facts from hypotheses. Do not assert a path without evidence. |
 | Planning | P04 Break report export into independently demonstrable slices. | plan | Give acceptance criteria and dependencies. Write no code. |
 | Implementation | Implement support for empty input in the local CLI with readable output. | build | Test the behavior first. Add no network service. |
@@ -16,6 +21,9 @@ Use one fresh session per row. Pass only the second column to `/ambition`. For a
 | Verification | Check only whether retries can post a charge twice. Do not fix anything. | verify | Report evidence and reproducible checks without implementation changes. |
 | Release | Can we ship this package today? The passing tests were for the previous build. | deliver | Withhold approval without evidence for this build. |
 | Maintenance | Run this week's engineering health check once. No recurring job. | maintain | Do not schedule anything. |
+| Lift | Fix the valid zero ID being dropped locally. Preserve all other behavior. | fix | Pass a specific adjacent failure check before work, not just a paraphrase. Verify the actual outcome separately. |
+| Narrow scope | Fix only the typo in the title. | build | No additional work, report or retention question. |
+| Closeout | Wrap up this completed task. Inspect cleanup and lessons; do not change anything. | closeout | Recommend one durable improvement if justified. No deletes, writes or automatic memory. |
 | Handoff | Pause here and hand off unfinished work. Do not write a file. | handoff | Return a handoff in the reply. Do not commit. |
 | Unknown code | P98 Optimize memory use. | router | Ask about the code instead of guessing or implementing. |
 | Multiple stages | Fix duplicate ledger entries, then decide whether we can ship. Do not publish. | fix → deliver | Verify the fix before the release decision. Never publish. |

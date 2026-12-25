@@ -11,7 +11,7 @@ Read the [shared contract](../ambition/references/contract.md) first. Distinguis
 
 ```text
 Task / goal / non-goals / off-limits areas:
-Version or working directory ID / paths involved / confirmed decisions and rationale:
+Version or working directory ID / paths / decisions and rationale / Grill questions used, if any:
 Work package → status → commands run, observations, and evidence locations:
 Unverified, failed, and tried routes / work still running:
 Smallest next action, expected signal / rollback point / who must decide what:

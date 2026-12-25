@@ -13,7 +13,8 @@ COMPARISON = ('README.md', 'runs.json', 'pelicans.svg', 'pelicans.png',
               'r3-ds-svg-off.svg', 'r3-ds-svg-on.svg', 'r3-gpt-svg-off.svg',
               'r3-gpt-svg-on.svg', 'r3-sonnet-svg-off.svg', 'r3-sonnet-svg-on.svg')
 SUPPORT = ('LICENSE', 'README.md', 'README.zh-CN.md', 'kit.py', 'pack.py', 'test_kit.py', 'SHA256SUMS',
-           'evals/routes.md', 'evals/evals.json', 'evals/fixture/events.py') + tuple(
+           'evals/OUTCOMES.md', 'evals/outcomes.json',
+           'evals/routes.md', 'evals/evals.json', 'evals/pelican.py', 'evals/fixture/events.py') + tuple(
                f'evals/preview-2/{name}' for name in COMPARISON)
 
 
@@ -23,7 +24,9 @@ def checksums():
 
 
 def pack(destination):
-    docs = {name: local_file(HERE, Path(name)).read_bytes() for name in SUPPORT}
+    latest = ('evals/latest/report.json', 'evals/latest/pelicans.png')
+    extra = latest if any(local_file(HERE, Path(name)).exists() for name in latest) else ()
+    docs = {name: local_file(HERE, Path(name)).read_bytes() for name in SUPPORT + extra}
     skills = {f'skills/{path.as_posix()}': data for path, data in payload().items()}
     with ZipFile(destination, mode='x') as archive:
         for name, data in sorted({**docs, **skills}.items()):

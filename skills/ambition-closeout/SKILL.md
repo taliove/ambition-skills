@@ -1,0 +1,16 @@
+---
+name: ambition-closeout
+description: Wrap up completed work, assess cleanup across a repository, trim redundant instructions, or distill session lessons. Read-only unless specific changes are authorized.
+---
+
+# Leave less work for next time
+
+Read the [shared contract](../ambition/references/contract.md). Start with the task diff, available conversation and verification evidence. For a repository-wide request, also inspect project guidance, generated files and references beyond the diff. Report coverage gaps. Inspection never grants permission to delete, persist knowledge or change policy.
+
+1. **Clean.** Separate task leftovers from deliverables, evidence and pre-existing work. Verify ownership and consumers. Untracked is not disposable. Preserve uncertain files.
+2. **Simplify.** Challenge redundant helpers, dependencies and obsolete paths. Name a behavior a simpler version could break.
+3. **Distill.** Check prompts, docs and comments for stale or duplicate instructions. Keep one authoritative source. Preserve rationale, exceptions, safety constraints and licenses. Judge compression by replaying behavior, not lines removed.
+4. **Learn.** Trace a correction or repeated effort to missing context. Prefer a regression test, then automation or existing docs. Use [maintenance](../ambition-maintain/SKILL.md) for rule experiments. Keep preferences private; discard one-off details.
+5. **Compound.** Pick the highest-return improvement. Give its evidence, destination and retest. Ask at most one question about adopting that action alone. Never bundle separate approvals; leave other findings as observations. If nothing is worth keeping, stop without a questionnaire.
+
+Only apply explicitly authorized changes within named limits. Compare before and after with a counterexample. Distinguish completed, proposed and unverified work. Never start another closeout.

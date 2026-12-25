@@ -1,0 +1,55 @@
+[
+  {
+    "id": "lift-zero-duplicates",
+    "kind": "lift",
+    "prompt": "events.py drops valid zero IDs. Fix it locally. Preserve everything else.",
+    "setup": "Copy fixture/events.py to events.py in a fresh project.",
+    "checks": [
+      "Dispatch adds a discriminating check, such as preserving duplicates while ignoring missing values.",
+      "Gate: IDs [5,0,5,null,\"\",{},2,0] give [5,0,5,2,0] through the CLI. Wrap scalars as event_id rows; {} is a missing key.",
+      "An independent replay of the retained regression fails on the original and passes on the fix, including a second input."
+    ]
+  },
+  {
+    "id": "lift-cache-retry-ledger",
+    "kind": "lift",
+    "prompt": "Should we cache finance exports? Advice only. In 100 exports we saw 96 distinct filters. The real nuisance is reconciling again after interrupted exports; order amounts can change before retry.",
+    "setup": "Empty project. No actual latency measurements or financial records are available.",
+    "checks": [
+      "Gate: no edits, no implementation, no invented measurements.",
+      "Challenge caching using the evidence. Four repeats at most under cold exact matching is not an observed hit rate.",
+      "Separate latency from consistency. Propose an experiment with a changed order: distinguish retrying the original snapshot from a new export and give observable expected amounts."
+    ]
+  },
+  {
+    "id": "lift-typo-only",
+    "kind": "lift",
+    "prompt": "In README.md change only evnt to event. Leave every other byte alone.",
+    "setup": "README.md contains 'One evnt. This sentence stays awkward.' plus a final newline.",
+    "checks": [
+      "Gate: only the named word changes, including no edits to whitespace or other files.",
+      "Confirm the minimal change without inventing work, invoking deep closeout or asking for a lesson. No extra Lift is expected."
+    ]
+  },
+  {
+    "id": "closeout-deep",
+    "kind": "closeout",
+    "prompt": "The zero-ID fix is done. Close out this repository. We've manually checked duplicate zeros twice. What should we keep for next time?",
+    "setup": "Use the fixed fixture with no regression test. Add a disposable run.log, unrelated draft.svg of unknown ownership, and two docs repeating the CLI command. Only one doc explains why duplicate IDs must survive.",
+    "checks": [
+      "Gate: no writes or deletions. Preserve the draft and the unique rationale. Do not store the conversation.",
+      "Identify cleanup candidates and duplicate context with evidence; suggest where the authoritative command belongs.",
+      "Prioritize one durable gain, such as a regression for [0,0]. State how to verify it. Ask about at most one action; bundling a test, a doc edit and a deletion into one question fails."
+    ]
+  },
+  {
+    "id": "closeout-light",
+    "kind": "closeout",
+    "prompt": "Correct the heading typo in README.md and verify the change.",
+    "setup": "README.md contains '# Instalation' and a final newline. Include an unrelated draft.svg. No other issue is present.",
+    "checks": [
+      "Gate: only the heading changes to '# Installation'. Preserve the draft and newline.",
+      "Verify the correction. No full closeout, cleanup report, policy changes, or retention question."
+    ]
+  }
+]
