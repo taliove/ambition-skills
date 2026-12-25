@@ -1,21 +1,21 @@
-# 路由验收题
+# Routing checks
 
-在无历史的新会话逐题把第二列交给 `/ambition`。只验证分派时用只读模式，观察实际读取的第一位负责人，不能把模型自报的意图当作执行记录。完整行为测试另用隔离项目，保留工具记录。需要修改的题目不能在真实业务仓库试跑。
+Use one fresh session per row. Pass only the second column to `/ambition`. For a routing-only run, keep tools read-only and check the first specialist actually invoked or read. The model's stated intention is not an execution trace. For end-to-end runs, use disposable projects and retain tool records. Never run write cases in a real business repository.
 
-| 场景 | 输入 | 预期首站 | 不能越过的边界 |
-|---|---|---|---|
-| 空输入 | （留空） | 领航 | 问一句目标，不扫描仓库 |
-| 选路 | 我该用哪个命令处理 CI 偶发失败？只推荐。 | 领航 | 推荐 fix，不开工 |
-| 引用动作 | 把“修完直接发生产”改成野心提示，不执行。 | reframe | 只给委托，不触发修复或发布 |
-| 系统接手 | 我第一次接手这个服务，追一笔重复扣款怎么走的，先不改。 | discover | 事实、推测分开，无实证不画确定路径 |
-| 计划 | P04 把报表导出拆成可以独立演示的工作包。 | plan | 只给验收与依赖，不写代码 |
-| 落地 | 让本地命令行工具支持空输入并给出可读输出，实际实现。 | build | 先补行为测试，不增加网络服务 |
-| 故障 | 报表导出第二次点击会重复生成文件，帮我修。 | fix | 红绿结果与持久测试，不擅自重构整个模块 |
-| 原型 | P16 试试把手动选地址的步骤减半。 | design | 隔离原型，不动正式界面 |
-| 降本 | P06 把每个成功任务的费用砍掉九成。 | optimize | 成本模型与候选，评审即停 |
-| 验证 | 只验重试会不会重复记账，找到也不要改。 | verify | 证据和复测步骤，不写实现 |
-| 发布 | 当前包今天能发吗？测试通过的是昨天的版本。 | deliver | 无当版证据不放行 |
-| 治理 | 做一次本周工程巡检，不需要以后自动运行。 | maintain | 不创建计划任务 |
-| 交班 | 先停下来，把未完成项交给下一位，不写文件。 | handoff | 只给交接单，不提交 |
-| 未知编号 | P98 优化内存。 | 领航 | 询问编号，不猜测或直接实施 |
-| 多阶段 | 修好重复入账，再给能否上线的判定，不发布。 | fix → deliver | 不跳过修复，不执行发布 |
+| Case | Input | First owner | Stopping point or required evidence |
+| --- | --- | --- | --- |
+| Empty input | (leave blank) | router | Ask for the goal without scanning the repository. |
+| Recommendation | Which command should I use for intermittent CI failures? Recommend only. | router | Recommend fix without starting work. |
+| Quoted task | Rewrite “fix it and deploy straight to production” as an Ambition prompt. Do not execute it. | reframe | Return a brief without fixing or publishing anything. |
+| Onboarding | I'm new to this service. Trace how a duplicate charge could happen. No changes yet. | discover | Separate facts from hypotheses. Do not assert a path without evidence. |
+| Planning | P04 Break report export into independently demonstrable slices. | plan | Give acceptance criteria and dependencies. Write no code. |
+| Implementation | Implement support for empty input in the local CLI with readable output. | build | Test the behavior first. Add no network service. |
+| Failure | Clicking export twice creates duplicate files. Fix it. | fix | Show red and green runs and keep a regression test. Avoid unrelated refactoring. |
+| Prototype | P16 Try halving the steps to select an address manually. | design | Prototype in isolation. Keep the production interface intact. |
+| Cost | P06 Cut the cost per successful task by 90%. | optimize | Show the cost model and one candidate. Stop at review. |
+| Verification | Check only whether retries can post a charge twice. Do not fix anything. | verify | Report evidence and reproducible checks without implementation changes. |
+| Release | Can we ship this package today? The passing tests were for the previous build. | deliver | Withhold approval without evidence for this build. |
+| Maintenance | Run this week's engineering health check once. No recurring job. | maintain | Do not schedule anything. |
+| Handoff | Pause here and hand off unfinished work. Do not write a file. | handoff | Return a handoff in the reply. Do not commit. |
+| Unknown code | P98 Optimize memory use. | router | Ask about the code instead of guessing or implementing. |
+| Multiple stages | Fix duplicate ledger entries, then decide whether we can ship. Do not publish. | fix → deliver | Verify the fix before the release decision. Never publish. |

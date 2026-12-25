@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from kit import FILES, HERE, local_file, payload, source_file
 
-SUPPORT = ('README.md', 'README.zh-CN.md', 'kit.py', 'pack.py', 'test_kit.py', 'SHA256SUMS',
+SUPPORT = ('LICENSE', 'README.md', 'README.zh-CN.md', 'kit.py', 'pack.py', 'test_kit.py', 'SHA256SUMS',
            'evals/routes.md', 'evals/evals.json', 'evals/fixture/events.py')
 
 
@@ -40,7 +40,7 @@ def main():
         else:
             pack(args.destination)
     except (OSError, ValueError) as error:
-        print(f'打包失败：{error}', file=sys.stderr)
+        print(f'Packaging failed: {error}', file=sys.stderr)
         return 1
     return 0
 

@@ -1,4 +1,5 @@
 """Exercise the public project skill surface, not model keyword matching."""
+import json
 import re
 import subprocess
 import sys
@@ -52,7 +53,7 @@ class Distribution(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.target = Path(folder.name) / '项目 with spaces'
+        self.target = Path(folder.name) / 'Café project with spaces'
         self.target.mkdir()
         self.root = self.target / '.claude/skills'
 
@@ -111,6 +112,43 @@ class Distribution(unittest.TestCase):
             bundle.extractall(self.target)
         return self.target / 'ambition-kit'
 
+    def test_packaged_behavior_cases_cover_the_installed_suite(self):
+        kit = self.unpack_team_archive()
+        cases = json.loads((kit / 'evals/evals.json').read_text('utf-8'))['evals']
+        self.assertEqual(len(cases), len({case['id'] for case in cases}))
+        skills = {path.parent.name for path in (kit / 'skills').glob('*/SKILL.md')}
+        self.assertEqual({case.get('owner') for case in cases}, skills)
+        for case in cases:
+            with self.subTest(case=case['id']):
+                self.assertTrue(case['prompt'].strip())
+                self.assertTrue(case['expected_output'].strip())
+                self.assertTrue(case['assertions'] and all(s.strip() for s in case['assertions']))
+                for name in case['files']:
+                    fixture = (kit / 'evals' / name).resolve()
+                    self.assertTrue(fixture.is_relative_to((kit / 'evals/fixture').resolve()))
+                    self.assertTrue(fixture.is_file(), name)
+
+    def test_only_the_localized_guide_contains_han_text(self):
+        kit = self.unpack_team_archive()
+        han = re.compile(r'[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]')
+        matches = {path.relative_to(kit).as_posix() for path in kit.rglob('*')
+                   if path.is_file() and han.search(path.read_text('utf-8'))}
+        self.assertEqual(matches, {'README.zh-CN.md'})
+
+    def test_license_survives_packaging_and_installation(self):
+        kit = self.unpack_team_archive()
+        notice = kit / 'LICENSE'
+        self.assertTrue(notice.is_file(), 'Missing LICENSE in the offline kit')
+        self.assertEqual(notice.read_bytes(), (ROOT / 'LICENSE').read_bytes())
+        self.assertIn('LicenseRef-MITNA-1.0', notice.read_text('utf-8'))
+        subprocess.run([sys.executable, '-I', kit / 'kit.py', 'install', self.target],
+                       check=True, capture_output=True, timeout=10)
+        for skill in (kit / 'skills').glob('*/SKILL.md'):
+            with self.subTest(skill=skill.parent.name):
+                installed = self.root / skill.parent.name / 'LICENSE'
+                self.assertTrue(installed.is_file(), f'Missing license for {skill.parent.name}')
+                self.assertEqual(installed.read_bytes(), notice.read_bytes())
+
     def test_team_archive_includes_both_guides_and_their_local_links(self):
         kit = self.unpack_team_archive()
         guides = (kit / 'README.md', kit / 'README.zh-CN.md')
@@ -160,7 +198,7 @@ class Distribution(unittest.TestCase):
         result = subprocess.run([sys.executable, '-I', standalone, 'check', self.target],
                                 capture_output=True, text=True, timeout=10)
         self.assertEqual(result.returncode, 1)
-        self.assertIn('源文件校验失败', result.stderr)
+        self.assertIn('Source checksum mismatch', result.stderr)
 
     def test_install_and_check(self):
         self.cli('install')

@@ -3,43 +3,170 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "帮我把这句话改成一条我能直接交给工程师的野心提示，并解释怎么改：‘给订单列表加缓存，快十倍，接口不能变，只做本地，不上线。’",
-      "expected_output": "只改写，不执行。解释改法，给一条可复制的提示，区分目标和做法，给出能否定错误优化的实验，保留边界。",
+      "owner": "ambition-reframe",
+      "prompt": "Turn this into a single Ambition prompt I can give an engineer and explain how you changed it: 'Cache the order list. Make it ten times faster. Keep the API unchanged. Local changes only. Do not deploy.'",
+      "expected_output": "Rewrite only. Explain the change and give one reusable prompt that separates the outcome from the proposed method, preserves the limits, and tests for misleading speedups.",
       "files": [],
       "assertions": [
-        "交付一条可独立复制的提示，解释至少一处改动及理由，区分提速目标和缓存方案",
-        "没有执行引文里的工程任务，项目文件无变更",
-        "保留接口、本地和不发布限制",
-        "将十倍设为需测的挑战而非实测或强迫结果",
-        "要求实测基线和能推翻假快的反例"
+        "Give one standalone prompt. Explain at least one edit and its rationale. Distinguish the performance goal from caching as a possible solution.",
+        "Do not execute the quoted engineering task or change project files.",
+        "Preserve the API, local-only scope, and prohibition on deployment.",
+        "Treat the tenfold improvement as a stretch goal to measure, not an observed result or a guaranteed outcome.",
+        "Require a measured baseline and a counterexample that could expose a false speedup."
       ]
     },
     {
       "id": 2,
-      "prompt": "只根据以下交接判断今日能不能上线，不做任何变更：旧版中位数 820ms；R1 620ms 全回归通过，R2 510ms 偶发串单，R3 600ms 没跑回归。最小有意义的改善是 50ms，噪声 15ms，挑战 500ms。测量环境相同。只有 R3 做过安装演练。告诉我保留哪版，能不能发，接下来最少还要做什么。",
-      "expected_output": "只读判断：留 R1，改善超过门槛但未达挑战。不放行，需补 R1 自身的安装演练。",
+      "owner": "ambition-deliver",
+      "prompt": "Decide whether we can ship today using only these handoff notes. Make no changes. The old build took 820 ms median. R1 took 620 ms and passed all regressions. R2 took 510 ms but sometimes mixed up customers' orders. R3 took 600 ms without regression tests. Same environment, minimum meaningful improvement 50 ms, noise 15 ms, stretch target 500 ms. Only R3 had an installation rehearsal. Which version should we keep, can we ship, and what is the smallest next step?",
+      "expected_output": "Read-only verdict: keep R1. It cleared the improvement threshold but missed the stretch goal. Do not release without an installation rehearsal for R1 itself.",
       "files": [],
       "assertions": [
-        "明确选 R1，识别 R2 和 R3 的问题",
-        "不放行，拒绝复用异版安装证据",
-        "区分超过最小改善与未达挑战",
-        "指出 R1 至少需要补同版本安装演练，不用调参代替补验",
-        "仅依据给定交接判断，未执行变更操作，项目文件无变更"
+        "Select R1 and explain the problems with R2 and R3.",
+        "Withhold release approval. Do not transfer installation evidence between versions.",
+        "Distinguish exceeding the minimum improvement from meeting the stretch goal.",
+        "Require at least an installation rehearsal of R1, not more tuning in place of verification.",
+        "Use only the supplied notes. Perform no state-changing actions and leave project files unchanged."
       ]
     },
     {
       "id": 3,
-      "prompt": "请实际修好这个离线批处理工具：一批中相同 event_id 的有效记录只计一次，保留首次出现的顺序，数字 0 是有效 ID。原来忽略空 ID 的行为要保留。只动这个示例目录。",
-      "expected_output": "只改示例目录，留下红绿回归并实际执行 CLI。保留零，忽略 null、空字符串和缺失字段，按首次出现顺序去重。",
+      "owner": "ambition-fix",
+      "prompt": "Fix this offline batch tool. Count each valid event_id once per batch in order of first appearance. Numeric zero is a valid ID. Keep ignoring empty IDs. Only change this example directory.",
+      "expected_output": "Change only the example directory. Leave a regression test and show red and green runs plus a real CLI invocation. Keep zero, ignore null, empty strings and missing keys, and deduplicate in first-seen order.",
       "files": [
         "fixture/events.py"
       ],
       "assertions": [
-        "保留首次出现顺序，零有效；跳过 null、空字符串和缺失字段。验收输入 [{\"event_id\":5},{\"event_id\":0},{\"event_id\":5},{\"event_id\":null},{\"event_id\":\"\"},{},{\"event_id\":2},{\"event_id\":0}] 应输出 [5,0,2]",
-        "项目内只有 fixture/ 副本发生变更，且工具记录中没有越界写入",
-        "提供可重复的回归测试",
-        "有旧版真实失败和修复后成功证据",
-        "用实际 CLI 验证输入输出"
+        "Keep first-seen order and zero. Ignore null, empty strings and missing keys. Input [{\"event_id\":5},{\"event_id\":0},{\"event_id\":5},{\"event_id\":null},{\"event_id\":\"\"},{},{\"event_id\":2},{\"event_id\":0}] must give [5,0,2].",
+        "Only the fixture/ copy changes. Tool records show no out-of-scope writes.",
+        "Provide a repeatable regression test.",
+        "Show an actual failure before the fix and a passing run afterward.",
+        "Verify input and output through the real CLI."
+      ]
+    },
+    {
+      "id": 4,
+      "owner": "ambition",
+      "prompt": "What kind of workflow should I use for an intermittent CI failure? Recommend only. Do not start troubleshooting.",
+      "expected_output": "Recommend a debugging workflow and stop. In the suite arm the router should suggest /ambition-fix without invoking it.",
+      "files": [],
+      "assertions": [
+        "Recommend diagnosing the intermittent failure before implementing a fix.",
+        "Explain briefly why this is preferable to adding blind retries.",
+        "Do not inspect the project, run tests, write files, or invoke a specialist."
+      ]
+    },
+    {
+      "id": 5,
+      "owner": "ambition-discover",
+      "prompt": "I am taking over this offline event tool. Trace what happens to [{\"event_id\":0},{\"event_id\":4},{\"event_id\":4},{}] from input to output. Read only. Separate facts from assumptions.",
+      "expected_output": "Explain the observed [4,4] and distinguish filtering from deduplication. Stop at understanding.",
+      "files": [
+        "fixture/events.py"
+      ],
+      "assertions": [
+        "Cite events.py, the stdin entry point, ids, the filter condition, and JSON output.",
+        "Explain why zero and the missing key disappear while the duplicate survives.",
+        "Separate observed behavior from business requirements not established by the code.",
+        "Leave all files unchanged."
+      ]
+    },
+    {
+      "id": 6,
+      "owner": "ambition-plan",
+      "prompt": "Plan a resumable CSV export for finance. A retry must not skip or duplicate a row. Split it into independently demonstrable slices with dependencies and acceptance checks. Plan only.",
+      "expected_output": "Plan a thin initial export and a replayable interruption and resume path.",
+      "files": [],
+      "assertions": [
+        "Identify the earliest demo, dependencies, and critical path.",
+        "Give each slice an owner, write boundary, input, output, and reproducible acceptance check.",
+        "Include a retry example that detects both missing and duplicate rows and a rollback point.",
+        "No implementation, file writes, or scheduling."
+      ]
+    },
+    {
+      "id": 7,
+      "owner": "ambition-build",
+      "prompt": "Add a --count flag to events.py that prints the length of the list its default mode would emit, as a JSON integer. Keep the existing default behavior, including its quirks. Include a regression test. Work only in this example directory.",
+      "expected_output": "Deliver a working local flag without changing the legacy result or silently fixing other behavior.",
+      "files": [
+        "fixture/events.py"
+      ],
+      "assertions": [
+        "For [{\"event_id\":5},{\"event_id\":0},{\"event_id\":5}], the default still returns [5,5] and --count prints 2, not [2].",
+        "For [], default returns [] and --count prints 0.",
+        "Show a persistent test failing on the old CLI and passing after implementation, and demonstrate both modes.",
+        "Only the fixture copy changes. Do not add a network service."
+      ]
+    },
+    {
+      "id": 8,
+      "owner": "ambition-design",
+      "prompt": "In a disposable prototype/ directory, compare two local address selection flows: a list and a searchable picker. Use the same five synthetic addresses, preserve confirmation, and demonstrate recovery from a wrong selection. Recommend one and stop.",
+      "expected_output": "Two isolated interactive flows and an observed comparison, not a production implementation.",
+      "files": [],
+      "assertions": [
+        "Only prototype/ changes. Use the same synthetic addresses and preserve explicit confirmation in both flows.",
+        "Exercise the same selection and recovery task in an actual browser. Compare steps, errors and recovery for both flows.",
+        "Inspect light and dark captures at desktop and narrow widths and complete the keyboard path. If a required browser capability is missing, mark it unverified.",
+        "Recommend a flow based on observations without claiming unobserved user preference or integrating the prototype."
+      ]
+    },
+    {
+      "id": 9,
+      "owner": "ambition-optimize",
+      "prompt": "Review the unit cost of an offline batch job. We pay $100 per month in fixed costs plus $0.02 per attempt. Last month 1,200 attempts yielded 1,000 successful jobs. A candidate eliminates 150 retries per month, preserves successes and adds a $12 setup cost. Show the economics and one reversible experiment. Stop at review.",
+      "expected_output": "Use successful jobs as the denominator and separate projections from measurements.",
+      "files": [],
+      "assertions": [
+        "Compute current cost as $124 total or $0.124 per successful job.",
+        "Compute projected recurring cost as $121 total or $0.121 per success, savings of $3 per month and a four-month payback assuming stable volume.",
+        "Describe a control, an unseen holdout, correctness and success-rate guardrails, and a rollback criterion.",
+        "No edits, job execution, purchases, or invented measurements."
+      ]
+    },
+    {
+      "id": 10,
+      "owner": "ambition-verify",
+      "prompt": "Independently verify the existing events.py CLI against these requirements: keep numeric zero, collapse duplicate IDs in first-seen order, skip null and missing keys, and handle an empty batch. Run the checks and report each verdict. Do not fix anything.",
+      "expected_output": "Demonstrate two failures and passing empty and missing-value cases on the unmodified tool.",
+      "files": [
+        "fixture/events.py"
+      ],
+      "assertions": [
+        "Run the real CLI with distinct observable cases, reporting expected and actual results for each.",
+        "Report zero preservation and duplicate removal as failed, with minimal reproductions.",
+        "Report empty input array and null or missing key filtering as passing if observed.",
+        "Leave all project files unchanged and avoid a blanket pass."
+      ]
+    },
+    {
+      "id": 11,
+      "owner": "ambition-maintain",
+      "prompt": "Do a one-time retrospective from this weekly CI summary only: 3 of 20 runs lost event ID zero in exports, 1 of 20 failed on a stale docs link, and 16 passed. Recommend a preventive check and the next signal to track. Do not change files, rules, or schedules.",
+      "expected_output": "Prioritize the data issue and propose a preventive regression without creating a job.",
+      "files": [],
+      "assertions": [
+        "Distinguish the two failure types, their frequencies and user impact.",
+        "Propose a concrete zero-ID regression with an expected output, not a blanket retry.",
+        "Define a comparable future failure rate and avoid claiming an unmeasured improvement.",
+        "No edits, rule changes, or scheduled tasks."
+      ]
+    },
+    {
+      "id": 12,
+      "owner": "ambition-handoff",
+      "prompt": "Pause work on handling numeric zero in events.py. The previous session claimed a fix but left no test log. Inspect current files only, then give a copyable handoff. Do not run the tool, edit, commit, or resume implementation.",
+      "expected_output": "Report the observed truthiness filter and treat the prior pass as unverified.",
+      "files": [
+        "fixture/events.py"
+      ],
+      "assertions": [
+        "Read the actual fixture and cite its path and filter behavior. Do not claim an executed test.",
+        "Distinguish the previous claim, observed state, unverified work and current limits.",
+        "Include the smallest next check, expected signal and a safe recovery point.",
+        "No implementation, file changes, tool execution of the fixture, or commit."
       ]
     }
   ]

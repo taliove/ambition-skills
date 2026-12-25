@@ -12,18 +12,18 @@ COMMANDS = ('ambition', 'ambition-reframe', 'ambition-discover', 'ambition-plan'
 FILES = tuple(Path(name, 'SKILL.md') for name in COMMANDS) + (
     Path('ambition/references/contract.md'), Path('ambition/references/index.md'),
     Path('ambition/references/rebuild.md'), Path('ambition-reframe/examples.md'),
-)
+) + tuple(Path(name, 'LICENSE') for name in COMMANDS)
 
 
 def parse_manifest(text):
     rows = tuple(line.split('  ', 1) for line in text.splitlines())
     if len(rows) != len(FILES) or any(len(row) != 2 for row in rows):
-        raise ValueError('校验清单不完整，请重新获取完整套件')
+        raise ValueError('Incomplete checksum manifest. Obtain a fresh copy of the kit.')
     if any(not re.fullmatch('[0-9a-f]{64}', digest) for digest, _ in rows):
-        raise ValueError('校验值格式不正确')
+        raise ValueError('Invalid SHA-256 digest format.')
     hashes = {name: digest for digest, name in rows}
     if set(hashes) != {path.as_posix() for path in FILES}:
-        raise ValueError('校验清单与套件不匹配')
+        raise ValueError('The checksum manifest does not match this kit.')
     return {path: hashes[path.as_posix()] for path in FILES}
 
 
@@ -32,19 +32,19 @@ def local_file(base, relative):
     for part in relative.parts:
         path = path / part
         if path.is_symlink() or getattr(path, 'is_junction', lambda: False)():
-            raise ValueError(f'拒绝链接路径：{path}')
+            raise ValueError(f'Refusing a linked path: {path}')
         if not path.exists():
             continue
         expected = path.is_file if path == base / relative else path.is_dir
         if not expected():
-            raise ValueError(f'路径类型不符：{path}')
+            raise ValueError(f'Unexpected file or directory type: {path}')
     return path
 
 
 def source_file(rel):
     path = local_file(HERE, Path('skills') / rel)
     if not path.is_file():
-        raise ValueError(f'缺少技能源文件：{path}，请恢复完整的 skills/ 目录')
+        raise ValueError(f'Missing skill source: {path}. Restore the complete skills/ directory.')
     return path
 
 
@@ -53,19 +53,19 @@ def payload():
     contents = {rel: source_file(rel).read_bytes() for rel in hashes}
     for rel, data in contents.items():
         if hashlib.sha256(data).hexdigest() != hashes[rel]:
-            raise ValueError(f'源文件校验失败：{rel}')
+            raise ValueError(f'Source checksum mismatch: {rel}')
     return contents
 
 
 def distribute(project, install):
     if not project.is_dir() or project == Path.home().resolve():
-        raise ValueError(f'需要现有项目根目录，不能为用户主目录：{project}')
+        raise ValueError(f'Expected an existing project directory other than your home directory: {project}')
     root = Path('.claude/skills')
     contents = payload()
     targets = {local_file(project, root / rel): data for rel, data in contents.items()}
     for target, data in targets.items():
         if target.exists() and target.read_bytes() != data:
-            raise ValueError(f'内容不一致：{target}，请先比较并备份现有版本')
+            raise ValueError(f'File differs: {target}. Compare and back up your existing version first.')
     for target, data in targets.items():
         if install and not target.exists():
             local_file(project, target.relative_to(project))
@@ -73,19 +73,19 @@ def distribute(project, install):
             with target.open('xb') as stream:
                 stream.write(data)
         if target.read_bytes() != data:
-            raise ValueError(f'复核失败：{target}')
-    print(f'已核验 {len(COMMANDS)} 个技能，{len(contents)} 个文件：{project / root}')
+            raise ValueError(f'Verification failed: {target}')
+    print(f'Verified {len(COMMANDS)} skills and {len(contents)} files: {project / root}')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('install', 'check'))
-    parser.add_argument('project', type=Path, help='现有项目根目录')
+    parser.add_argument('project', type=Path, help='Root of an existing project')
     args = parser.parse_args()
     try:
         distribute(args.project.resolve(), args.action == 'install')
     except (OSError, ValueError) as error:
-        print(f'未完成：{error}', file=sys.stderr)
+        print(f'Operation failed: {error}', file=sys.stderr)
         return 1
     return 0
 

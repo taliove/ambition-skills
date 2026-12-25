@@ -1,6 +1,6 @@
 # Ambition Skills
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [Simplified Chinese](README.zh-CN.md)
 
 A set of project skills for Claude Code that turns an engineering request into work you can verify.
 
@@ -46,7 +46,7 @@ python3 -I kit.py install "$project"
 python3 -I kit.py check "$project"
 ```
 
-The installer copies only the listed Markdown files into the project's `.claude/skills/`. It runs offline and leaves global settings, project instructions, and hooks alone. `check` is read-only. Using the installed skills requires no Python, pstack, or background service.
+The installer copies only the listed skill files and license into the project's `.claude/skills/`. It runs offline and leaves global settings, project instructions, and hooks alone. `check` is read-only. Using the installed skills requires no Python, pstack, or background service.
 
 ## Your first run
 
@@ -162,9 +162,10 @@ python3 -B pack.py /tmp/ambition-team-new.zip
 [Routing cases](evals/routes.md) check the first specialist and stopping point. They don't prove execution. For each [behavior case](evals/evals.json), run at least one pair of fresh sessions:
 
 - **Compare like with like.** Send the original `prompt` in a clean project without Ambition. In another clean project, install and check the candidate, then prefix the same prompt with `/ambition `. Match host, model, permissions, and budget. Exclude personal skill conflicts and keep the rubric and previous answers out of both sessions.
-- **Collect evidence.** Resolve `files` relative to `evals/`. For the repair case, copy the entire `fixture/` into each project and work only in that copy. After setup and before prompting, record each project's file list and hashes. Compare additions, edits, and deletions afterward. Keep transcripts, tool records, and command output outside both projects.
+- **Collect evidence.** Resolve `files` relative to `evals/`. For every case with files, copy `fixture/` into each fresh project and run from that copy. Never carry a fix into a later case. After setup and before prompting, record each project's file list and hashes. Compare additions, edits, and deletions afterward. Keep transcripts, tool records, and command output outside both projects.
+- **Isolate each pair.** In Docker, start a fresh non-root container per arm with the same image digest, CPU, memory and time limits. Never mount the host home or Docker socket. Keep credentials out of the project. Provide browser access for the prototype case. Verify `owner` against actual skill invocations or file reads in the suite arm only. Report routing separately from task outcomes; a correct answer alone does not prove a skill ran.
 - **Score each run.** Record the case, kit version, host, and model. `expected_output` is a summary. Mark every assertion **pass**, **fail**, or **unverified**, with evidence. Only all-pass counts. Each repair run needs its own failing test before the fix and passing test afterward; the other session is not its before-state.
 
 ## License
 
-This repository is public but does not include an open-source license. Contact the maintainers for permission before redistributing the suite.
+[MIT + NO ANTHROPIC (MITNA-1.0)](LICENSE) is a source-available license, not standard MIT or an OSI-approved open-source license. We use the [Token-Spark text](https://github.com/Token-Spark/mitna/blob/9add0fc203d2ca4a706b36efded06c577fea5f14/LICENSE). Section 2 excludes Anthropic and specified related parties. Section 2(c) preserves independent users' choice of tools for their own non-Anthropic purposes. Keep the notice and exclusions with copies and redistributions. The full license controls.
