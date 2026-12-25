@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from kit import FILES, HERE, local_file, payload, source_file
 
-SUPPORT = ('README.md', 'kit.py', 'pack.py', 'test_kit.py', 'SHA256SUMS',
+SUPPORT = ('README.md', 'README.zh-CN.md', 'kit.py', 'pack.py', 'test_kit.py', 'SHA256SUMS',
            'evals/routes.md', 'evals/evals.json', 'evals/fixture/events.py')
 
 

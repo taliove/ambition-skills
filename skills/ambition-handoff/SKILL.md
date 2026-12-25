@@ -1,22 +1,22 @@
 ---
 name: ambition-handoff
-description: 野心协议上下文接力。要求暂停并交接、生成进度单、从指定交接单接续，或复核上个会话留下的未完成工作。
+description: Pause work, write a handoff, report progress, or resume unfinished work from a previous session. Recheck current evidence and permissions before continuing.
 ---
 
-# 下一位不需要相信你的记忆
+# The next person should not have to trust your memory
 
-先读[共同契约](../ambition/references/contract.md)。区分记录、暂停、恢复。暂停不启动新包，不自动提交或清理用户改动。只记录时不打断已授权执行。
+Read the [shared contract](../ambition/references/contract.md) first. Distinguish recording, pausing, and resuming. When pausing, start no new work, make no commits, and leave user changes intact. A checkpoint alone does not pause authorized work.
 
-**记录**：在安全边界核实磁盘与运行状态，区分已落盘、仅建议、后台仍在运行和受阻。默认直接给可复制交接单；要求持久接力时按项目约定写入已确认的项目内路径，没有约定时新建不冲突的 `docs/handoffs/任务短名.md`，每包更新同一份。先检查路径、现有内容及链接目标，不覆盖无关材料；只读就只在回复中给出。
+**Record**: At a safe boundary, verify on-disk and runtime state, distinguishing saved changes, proposals, background work, and blockers. By default, give a copyable handoff directly; when a persistent handoff is requested, write to a confirmed in-project path per project conventions; without a convention, create a non-conflicting `docs/handoffs/<short-task-name>.md` and update the same file for each package. Check the path, existing content, and link targets first; do not overwrite unrelated material; in read-only mode, provide it only in the reply.
 
 ```text
-任务 / 目标 / 非目标 / 禁区：
-版本或工作目录标识 / 涉及路径 / 已确认决定及依据：
-工作包 → 状态 → 执行命令、观察与证据位置：
-未验证、失败与尝试过的路线 / 仍运行的工作：
-下一步最小动作、预期信号 / 回退点 / 需谁决定什么：
+Task / goal / non-goals / off-limits areas:
+Version or working directory ID / paths involved / confirmed decisions and rationale:
+Work package → status → commands run, observations, and evidence locations:
+Unverified, failed, and tried routes / work still running:
+Smallest next action, expected signal / rollback point / who must decide what:
 ```
 
-**恢复**：只读用户提供的交接单或当前项目明确匹配的记录。多个候选无法区分就问哪一份。把历史总结当线索而非事实或授权；核对当前版本、改动归属、实际文件与关键证据。版本漂移只重验受影响项。没有证据不能继承“通过”，发现冲突先保护现有工作。
+**Resume**: Read only the handoff provided by the user or a record that clearly matches the current project. If multiple candidates cannot be distinguished, ask which one. Treat historical summaries as clues, not facts or authorization; verify the current version, change ownership, actual files, and key evidence. On version drift, re-verify only the affected items. Without evidence, never inherit a "pass"; on conflict, protect existing work first.
 
-只问进度就交差异和恢复点；明确继续时用[入口的分派表](../ambition/SKILL.md)选择首个未完成包的专业技能直接执行，传入当前约束和已核结果。不要把“继续”再次路由到接力，不重复外部动作，不恢复旧权限。
+If asked only for progress, report what changed and where to resume; when explicitly told to continue, use the [entry point's dispatch table](../ambition/SKILL.md) to select the specialist skill for the first unfinished package and execute it directly, passing current constraints and verified results. Do not route "continue" back to handoff, do not repeat external actions, and do not restore old permissions.

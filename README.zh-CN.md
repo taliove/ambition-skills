@@ -1,0 +1,170 @@
+# Ambition Skills · 野心协议
+
+[English](README.md) · **简体中文**
+
+一套面向 Claude Code 的项目技能。你说清楚想交付什么，Ambition 负责选流程、完成获准的工作，并给出可以复验的证据。
+
+```text
+/ambition 修复报表导出重试后出现重复行的问题。先用失败测试复现，再修复。不要部署。
+```
+
+这条需求的关键在于**第二次尝试**。第一次导出成功，不能证明重试时不会重复。Ambition 要验证的就是这个区别，也要记住你说的“不要部署”。
+
+设计受 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 启发，运行不依赖它。日常只需记住一个入口：**`/ambition`**。
+
+[安装](#安装) · [第一次使用](#第一次使用) · [技能](#选择技能) · [野心协议](#野心协议) · [参与贡献](#参与贡献) · [许可](#许可)
+
+## 安装
+
+已经装好？直接看[第一次使用](#第一次使用)。同一项目**只选一种安装方式**。请安装整套技能：入口需要调用同级技能，各专用技能也依赖共用契约。
+
+### 使用 npx（推荐）
+
+需要 Node.js 22.20+，并已通过 Git 获得该私有仓库的读取权限。在**目标项目根目录**运行：
+
+```sh
+npx skills add taliove/ambition-skills -p -a claude-code --skill '*' --copy
+```
+
+先检查变更列表，再确认安装。`-p` 限定当前项目，`-a claude-code` 只选 Claude Code，`--copy` 复制文件而不创建符号链接。保留 `'*'` 的引号。不要用 `--all` 替代，它还会选中其他客户端并跳过确认。
+
+```sh
+npx skills list -a claude-code
+```
+
+检查列表里是否有 `ambition` 和各个专用技能（列表不带 `/`）。[Vercel Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) 管理项目安装及 `skills-lock.json`。仓库名安装拉取的是 GitHub 上的版本，不包含尚未推送的改动。要试用本地版本，把 `taliove/ambition-skills` 换成仓库的绝对路径。分享锁文件前先检查内容，本地路径可能包含个人信息。
+
+### 离线安装或按清单校验
+
+无法访问 GitHub、不想使用第三方工具，或需要套件自带的摘要校验和冲突保护时，选择此方式。使用可信的仓库副本，或将团队 ZIP 解压到目标项目以外的空目录。运行前，先通过可信渠道核对 ZIP 摘要。包内校验清单能检查内容是否一致，不能证明来源。
+
+在仓库根目录或解压出的 `ambition-kit/` 中执行以下命令。需要 **Python 3.10+**，仅使用标准库。示例适用于 macOS 和 Linux：
+
+```sh
+project='/现有项目的绝对路径'
+python3 -I kit.py install "$project"
+python3 -I kit.py check "$project"
+```
+
+安装器离线运行，只把清单中的 Markdown 文件复制到项目的 `.claude/skills/`，不修改全局设置、项目指令或启动钩子。`check` 只读。日常使用不需要 Python、pstack 或后台服务。
+
+## 第一次使用
+
+在**目标项目根目录**新开 Claude Code 会话，先试一句不应该引起任何改动的请求：
+
+```text
+/ambition CI 测试偶尔失败，我该用哪个命令排查？只推荐，不执行。
+```
+
+预期是推荐 `/ambition-fix`，不跑测试、不改文件。没有上下文时，单独输入 `/ambition` 应只询问目标。技能指令用英文编写，你仍然可以用中文沟通。
+
+如果找不到命令，检查启动目录、是否已重新打开会话、技能是否被禁用，以及个人同名命令是否遮蔽了项目技能。普通对话是否自动触发由客户端决定；希望明确选中时，直接用斜杠命令。详见 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。
+
+## 同一个导出需求，三种不同的委托
+
+**先把需求写好。** 拿到一条可以直接复制的提示和改写理由，不会执行引号里的工作。
+
+```text
+/ambition-reframe 帮我改写这句话：“大报表导出快一点，只做本地改动。”
+```
+
+**再委托实施。** 说明谁要用、什么可以改、什么必须保持不变，以及出现什么情况就算失败。
+
+```text
+/ambition 让财务按当前筛选条件导出报表。中断后重试不能漏行或重复。请在本地实现并验证，保持接口不变。
+```
+
+**最后独立判断能否发布。** 昨天的构建通过测试，不代表今天的包可用。上一条委托允许写入，这一条并不继承。
+
+```text
+/ambition 今天这个包能发吗？只核对当前构建的证据，不改代码，不部署。
+```
+
+## 选择技能
+
+[**`/ambition`**](skills/ambition/SKILL.md) 根据你想拿到的结果选择第一位负责人。知道该从哪里开始时，也可以直接调用专用命令。
+
+| 想做什么 | 命令 | 应该得到什么 |
+| --- | --- | --- |
+| 把想法改写成委托 | [`/ambition-reframe`](skills/ambition-reframe/SKILL.md) | 可复制的提示，不执行原任务 |
+| 接手陌生系统 | [`/ambition-discover`](skills/ambition-discover/SKILL.md) | 一条可追踪的业务路径、假设和待核实项 |
+| 决定先做什么 | [`/ambition-plan`](skills/ambition-plan/SKILL.md) | 可验收的工作包、依赖与取舍 |
+| 交付功能 | [`/ambition-build`](skills/ambition-build/SKILL.md) | 能走通的用户路径与回归证据 |
+| 修复故障 | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | 复现、修复与回归测试 |
+| 减少操作阻力 | [`/ambition-design`](skills/ambition-design/SKILL.md) | 按委托交付隔离原型或实测过的交互 |
+| 提速、降本或缩小体积 | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | 同口径实测，以及保留或淘汰改动的理由 |
+| 独立验收 | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | 反例和逐项结论 |
+| 判断能否发布 | [`/ambition-deliver`](skills/ambition-deliver/SKILL.md) | 针对具体版本的结论、缺口和回退步骤 |
+| 排查反复出现的问题 | [`/ambition-maintain`](skills/ambition-maintain/SKILL.md) | 一次巡检或复盘，不默认建立定时任务 |
+| 暂停或接续工作 | [`/ambition-handoff`](skills/ambition-handoff/SKILL.md) | 可复制的交接单，或重新核实过的起点 |
+
+## 野心协议
+
+技能按 [Agent Skills 格式规范](https://agentskills.io/specification)组织，方便客户端发现和加载。**野心协议**约定技能如何协作。平时用自然语言就够了，不必背编号。
+
+| 规则 | 实际怎么做 |
+| --- | --- |
+| 明确交付目标 | 说清谁要完成什么、有哪些证据、哪些不能动、什么结果算失败。 |
+| 指定当前负责人 | 入口选择下一位负责人。并行任务各有独立的写入范围，由一位负责人整合复验。 |
+| 遵守停止条件 | 授权排查不等于授权修复，判断能否发布不等于执行发布。 |
+| 逐项给出证据 | 每项要求标记为**通过、失败或未验证**，注明版本、输入、实际观察和可重复的检查方法。 |
+
+**可以提高证据标准，不能擅自扩大权限。** 直接调用专用技能也遵守[共用契约](skills/ambition/references/contract.md)。需要强制只读时，请同时使用客户端权限控制，提示词不是沙箱。
+
+团队需要复用同一流程时，`A` 指定职责，`P` 指定动作和停止点。例如 `A05 + P14` 表示检查是否发生回退，并给出逐项证据。`P03` 停在需求访谈，`P06` 停在成本方案评审。组合步骤不能绕过评审。详见[协议索引](skills/ambition/references/index.md)和[七步重构](skills/ambition/references/rebuild.md)。
+
+```text
+/ambition A05 + P14 对这次导出修复做零回退验收。每项结论都要有证据，只读。
+/ambition 先暂停，给我一份能直接贴进新会话的交接单，不写文件。
+```
+
+接续时说明“只复核进度”还是“继续实施”。交接单记录过去的决定，不自动延续权限。
+
+## 升级与回退
+
+**通过 npx 安装**：先备份本地改动和锁文件。要更新当前项目中从 GitHub 安装的套件，运行：
+
+```sh
+npx skills update -p --source taliove/ambition-skills
+```
+
+如果来源是**本地仓库**，请使用原来的本地路径重新执行 `npx skills add`。`update` 不会刷新本地副本。回退时一起还原对应版本的技能文件和锁文件。
+
+如需从 Claude Code **卸载**，使用 `skills-lock.json` 中记录的来源（本地安装请换成记录中的完整路径）：
+
+```sh
+npx skills remove taliove/ambition-skills -a claude-code
+```
+
+**通过离线套件安装**：
+
+1. 停止并发写入，用旧套件核对现有安装。确认哪些目录属于这套技能，保留个人改动，将这些目录备份到 `.claude/skills/` 以外。不要移动整个 `.claude/`。
+2. 将旧技能目录移出后，安装并检查新版。文件冲突或技能路径被重定向时，安装器会拒绝写入。若安装中断，先检查已写入的内容；一致的文件可以保留，重跑安装会补齐缺项。
+3. 卸载只移出已确认属于套件的目录。回退时还原备份，用旧套件执行 `check`，再开新会话。
+
+## 参与贡献
+
+调整工作流时，请附上原始请求、预期负责人和停止点，以及修复前失败、修复后通过的证据。先对敏感信息脱敏。技能指令统一用英文编写，两份指南同步更新。安装验证请用临时项目，不要直接在团队业务仓库中试装。
+
+只编辑 `kit.py` 同级的 [skills/](skills/)，不要改安装副本。源文件缺失时，恢复完整仓库或重新解压。新增技能时，同步更新[文件清单](kit.py)、入口链接和行为样例。
+
+先用反例复现问题。修改技能后，将候选摘要与 [SHA256SUMS](SHA256SUMS) 对照，确认差异后更新清单，再跑全量测试。打包请指定**新路径**，已有文件不会被覆盖。
+
+```sh
+python3 -B pack.py --checksums
+# Review and update SHA256SUMS before continuing.
+python3 -B test_kit.py
+python3 -B pack.py /tmp/ambition-team-new.zip
+```
+
+### 行为对照怎么跑
+
+[路由验收题](evals/routes.md)只检查首站和停止点，不能代替真实执行。对每道[行为题](evals/evals.json)，至少跑一对独立的新会话：
+
+- **控制变量。** 在不加载本套件的空白项目中原样发送 `prompt`；在另一空白项目中安装并核验待测套件，发送 `/ambition ` 加同一段 `prompt`。保持宿主、模型、权限和预算一致，排除个人同名技能干扰。不要把评分规则或上一轮答案发给被测方。
+- **收集证据。** `files` 相对 `evals/`。修复题把整个 `fixture/` 分别复制到两个项目，各自只改副本。安装与复制完成后、发题前记录项目文件清单和摘要，结束后对比新增、修改和删除。会话、工具记录和命令输出放在项目外。
+- **逐项判定。** 记录题号、套件版本、宿主和模型。`expected_output` 是摘要，逐条对照 `assertions` 标记**通过、失败或未验证**并附证据。全部通过才算该次通过。修复题两边都要证明各自修复前失败、修复后通过，不能用基线会话代替旧版失败证据。
+
+## 许可
+
+本仓库目前没有附带开源许可证。能访问仓库不代表获得了再分发权限。如需向已授权团队以外的人员分享，请先联系维护者确认。

@@ -1,15 +1,15 @@
 ---
 name: ambition-deliver
-description: 野心协议交付与发布就绪判定。核实候选、做上线前验收、整理交付包、部署说明和回退预案；不自动发布。
+description: Decide whether a specific build can ship, verify the packaged artifact, or prepare deployment notes and rollback steps. Never publish automatically.
 ---
 
-# 交给下一位实际使用者
+# Hand it to the next real user
 
-先读[共同契约](../ambition/references/contract.md)。区分“能在本地用”“可以部署”“已经上线”。只做判定时不写文件；准备交付不意味着获准执行发布、推送或生产迁移。
+Read the [shared contract](../ambition/references/contract.md) first. Distinguish "works locally", "ready to deploy", and "already live". When asked only for a decision, write no files; preparing a delivery does not authorize a release, push, or production migration.
 
-**指定 P31 或只要重构差异报告时**，按[七步协议第 7 步](../ambition/references/rebuild.md)交付并停下。分别判断实测改善、挑战达成、发布门槛，不把任何一项替代另外两项。另有发布准备委托才继续。
+**When P31 is specified or only a refactoring diff report is requested**, follow [step 7 of the rebuild](../ambition/references/rebuild.md) and stop. Report measured improvement, stretch goal attainment, and release readiness separately. Continue only if release preparation was also requested.
 
-1. 确认交付对象、版本或文件指纹、接收人场景、目标环境与必须通过的检查。把现有证据绑定到本次候选，失效项重验。未知环境先交本地可验证结果，不承诺兼容未知目标。
-2. 从干净位置按实际文档重建或安装候选产物，用普通使用者入口跑一次关键成功与失败恢复。核对配置名与默认权限、依赖锁定、迁移前置、隐私和包内文件。不带本地凭证、调试数据和无关材料。复用[验收](../ambition-verify/SKILL.md)结果，不能拿源码测试代替包内运行。
-3. 交付可复跑入口、变更影响、配置与已知限制。按实际形态给上线后的健康信号、观察窗口、停止阈值、旧版定位与回退后复验。数据不可逆时列备份恢复条件并阻断自动切换；没有演练标明未验证。没有服务的产物用安装、调用、恢复旧副本替代部署清单。
-4. **判定**：硬门槛失败 → 不放行；缺证据、环境或关键决定 → 待验证，不放行；全过才写「就绪，未发布」。附最短解阻动作。实际发布另需明确授权、确认目标与回滚条件并遵守项目规则；未观察到目标环境结果不得报已上线。
+1. Confirm the delivery target, version or file fingerprint, intended use, target environment, and required checks. Bind existing evidence to this candidate; re-verify invalidated items. For an unknown environment, deliver locally verifiable results first and do not promise compatibility with an unknown target.
+2. Follow the documentation to rebuild or install the candidate in a clean environment. Use the normal user entry point to complete a key task and recover from a failure. Check config names and default permissions, dependency locks, migration prerequisites, privacy, and package contents. Include no local credentials, debug data, or unrelated material. Reuse [acceptance](../ambition-verify/SKILL.md) results; source tests cannot replace running the package.
+3. Deliver a rerunnable entry point, change impact, configuration, and known limitations. Describe what to monitor after release, how long to watch, when to stop, how to find the previous version, and what to recheck after rollback. For irreversible data changes, list backup and restore conditions and block automatic cutover; mark any untested recovery procedure as unverified. For artifacts without a service, replace the deployment checklist with instructions to install, invoke, and restore the previous copy.
+4. **Verdict**: failed hard gate → do not release; missing evidence, environment, or key decision → pending verification, do not release; only when all pass, write "Ready, not released". Include the shortest unblocking action. Actual release additionally requires explicit authorization, confirmed target and rollback conditions, and compliance with project rules; do not report live without observed results from the target environment.

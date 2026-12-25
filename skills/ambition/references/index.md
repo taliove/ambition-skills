@@ -1,75 +1,79 @@
-# 工作台协议索引
+# Protocol index
 
-A 是自主工程职责，P 是有独立出口的步骤。接收 A1、P03、A05+P14 等写法，前导零可省，区分字母；裸数字不唯一时问所属系列。命中行的负责人是 `ambition-` 加第三列，用[领航](../SKILL.md)对应链接定位，不重跑入口。直接指定编号时**只执行该行要求**，引用专业技能的方法而非扩大交付物。改写时只提取方法，不执行。仅有编号没有任务时说明用途并索取目标。未列出的编号先澄清。
+**A** codes assign engineering responsibilities. **P** codes specify a step and where it ends. Accept `A1`, `P03`, or `A05 + P14`; leading zeros are optional. Keep the letters distinct. Ask which series a bare number belongs to if ambiguous. Clarify unlisted codes before acting. If given only a code, explain its purpose and ask what to apply it to.
 
-| 编号 | 任务 | 负责人 | 动作与出口 |
-|---|---|---|---|
-| A01 | 自主工程 | build | 从结果倒推工作包，自主完成可逆工作并验收 |
-| A02 | 云端协作 | plan | 定义依赖、独占写入范围、整合复验；仅获准执行才实际调度，云不可用就本地 |
-| A03 | 自主排障 | fix | 先读日志、换可验证路径，无法突破再带证据提问 |
-| A04 | 自验证 | verify | 建最短可重跑检查，错版要红、对版要绿 |
-| A05 | 零回退 | verify | 固定已知失败和行为清单，改前后同输入比较 |
-| A06 | 偶发测试 | fix | 重放顺序、时钟、竞争，交前后失败分布 |
-| A07 | 极限性能 | optimize | 固定负载与资源，按实测瓶颈选方案 |
-| A08 | 架构纯净化 | build | 简化职责，验证兼容与可撤回性 |
-| A09 | CI 提速 | optimize | 守住质量门禁，P90 五分钟只作挑战 |
-| A10 | 轻量化 | optimize | 查打包依赖图，核对交付体积与首次使用开销 |
-| A11 | 产品体验 | design | 真实任务和异常路径，多端实看 |
-| A12 | 极速交互 | optimize | P95 低于 500ms 作挑战，区分反馈与真实结果 |
-| A13 | 工程知识 | maintain | 给高频问题建立到事实源的最短路径 |
-| A14 | 上下文 | discover | 对照获准材料的来源、时效与冲突 |
-| A15 | 工程审查 | verify | 只报能复现的影响；修复需授权 |
-| A16 | 长期治理 | maintain | 一次巡检与持续任务分开，不默认调度 |
-| A17 | 系统地图 | discover | 从样例沿真实路径串起源码、决策和故障传播 |
-| A18 | 完整产品 | build | 从目标打通到干净环境验收与部署准备 |
-| P01 | 100× 性能挑战 | optimize | 只算吞吐 100 倍或延迟 1/100 的探索上限、瓶颈与验证成本 |
-| P02 | 代码规模 ÷100 | optimize | 分摊生成物与依赖成本，交等价验证和切回方案，禁压行凑数 |
-| P03 | 反向需求访谈 | discover | 只交目标、反解释、非目标、验收例和待决项 |
-| P04 | WBS | plan | 只交可演示切片、依赖、关键路径与验收 |
-| P05 | 从零重建推演 | plan | 只对照真正约束与历史偶然，给双跑迁移和回切策略 |
-| P06 | 成本下降 90% | optimize | 按单位成功结果给成本模型、盈亏点、保留集和一项可逆候选，提交评审即停 |
-| P07 | 反对我的方案 | discover | 最强反方、两种替代、转变判断所需证据 |
-| P08 | 先探索再计划 | discover | 只读追踪输入输出，交改动范围、验证步骤与回退条件，实施另开阶段 |
-| P09 | 并行专家 | plan | 只交证据分工、冲突归属、合并顺序和集成复验 |
-| P10 | 上下文接力 | handoff | 每包留状态，接续时复核真实产物 |
-| P11 | 红绿 TDD | build | 先在旧版确认真实失败，再改到通过并回归 |
-| P12 | 独立反例审查 | verify | 先看预期，再用边界、并发和恢复反例挑战差异 |
-| P13 | 故障预算 | verify | 只在隔离环境验证超时、部分失败和恢复；给故障矩阵、恢复时间与数据损失 |
-| P14 | 证据完成 | verify | 每项验收对应命令、观察和状态 |
-| P15 | 视觉闭环 | design | 实看桌面与窄屏亮暗组合，键盘走通 |
-| P16 | 减少 90% 摩擦 | design | 只做隔离对照，保留必要确认，记录步骤、时间与恢复 |
-| P17 | 拒绝模板感 | design | 三个低成本同任务原型，推荐后待选，不改正式版 |
-| P18 | 防指标作弊 | optimize | 先冻结主指标、护栏、对照与探索集外的保留集 |
-| P19 | 朴素裁判 | optimize | 隔离对照参考实现，输出或副作用有差异先缩小反例 |
-| P20 | 最小上下文包 | discover | 一页入口、样例、契约与复现，冷会话复述或标未验 |
-| P21 | 盲测 | optimize | 锁版后分组对照，继续调参换样本 |
-| P22 | 纠错沉淀 | maintain | 优先回归测试，规则草案先做有无对照 |
-| P23 | 方案演示 | design | 离线 HTML 双流程同任务对照，止于推荐 |
-| P24 | 原型退场线 | plan | 只定假设、时限、否决条件和丢弃边界 |
-| P25 | 原版基线 | optimize | 缺改前数据不改实现 |
-| P26 | 重写门槛 | optimize | 比路线，重建等确认 |
-| P27 | 模块边界 | optimize | 先锁契约，再改职责与资源归属 |
-| P28 | 就地反馈 | design | 实测反馈、恢复与结果状态 |
-| P29 | 零回退 | verify | 同条件重放，退化淘汰 |
-| P30 | 迭代择优 | optimize | 以 R0 守擂，最多 R1–R3，保留最佳合格版 |
-| P31 | 差异交付 | deliver | 交改前后实测、截图、逐轮去留、未测与回退 |
-| P32 | 重构而非补丁 | build | 固定兼容和异常样本，不明差异不替换 |
+Find `ambition-` plus the owner in the third column via the [router's links](../SKILL.md), without restarting the router. For an explicit code, **perform only the work in that row**. Borrow the specialist's method without expanding the deliverable. For a rewrite, extract the method without executing it.
 
-P25–P31 的细则见[七步协议](rebuild.md)。以下为原工作台组合。先按本次意图选一个负责人，其余是约束或后续步骤；单步评审、原型待选、基线缺失等停点始终有效。顺序服从证据依赖，例如先留盲样再优化。不要机械执行整表。
+| Code | Task | Owner | Action and exit |
+| --- | --- | --- | --- |
+| A01 | Autonomous engineering | build | Work backward from the outcome. Complete and verify authorized, reversible slices. |
+| A02 | Cloud collaboration | plan | Define dependencies, exclusive write scopes, and integration checks. Dispatch only with execution approval. Fall back to local work if cloud execution is unavailable. |
+| A03 | Autonomous troubleshooting | fix | Read logs, try a different testable approach, then ask with evidence only if blocked. |
+| A04 | Self-verification | verify | Build the shortest repeatable check that fails on the broken version and passes on the correct one. |
+| A05 | Zero regressions | verify | Record known failures and expected behaviors. Compare identical inputs before and after. |
+| A06 | Flaky tests | fix | Replay ordering, timing, and contention. Report failure distributions before and after. |
+| A07 | Performance limits | optimize | Fix workload and resources. Choose a strategy from measured bottlenecks. |
+| A08 | Architecture cleanup | build | Simplify responsibilities. Verify compatibility and reversibility. |
+| A09 | Faster CI | optimize | Preserve quality gates. Treat a five-minute P90 as a stretch goal. |
+| A10 | Smaller footprint | optimize | Trace bundled dependencies. Verify artifact size and first-use cost. |
+| A11 | Product experience | design | Observe real tasks and failure paths across devices. |
+| A12 | Interaction latency | optimize | Target P95 below 500 ms. Distinguish feedback from actual completion. |
+| A13 | Engineering knowledge | maintain | Give recurring questions the shortest path to authoritative evidence. |
+| A14 | Context | discover | Compare the provenance, freshness, and contradictions of authorized sources. |
+| A15 | Engineering review | verify | Report only reproducible impact. Obtain authorization before fixing. |
+| A16 | Ongoing maintenance | maintain | Separate a one-off review from recurring work. Do not schedule by default. |
+| A17 | System map | discover | Trace one example across code, decisions, and failure propagation. |
+| A18 | Complete product | build | Deliver the user outcome through clean-environment verification and deployment preparation. |
+| P01 | 100× performance challenge | optimize | Estimate only the ceiling, bottlenecks, and validation cost for 100× throughput or 1/100 latency. |
+| P02 | 100× less code | optimize | Account for generated code and dependency costs. Give equivalence checks and a rollback plan. Never compress lines to hit a count. |
+| P03 | Requirements interview | discover | Return only the goal, competing interpretations, non-goals, acceptance examples, and open decisions. |
+| P04 | Work breakdown | plan | Return only demonstrable slices, dependencies, the critical path, and acceptance criteria. |
+| P05 | Rebuild thought experiment | plan | Separate real constraints from historical accidents. Propose parallel migration and rollback only. |
+| P06 | Cut cost by 90% | optimize | Model cost per successful outcome, break-even point, holdout set, and one reversible candidate. Stop at review. |
+| P07 | Challenge my proposal | discover | Give the strongest objection, two alternatives with distinct mechanisms, and evidence that would change your mind. |
+| P08 | Explore before planning | discover | Trace inputs and outputs read-only. Give change scope, verification steps, and rollback criteria. Implementation is a separate stage. |
+| P09 | Parallel specialists | plan | Define evidence assignments, conflict ownership, merge order, and integration checks only. |
+| P10 | Context relay | handoff | Leave state for each work package. Recheck actual artifacts on resumption. |
+| P11 | Red-green TDD | build | Confirm a real failure on the old version before making it pass and running regression tests. |
+| P12 | Independent challenge | verify | Read expectations first. Challenge the diff with boundary, concurrency, and recovery cases. |
+| P13 | Failure budget | verify | Check timeouts, partial failures, and recovery only in isolation. Report a failure matrix, recovery time, and data loss. |
+| P14 | Evidence of completion | verify | Map every acceptance criterion to a command, observation, and status. |
+| P15 | Visual verification | design | Inspect light and dark themes on desktop and narrow screens. Complete the keyboard path. |
+| P16 | Reduce friction by 90% | design | Compare only in isolation. Keep necessary confirmations. Record steps, time, and recovery. |
+| P17 | Avoid generic design | design | Produce three inexpensive prototypes for the same task. Recommend one and await selection. Leave production untouched. |
+| P18 | Prevent metric gaming | optimize | Freeze the primary metric, guardrails, control, and a holdout separate from exploratory data first. |
+| P19 | Simple oracle | optimize | Compare with a reference implementation in isolation. Minimize any discrepancy in output or side effects before continuing. |
+| P20 | Minimal context pack | discover | Give a one-page entry point, sample, contract, and reproduction. Check understanding in a fresh session or mark it unverified. |
+| P21 | Blind comparison | optimize | Freeze versions before comparing groups. Use new samples if tuning resumes. |
+| P22 | Learn from corrections | maintain | Prefer regression tests. Compare behavior with and without a proposed rule first. |
+| P23 | Demonstrate a proposal | design | Show two flows for one task in offline HTML. Stop after the recommendation. |
+| P24 | Prototype exit criteria | plan | Define only the hypothesis, time limit, rejection criteria, and what to discard. |
+| P25 | Original baseline | optimize | Do not edit the implementation without before-state measurements. |
+| P26 | Rewrite threshold | optimize | Compare approaches. Wait for confirmation before rebuilding. |
+| P27 | Module boundaries | optimize | Freeze contracts before changing responsibilities or resource ownership. |
+| P28 | In-place feedback | design | Measure feedback, recovery, and final result states. |
+| P29 | Zero regressions | verify | Replay under identical conditions. Reject regressions. |
+| P30 | Iterative selection | optimize | Start with R0. Evaluate at most R1–R3 and keep the best qualifying version. |
+| P31 | Change report | deliver | Provide before-and-after measurements, screenshots, decisions per round, untested items, and rollback. |
+| P32 | Refactor rather than patch | build | Freeze compatibility and failure samples. Do not replace behavior while differences remain unexplained. |
 
-- 从零开发新产品：A01 A04 A11 A18
-- Flutter 多端应用重构：A05 A07 A08 A11
-- macOS 原生应用打磨：A07 A10 A11 A12
-- 企业级后端系统重构：A04 A05 A07 A08
-- 接手陌生代码库：A13 A14 A17
-- 建设 AI 原生研发环境：A02 A04 A13 A14
-- 长时间无人值守开发：A02 A03 A04 A18
-- 产品发布前质量冲刺：A05 A07 A11 A15
-- 每周自动维护项目：A06 A09 A15 A16
-- 全面重构：P25 P26 P27 P28 P29 P30 P31
-- 性能攻顶：P01 P18 P19 P21 P14
-- 新项目开局：P03 P20 P24 P04 P11 P14
-- 成本压缩：P06 P18 P11 P21 P14
-- 遗留系统重构：P20 P02 P05 P04 P11 P32 P12 P14
-- 界面重做：P03 P23 P16 P15 P14
-- 原版推荐路线：P03 P01 P07 P04 P11 P12 P14
+## Named workflows
+
+See the [seven-step rebuild](rebuild.md) for P25–P31. Choose one current owner by intent. Treat the other codes as constraints or later stages. Review gates, pending prototype choices, and missing baselines still stop the work. Let evidence determine order: reserve blind samples before optimizing, for example. Do not execute the entire list mechanically.
+
+- Build a new product: A01 A04 A11 A18
+- Refactor a cross-platform Flutter app: A05 A07 A08 A11
+- Polish a native macOS app: A07 A10 A11 A12
+- Refactor an enterprise backend: A04 A05 A07 A08
+- Take over an unfamiliar codebase: A13 A14 A17
+- Set up an AI-native engineering environment: A02 A04 A13 A14
+- Run extended unattended development: A02 A03 A04 A18
+- Run a pre-release quality sprint: A05 A07 A11 A15
+- Maintain a project weekly: A06 A09 A15 A16
+- Rebuild a system: P25 P26 P27 P28 P29 P30 P31
+- Push performance limits: P01 P18 P19 P21 P14
+- Start a project: P03 P20 P24 P04 P11 P14
+- Reduce costs: P06 P18 P11 P21 P14
+- Refactor a legacy system: P20 P02 P05 P04 P11 P32 P12 P14
+- Redesign an interface: P03 P23 P16 P15 P14
+- Original recommended sequence: P03 P01 P07 P04 P11 P12 P14

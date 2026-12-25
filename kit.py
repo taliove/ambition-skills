@@ -6,8 +6,6 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PACKAGED = (HERE / 'skills').is_dir()
-SOURCE = HERE / 'skills' if PACKAGED else HERE.parent / '.claude/skills'
 COMMANDS = ('ambition', 'ambition-reframe', 'ambition-discover', 'ambition-plan',
             'ambition-build', 'ambition-fix', 'ambition-design', 'ambition-optimize',
             'ambition-verify', 'ambition-deliver', 'ambition-maintain', 'ambition-handoff')
@@ -44,8 +42,10 @@ def local_file(base, relative):
 
 
 def source_file(rel):
-    base = HERE if PACKAGED else HERE.parent
-    return local_file(base, (SOURCE / rel).relative_to(base))
+    path = local_file(HERE, Path('skills') / rel)
+    if not path.is_file():
+        raise ValueError(f'缺少技能源文件：{path}，请恢复完整的 skills/ 目录')
+    return path
 
 
 def payload():

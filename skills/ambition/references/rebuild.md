@@ -1,11 +1,17 @@
-# 全面重构 · 七步
+# Seven-step rebuild
 
-适用于明确的全面重构。若只委托单步，验证所依赖的材料，只做该步。非界面产品的视觉项标明不适用。多轮单项优化复用第 6 步。缺证据先尝试安全补齐；必要前提缺失时不继续改实现。
+Use all seven steps only for an explicit full rebuild. For a single step, verify its prerequisites and perform only that step. Mark visual criteria inapplicable for products without a UI. Reuse step 6 for repeated optimization of one metric. Try to fill evidence gaps safely; if a prerequisite is missing, stop before changing the implementation.
 
-1. **P25 原版 R0。** 记关键任务、版本、环境、负载、缓存、采样方法和回归现状。定义启动与加载的起止事件、主指标、噪声、最小有效改善与护栏。重复采样保留每次值，界面留同状态截图。可用原协议的峰值内存 −70%、冷启动与加载分别 −90%、成功吞吐 +200%（3 倍）做挑战，不能冒充实际承诺。基线不全，停在缺口。
-2. **P26 诊断。** 从最慢一次追到资源分配。对比局部修、局部换和重建的上限、代价与回退。证据若指向推倒重来，先给等价样例和切换方案，等确认再做。
-3. **P27 架构。** 固定契约后再改边界。查动态引用、兼容分支和构建入口；验证取消、乱序、共享写、监听与资源释放。每项可独立撤回，列删除依据。
-4. **P28 体验。** 按[体验验收](../../ambition-design/SKILL.md)核对即时反馈、失败重试和键盘路径，固定内容与视口，保存改前改后。
-5. **P29 回归。** 正常、兼容、异常及副作用逐项重放。只在获准隔离环境且有资源上限和停止阈值时做可控负载验证，触线停止并观察恢复。记录成功率、尾延迟、资源与故障。任何回退淘汰，未测不能胜出。第 3–5 步合为 R1。
-6. **P30 择优。** R0 先坐擂，每轮从当前最优合格版重新取样。R1 后至多 R2、R3，各换一个有实质差异的假设，先写失败判据。每轮同口径复跑基线脚本、同状态截图和完整回归。只有改善超出噪声并超过事先约定的最小改善且护栏全过才换擂主。无预设的指标冲突交给用户。自 R1 起连续两轮无实质收益即停，有收益清零计数，R3 必停。保留最佳而非末版；全败保留 R0。用隔离候选或仅撤自己可逆差异，绝不重置用户工作区。
-7. **P31 复核。** 从干净位置复跑 R0 与获选版，记录版本、单位、样本量、分布、波动及原始日志。相对变化以 R0 为分母，零基线只报绝对差。交同状态前后图、逐轮「假设 / 观察 / 护栏 / 去留」、停止理由、未测项与回退。分别回答有没有变好、达没达到挑战、是否满足发布门槛。
+1. **P25 — Baseline R0.** Record the critical task, version, environment, workload, cache state, sampling method, and existing regressions. Define start and end events for startup and loading, primary metric, noise, minimum meaningful improvement, and guardrails. Retain individual measurements across repeated runs and capture the same UI state. Optional stretch goals are 70% lower peak memory, 90% less time for each of cold start and loading, and 200% higher successful throughput (3×). Never promise those results. Stop at any baseline gap.
+
+2. **P26 — Diagnosis.** Trace the slowest sample back to resource allocation. Compare the ceilings, costs, and rollback paths of a local fix, a component replacement, and a rewrite. If evidence favors starting over, present equivalence examples and a cutover plan, then wait for confirmation.
+
+3. **P27 — Architecture.** Freeze contracts before moving boundaries. Check dynamic references, compatibility paths, and build entry points. Verify cancellation, out-of-order results, shared writes, listeners, and resource cleanup. Make each change independently reversible and justify each deletion.
+
+4. **P28 — Experience.** Use [interaction verification](../../ambition-design/SKILL.md) to check immediate feedback, retry after failure, and keyboard access. Hold content and viewport constant. Keep before-and-after captures.
+
+5. **P29 — Regression checks.** Replay normal, compatibility, failure, and side-effect cases individually. Run controlled load checks only in an authorized isolated environment with resource limits and stop thresholds. Stop at the threshold and observe recovery. Record success rate, tail latency, resource use, and failures. Reject any regression. Untested candidates cannot win. Steps 3–5 together constitute R1.
+
+6. **P30 — Select the best qualifying version.** R0 starts as the incumbent. Resample the best qualifying version at the start of every round. After R1, allow only R2 and R3, each with a materially different hypothesis and rejection criteria written in advance. Rerun the same baseline scripts, matching screenshots, and full regression suite each round. Replace the incumbent only if the improvement exceeds both noise and the preset minimum and every guardrail passes. Refer unanticipated metric conflicts to the user. Starting with R1, stop after two consecutive rounds without meaningful gains. Reset that count on improvement. Always stop at R3. Keep the best version, not the latest; keep R0 if all contenders fail. Isolate candidates or undo only your own reversible changes. Never reset the user's workspace.
+
+7. **P31 — Recheck and report.** Rerun R0 and the winner from a clean location. Record versions, units, sample sizes, distributions, variation, and raw logs. Use R0 as the denominator for relative changes. Report only absolute differences for a zero baseline. Include matched before-and-after captures, each round's hypothesis, observations, guardrails, and decision, the reason for stopping, untested areas, and rollback. Answer three questions separately: Did it improve? Did it meet the stretch goal? Is it ready for release?

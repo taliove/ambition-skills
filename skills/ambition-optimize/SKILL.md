@@ -1,13 +1,13 @@
 ---
 name: ambition-optimize
-description: 野心协议实测择优。性能攻顶、降成本、包体与代码减重、CI 提速、全面重构或比较多轮候选；诊断和评审模式不改生产实现。
+description: Measure and improve performance, cost, CI time, bundle size, or code footprint. Compare candidates across rounds or run a full rebuild. Diagnosis and review leave the implementation unchanged.
 ---
 
-# 让当前最佳版守擂
+# Keep the best measured result
 
-先读[共同契约](../ambition/references/contract.md)。全面重构按[七步协议](../ambition/references/rebuild.md)依次走；单点优化只走相关实验。仅评审或只测基线就在指定处停。
+Read the [shared contract](../ambition/references/contract.md) first. For a full rebuild, follow the [seven-step protocol](../ambition/references/rebuild.md) in order; for a single-point optimization, run only the relevant experiments. Stop at the requested review or baseline. For P06, present one reversible candidate for review and stop.
 
-1. **先固定裁判。** 定义主指标、单位、方向、最小有意义改善、用户硬门槛与挑战目标。写出一次数字会变好但用户反而受损的做法，再用正确性、成功率、尾延迟、资源、兼容等护栏排除。固定版本、设备、构建、负载与冷热缓存；保留原始样本、命令、次数、中位数及波动。先测旧版与已知失败。缺可信基线时先补测量，不动优化对象。
-2. **选对分母。** 成本按每个成功业务结果计，含重试与基础设施，给盈亏平衡点；CI 看关键路径、缓存命中、P90、失败反馈与总成本，保留质量门禁；包体分源码、生成物、依赖和交付产物；交互区分反馈与真实完成。吞吐只算正确结果。先留未见样本，调参只用探索集。
-3. **换机制，不换口径。** 追一条慢路径，比较局部修、移除整段工作与替换架构的收益上限。写下主因、可推翻它的观察和撤回点。若输出可精确核对，用手算校准朴素版，固定种子、容差与副作用；不一致先缩小反例，停止提速。仅分析时交瓶颈与实验设计。允许实施才逐个试可逆候选。
-4. **按证据选版。** 多轮按[择优规则](../ambition/references/rebuild.md)执行。锁定胜者后才用保留集同机复测基线与候选；若拿结果再调，下轮换新盲样。没有未见样本仅报探索结果。给逐轮去留、原始证据、实际变化和目标差距；无法达标给出卡住上限的量或待测项，不改目标。
+1. **Define the comparison first.** Define the primary metric, unit, direction, minimum meaningful improvement, the user's hard limits, and stretch goal. Write down a practice that improves the number while hurting users, then rule it out with guardrails such as correctness, success rate, tail latency, resources, and compatibility. Keep version, device, build, workload, and cache conditions constant; keep raw samples, commands, run counts, medians, and variance. Measure the old version and known failures first. Without a trustworthy baseline, measure first; do not touch the optimization target.
+2. **Pick the right denominator.** Count cost per successful business outcome, including retries and infrastructure, and give the break-even point; for CI, look at critical path, cache hits, P90, failure feedback, and total cost while keeping quality gates; split bundle size into source, generated artifacts, dependencies, and shipped artifacts; for interaction, separate feedback from actual completion. Count only correct results in throughput. Hold out unseen samples first; tune only on the exploration set.
+3. **Change the mechanism, not the yardstick.** Trace one slow path and compare the potential gains from a local fix, eliminating work, or replacing the architecture. Write down the main cause, the observation that could overturn it, and the rollback point. If the output can be checked exactly, check a simple reference implementation by hand. Fix the seed and tolerance and compare side effects. On mismatch, stop optimizing and minimize the counterexample. When analyzing only, deliver the bottleneck and experiment design. Only when implementation is allowed, try reversible candidates one by one.
+4. **Choose the version by evidence.** For multiple rounds, follow the [selection rules](../ambition/references/rebuild.md). Only after locking the winner, re-test baseline and candidate on the same machine with the held-out set; if you tune again using the results, use fresh blind samples in the next round. Without unseen samples, report exploratory results only. Give each round's keep/drop decision, raw evidence, actual change, and gap to target; if the target cannot be met, quantify the limiting factor or identify what remains to be measured; do not change the target.

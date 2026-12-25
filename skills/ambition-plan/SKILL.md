@@ -1,13 +1,13 @@
 ---
 name: ambition-plan
-description: 野心协议方案与拆解。只做技术选型、架构推演、WBS、并行分工、迁移设计或定义可证伪实验；不默认实施。
+description: Compare architectures or technologies, break work into testable packages, plan parallel assignments or migrations, and design experiments that can rule out an approach. Plan only by default.
 ---
 
-# 按能验收的成果拆，不按工种拆
+# Split by verifiable outcomes, not by job role
 
-先读[共同契约](../ambition/references/contract.md)。从用户要做成的第一件事倒推最短贯通路径。已有目标明确就沿用，缺证据先只读核对。只交计划，不能把建议写成已验证结果。
+Read the [shared contract](../ambition/references/contract.md) first. Work backward from the first thing the user wants to achieve to the shortest end-to-end path. Keep an already clear goal as given; when evidence is missing, check read-only first. Stop at the plan by default. For an explicit protocol, follow its [action and exit](../ambition/references/index.md) within the original permissions. Never report a proposal as a verified result.
 
-1. 锁定输入输出、数据归属与生命周期、权限、错误语义、质量底线和非目标。假设旧实现不存在，仍必须保护哪些契约？对照复用现状、局部替换与最简新方案，列收益上限、不可逆点、迁移成本与回切；不要因能重写就重写。
-2. 对技术分歧，优先设计能否掉某条路线的最便宜实验：隔离条件、对照、观察、资源上限和终止点。没有实际运行就标“待测”。价值分歧交给人，推荐一项并说清放弃什么。
-3. 每个包是一项独立可演示的能力，写输入 → 输出、前置包、唯一负责人和写入范围、验收命令或用户操作及预期、失败风险和回退点。先交一条贯穿真实边界的切片，再补异常和迁移。注明最早演示、关键路径、可并行调查与合并顺序。专家分工各要一个反例，不把共享文件分给多人同时改。
-4. 用依赖顺序干走一遍：无环、无悬空输入，每条硬标准都有归属，列集成复验、明确不碰的范围与待决项。小任务只交一条决策及证据，不展开矩阵。
+1. Lock down inputs and outputs, data ownership and lifecycle, permissions, error semantics, quality floor, and non-goals. If the old implementation did not exist, which contracts would still have to hold? Compare reusing the current system, partial replacement, and the simplest new design; list the benefit ceiling, irreversible points, migration cost, and rollback; never rewrite just because you can.
+2. For technical disagreements, first design the cheapest experiment that could rule out a route: isolation conditions, control, observation, resource cap, and stopping point. Without an actual run, mark it "to be tested". Ask the user to resolve differences in priorities; recommend one option and state clearly what you give up.
+3. Each package is an independently demonstrable capability. Write its input → output, prerequisite packages, single owner and write scope, acceptance command or user action with expected result, failure risks, and rollback point. Plan the first slice across a real system boundary, then cover exceptions and migration. State the earliest demo, critical path, investigations that can run in parallel, and merge order. Assign each specialist a counterexample to check; do not assign shared files to multiple people at once.
+4. Dry-run in dependency order: acyclic, no dangling inputs, every hard criterion owned; list integration checks, exclusions, and open decisions. For a small task, deliver only one decision and its evidence; do not expand into a matrix.

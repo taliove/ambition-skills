@@ -1,13 +1,13 @@
 ---
 name: ambition-discover
-description: 野心协议的只读探索。接手陌生仓库、反向访谈、区分需求与方案、质疑前提、追踪一条业务路径或准备最小上下文包。
+description: Explore an unfamiliar codebase read-only, trace a business flow, interview the user about requirements, challenge assumptions, or prepare a minimal context pack.
 ---
 
-# 从一个真实输入开始
+# Start from one real input
 
-先读[共同契约](../ambition/references/contract.md)。止于理解与判断，不自动开工。
+Read the [shared contract](../ambition/references/contract.md) first. Stop after explaining what you found. Do not implement changes.
 
-1. 只访谈时只用已有材料：复述人、场景、受阻动作和成功后的变化。把指定做法拿掉，写一个相反解释、能区分的观察、非目标与验收例。问题按对决策的影响排序，只问最先分叉的一项。
-2. 接手或调查时，沿一个真实或明确标注为合成的输入，从入口到状态、存储、返回和失败恢复。对每个关键跳转给路径与符号或可重复观察。找一个路径走不通的反例。用最小范围的已授权来源核对分歧，标明来源、时间、事实与推测。没有仓库就交证据缺口，不编目录。
-3. 要求反驳时，写出最强反对理由、两条机制不同的替代路线和会改变推荐的证据。要求系统地图时，让读者能从一条用户路径跳到源码、边界、依赖、部署点和故障传播位置；不能证明的边标未知。
-4. 交一个人能用的答案：目标与失败样例、关键依据、尚待决定和最小下一步。接手时附一页最小材料索引，每项说明它回答什么；若能隔离上下文，让新会话仅凭材料复述目标与失败条件，记录偏差，否则注明未验。
+1. For an interview, use the supplied material to identify who is blocked, in what situation, and what success would change. Remove the proposed approach and write an opposing explanation, a distinguishing observation, non-goals, and acceptance examples. Order questions by their impact on decisions and ask only the first question whose answer changes the plan.
+2. When taking over or investigating, follow one real input, or one explicitly marked as synthetic, from entry through state, storage, return, and failure recovery. For each key transition, give the path and symbol or a repeatable observation. Find one counterexample where the path fails. Check disagreements against the narrowest authorized sources, labeling source, time, fact, and inference. Without a repository, report the missing evidence; do not invent a directory structure.
+3. When asked to challenge a proposal, give the strongest counterargument, two alternative routes with different mechanisms, and the evidence that would change the recommendation. When asked for a system map, let the reader jump from one user path to source code, boundaries, dependencies, deployment points, and failure propagation sites; mark edges that cannot be proven as unknown.
+4. Deliver an answer a person can use: goals and failure examples, key evidence, open decisions, and the smallest next step. When taking over, attach a one-page index of essential sources, each item stating what question it answers; if context can be isolated, have a fresh session restate the goal and failure conditions from the material alone and record deviations; otherwise mark it unverified.

@@ -1,44 +1,170 @@
-# 野心协议｜团队使用手册
+# Ambition Skills
 
-只记一个入口：**`/ambition` 后面直接说要交付什么。** 如果想先学会怎么提需求，用 **`/ambition-reframe`**。它只改提示，不执行里面的工作。
+**English** · [简体中文](README.zh-CN.md)
+
+A set of project skills for Claude Code that turns an engineering request into work you can verify.
 
 ```text
-/ambition-reframe 给报表加个导出，数据多也不能卡。只做本地，不上线。
-/ambition 让财务能导出当前筛选结果；中断再试不能漏行、重行。请落地并验证，不发布。
-/ambition 只判断这批修改今天能不能发，别改代码。
+/ambition Fix duplicate rows when a report export retries. Prove it with a failing test first. Don't deploy.
 ```
 
-第一句会解释原话缺失的判据，交一条能独立复制的提示。第二句才委托实施。第三句是独立验收，不继承第二句的写入范围。只想选路就说“只推荐，不执行”。不要为了调用技能把所有模块贴进对话。
+The important part of this request isn't “fix the export.” It's what happens on the second attempt. Ambition asks for evidence at that boundary, carries your constraints through each step, and stops before deployment.
 
-## 用自己的话，或沿用工作台
+Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack). Runs independently. Start with **`/ambition`**; you don't need to memorize the other commands.
 
-一句“快一点”也能开始。能补时写清谁在做什么、已有材料、不能动什么、怎样算失败。比如“客服切换账号后，绝不能看到上一个账号的订单”比“注意安全”更容易验证。指定 `P03` 会停在需求访谈，`P06` 停在成本方案评审。`/ambition A05 + P14 对这次导出修复做零回退验收，只读` 会要求每条结论都有依据。全部场景与专用命令见已安装的 `.claude/skills/ambition/references/index.md` 和 `.claude/skills/ambition/SKILL.md`。
+[Install](#install) · [First run](#your-first-run) · [Skills](#choose-a-skill) · [Protocol](#the-ambition-protocol) · [Contributing](#contributing) · [License](#license)
 
-想换人或换会话：`/ambition 先暂停，给我一份可复制的交接单`。下次贴回并说明“只复核进度”或“继续做完”。历史里的通过、权限和待办要与现状重新对照。日常治理可以说“做一次本周巡检，不建定时任务”。
+## Install
 
-## 在另一个项目使用
+Already installed? Skip to [your first run](#your-first-run). Choose **one** installation method per project. Install the full suite: the router links to sibling skills, and specialists share a contract.
 
-项目已经包含这些技能就不用安装。否则把团队 ZIP 解压到项目以外的空目录，在解出的 `ambition-kit` 内运行（Python 3.10+，仅标准库；示例为 macOS / Linux）：
+### With npx (recommended)
+
+Run from the **target project root** with Node.js 22.20+ and Git access to this private repository:
 
 ```sh
-project='/绝对路径/现有项目'
+npx skills add taliove/ambition-skills -p -a claude-code --skill '*' --copy
+```
+
+Review the proposed changes before confirming. `-p` selects this project, `-a claude-code` targets Claude Code, and `--copy` installs files rather than symlinks. Keep `'*'` quoted. `--all` would also select every other agent and skip confirmation.
+
+```sh
+npx skills list -a claude-code
+```
+
+Look for `/ambition` and its specialists (listed without the slash). The [Vercel Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) manages the project installation and `skills-lock.json`. It fetches the GitHub version, not unpublished edits. To try a local checkout, replace `taliove/ambition-skills` with its absolute path. Review the lockfile before sharing it; local paths can identify your machine.
+
+### Offline or checksum-verified install
+
+Use this option if you cannot access GitHub, want to avoid third-party tooling, or need the kit's checksum and conflict checks. Use a trusted checkout or unpack the team ZIP into an empty directory outside the target project. Verify the ZIP digest through a trusted channel first. The bundled checksums detect changes, not who made the archive.
+
+From the checkout root or the extracted `ambition-kit/` directory, run the following with **Python 3.10+** (standard library only, macOS/Linux shell):
+
+```sh
+project='/absolute/path/to/existing/project'
 python3 -I kit.py install "$project"
 python3 -I kit.py check "$project"
 ```
 
-在目标项目根目录新开 Claude Code 会话，输入 `/ambition`。空参且没有上下文时应只问目标。再试 `/ambition 只推荐不执行：测试偶尔失败，我想定位原因`，应推荐 `/ambition-fix`，不动代码。最后试一句 `/ambition-reframe`。需要只读时仍请使用客户端权限控制，提示词不是沙箱。
+The installer copies only the listed Markdown files into the project's `.claude/skills/`. It runs offline and leaves global settings, project instructions, and hooks alone. `check` is read-only. Using the installed skills requires no Python, pstack, or background service.
 
-安装仅复制明确列入清单的 Markdown 到 `.claude/skills/`，不改全局设置、项目指令、启动钩子或联网。日常调用不需要 Python、pstack、数据库或后台进程。依赖宿主支持项目技能和读取关联文件。自动选路发生在入口内部，普通对话是否自动命中由客户端判断。找不到命令时核对启动目录、会话是否已重新打开、是否禁用技能或有个人同名命令遮蔽。见 [Claude Code 官方说明](https://code.claude.com/docs/en/skills)。
+## Your first run
 
-**冲突、升级、回退。** `check` 只读。目录重定向或已有文件内容不同时拒绝安装。先关闭并发写入，对照旧清单核实归属，把旧套件对应目录整体移到技能目录外备份，保留个人改动，再装新版。磁盘异常中断可能留下部分文件，先检查；相同副本可重复安装补齐，冲突不强制覆盖。卸载时仅移出已确认属于套件的目录；回退时还原备份，用旧包 `check`，开新会话。勿移动整个 `.claude`。校验清单检查内容一致性，不能证明来源，运行前请通过可信渠道核对压缩包摘要。
+Open a fresh Claude Code session at the **target project root**. Try a request that should change nothing:
 
-## 维护与复测
+```text
+/ambition Which command should I use for a flaky CI test? Recommend only.
+```
 
-安装目录是工作区中的技能源；解压包则读取随附 `skills/`。共享边界在 `ambition/references/contract.md`，职责和单步出口归协议索引，专业技能按需加载。修改一处规则后，先验证一个会出错的反例，再做完整回归。用[路由验收题](evals/routes.md)检查选路和停止点。行为样例与评分规则见 [evals/evals.json](evals/evals.json)：分开用干净会话跑基线和入口版，修复题各复制一份样例，不要改原件；对比返回的证据和实际文件，不只看措辞。
+Expect a recommendation for `/ambition-fix`, not a test run or an edit. With no arguments or prior context, `/ambition` asks what you want to accomplish. You can ask in English or Chinese.
+
+If the command is missing, check the working directory, reopen the session, and look for disabled skills or a personal command with the same name. Claude Code decides when to invoke a skill in ordinary chat. Use the slash command to select it explicitly. See [how Claude Code discovers skills](https://code.claude.com/docs/en/skills).
+
+## One export, three different requests
+
+**Write the brief.** Get one reusable prompt and an explanation. The quoted work stays untouched.
+
+```text
+/ambition-reframe Rewrite this request: “Make large report exports faster. Local changes only.”
+```
+
+**Build it.** Say who needs the result, what may change, what must stay the same, and what would count as failure.
+
+```text
+/ambition Let finance export the current filters. A retry must neither skip nor duplicate rows. Implement and test locally. Keep the API unchanged.
+```
+
+**Make a release decision.** A passing test on a different build says nothing about this package. Prior permission to edit does not carry over.
+
+```text
+/ambition Can we ship this package today? Review the evidence for this build only. No edits or deployment.
+```
+
+## Choose a skill
+
+[**`/ambition`**](skills/ambition/SKILL.md) picks the first specialist by the outcome you ask for. If you already know where to start, call a specialist directly.
+
+| When you need to… | Use | What to expect |
+| --- | --- | --- |
+| Turn a rough idea into a prompt | [`/ambition-reframe`](skills/ambition-reframe/SKILL.md) | A copyable brief, without execution |
+| Understand an unfamiliar system | [`/ambition-discover`](skills/ambition-discover/SKILL.md) | A traced path, assumptions, and open questions |
+| Decide what to build first | [`/ambition-plan`](skills/ambition-plan/SKILL.md) | Testable slices, dependencies, and trade-offs |
+| Deliver a feature | [`/ambition-build`](skills/ambition-build/SKILL.md) | A working user path and regression evidence |
+| Repair broken behavior | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | A reproduction, a fix, and a regression test |
+| Reduce friction in a UI | [`/ambition-design`](skills/ambition-design/SKILL.md) | An isolated prototype or a verified interaction, as requested |
+| Improve speed, cost, or size | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | Comparable measurements and a reason to keep or reject a change |
+| Challenge a change independently | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | Counterexamples and a verdict for each requirement |
+| Decide whether to release | [`/ambition-deliver`](skills/ambition-deliver/SKILL.md) | A decision tied to a specific build, with gaps and rollback steps |
+| Review recurring problems | [`/ambition-maintain`](skills/ambition-maintain/SKILL.md) | A one-off inspection or retrospective, not a recurring job |
+| Pause or resume work | [`/ambition-handoff`](skills/ambition-handoff/SKILL.md) | A portable handoff or a rechecked starting point |
+
+## The Ambition protocol
+
+Ambition uses the [Agent Skills format](https://agentskills.io/specification) for discovery. The **Ambition protocol** defines how the skills work together. You can use plain language; codes are optional.
+
+| Rule | What it means in practice |
+| --- | --- |
+| Name the outcome | Identify the user, available evidence, hard limits, and a result that would count as failure. |
+| Choose one owner | The router selects the next specialist. Parallel work has separate write scopes and one owner for integration. |
+| Respect the exit | A request to investigate is not permission to fix. A release verdict is not permission to publish. |
+| Show the evidence | Mark each requirement **pass**, **fail**, or **unverified**. Tie the observation to a version, input, and repeatable check. |
+
+**Raise the bar for evidence, not the level of access.** The [shared contract](skills/ambition/references/contract.md) applies even when you invoke a specialist directly. Use the host's permission controls for hard limits; prompts are not a sandbox.
+
+For repeatable workflows, `A` selects a responsibility and `P` specifies an action and stopping point. `A05 + P14` means check for regressions and show the evidence for each requirement. `P03` stops after the requirements interview; `P06` stops at cost review. Combining steps never overrides a review gate. See the [protocol index](skills/ambition/references/index.md) and [seven-step rebuild](skills/ambition/references/rebuild.md).
+
+```text
+/ambition A05 + P14 Check the export fix for regressions. Show evidence for each claim. Read only.
+/ambition Pause here. Give me a handoff I can paste into a new session. Don't write a file.
+```
+
+When resuming, say whether to recheck progress or continue implementation. A handoff records past decisions; it doesn't renew permissions.
+
+## Update or roll back
+
+**Installed with npx?** Back up local changes and the lockfile first. To update the GitHub installation for this project:
 
 ```sh
+npx skills update -p --source taliove/ambition-skills
+```
+
+For a **local checkout**, rerun the original `npx skills add` command with the checkout path instead. `update` does not refresh a local copy. To roll back, restore the matching skill files and lockfile together.
+
+To **uninstall** from Claude Code, use the source recorded in `skills-lock.json` (the exact path for local installs):
+
+```sh
+npx skills remove taliove/ambition-skills -a claude-code
+```
+
+**Installed with the offline kit?**
+
+1. Stop concurrent writes. Check the existing installation against its original kit. Back up only the directories you can attribute to that kit **outside** `.claude/skills/`, preserving local edits. Never move the entire `.claude/` directory.
+2. Move those old skill directories out of the way, then install and check the new kit. The installer rejects conflicting files and redirected skill paths. If interrupted, inspect the partial installation before retrying; matching files can stay.
+3. To uninstall, move out only the confirmed suite directories. To roll back, restore the backup, run `check` with the old kit, and start a fresh session.
+
+## Contributing
+
+For a workflow change, include the original request, the expected owner and stopping point, and evidence from a failing case and its corrected run. Redact private data. Keep both guides in sync and write skill instructions in English. Test installation in a disposable project, not a working team's checkout.
+
+Edit [skills/](skills/) next to `kit.py`, never an installed copy. If files are missing, restore the checkout or unpack a fresh kit. For a new skill, update the [allowlist](kit.py), router, and evaluation cases together.
+
+Start with a counterexample that fails. After an intentional skill edit, review the candidate digests against [SHA256SUMS](SHA256SUMS), update the manifest, then run the suite and build to a **new** path. The packer refuses to overwrite an existing file.
+
+```sh
+python3 -B pack.py --checksums
+# Review and update SHA256SUMS before continuing.
 python3 -B test_kit.py
 python3 -B pack.py /tmp/ambition-team-new.zip
 ```
 
-包只收录白名单文件，目标已存在会拒绝覆盖。维护者有意编辑技能后，先用 `python3 -B pack.py --checksums` 查看新摘要，核对变更后再更新 `SHA256SUMS` 并复测。新增技能还需登记 `kit.py` 的文件清单、入口链接与行为样例。仅运行静态检查不能证明模型理解自然语言，真实调用需另验。
+### Evaluate behavior
+
+[Routing cases](evals/routes.md) check the first specialist and stopping point. They don't prove execution. For each [behavior case](evals/evals.json), run at least one pair of fresh sessions:
+
+- **Compare like with like.** Send the original `prompt` in a clean project without Ambition. In another clean project, install and check the candidate, then prefix the same prompt with `/ambition `. Match host, model, permissions, and budget. Exclude personal skill conflicts and keep the rubric and previous answers out of both sessions.
+- **Collect evidence.** Resolve `files` relative to `evals/`. For the repair case, copy the entire `fixture/` into each project and work only in that copy. After setup and before prompting, record each project's file list and hashes. Compare additions, edits, and deletions afterward. Keep transcripts, tool records, and command output outside both projects.
+- **Score each run.** Record the case, kit version, host, and model. `expected_output` is a summary. Mark every assertion **pass**, **fail**, or **unverified**, with evidence. Only all-pass counts. Each repair run needs its own failing test before the fix and passing test afterward; the other session is not its before-state.
+
+## License
+
+This repository does not currently include an open-source license. Repository access alone does not grant permission to redistribute the suite. Ask the maintainers before sharing it outside your authorized team.

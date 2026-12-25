@@ -1,13 +1,13 @@
 ---
 name: ambition-build
-description: 野心协议实施负责人。新增功能、从零到一交付产品、无人值守开发或不改变外部行为的局部重构。贯穿设计、实现、验证与交付准备。
+description: Implement a feature, build a product from scratch, run unattended development, or refactor locally without changing behavior. Own integration, verification, and delivery preparation.
 ---
 
-# 把目标做成一条能走通的路径
+# Turn the goal into a path that works end to end
 
-先读[共同契约](../ambition/references/contract.md)。只要计划时交[方案](../ambition-plan/SKILL.md)即停。实施时由你负责集成；下面的链接是按需执行的阶段，不是给用户的待办列表。
+Read the [shared contract](../ambition/references/contract.md) first. For planning only, deliver the [plan](../ambition-plan/SKILL.md) and stop. When implementing, you own integration; the links below are on-demand stages, not a to-do list for the user.
 
-1. 用一个真实用户动作定义完成：起点、输出或持久化效果、失败后如何恢复、不能破坏的旧行为。核实项目约定、启动方式和现状；需求有歧义借[探索](../ambition-discover/SKILL.md)，跨边界才借[拆解](../ambition-plan/SKILL.md)。普通可逆选择自行做，决定之前先找复用点。没有仓库依据就从用户确认的契约开始。
-2. 先固定最易出错的边界。有界面先按[体验](../ambition-design/SKILL.md)取改前截图，有性能承诺先按[实测](../ambition-optimize/SKILL.md)留改前样本。数据变化画清标识、唯一性、写入者、权限、并发和迁移回退；接口明确错误与重复请求语义。运行改前基线，先写一条从真实入口可观察的失败测试并确认原因，再以最小完整修改打通一条纵向路径，跑绿后整理。重构时先固定旧版行为，用正常、历史兼容、异常样本对照返回、错误与副作用；不明差异不切换。
-3. 用同一条路径逐包往外扩到目标，而非堆新功能。对每项追问“第一次成功后，什么会让第二次失败？”据此补齐相关的空态、重复、取消、恢复、并发、资源释放与数据边界。有界面继续执行体验验收。无人值守每包留[接力点](../ambition-handoff/SKILL.md)，不把记录动作当暂停。
-4. 组合后按[验证](../ambition-verify/SKILL.md)独立挑战结果，发现偏差修根因并同条件复测。完整产品还须按[交付](../ambition-deliver/SKILL.md)从干净入口复现、同步运行文档和恢复方法。不拿局部演示替代整体验收。小改动直接交差异与实测结果。
+1. Define done with one real user action: the starting point, the output or persisted effect, how recovery works after failure, and the old behavior that must not break. Check project conventions, how the project starts, and its current state; use [discovery](../ambition-discover/SKILL.md) for ambiguous requirements and [decomposition](../ambition-plan/SKILL.md) only when work crosses boundaries. Make ordinary reversible choices yourself; look for existing solutions before deciding. Without repository evidence, start from a contract the user confirms.
+2. Pin down the most failure-prone boundaries first. Capture [UI screenshots](../ambition-design/SKILL.md) before visual changes and [baseline measurements](../ambition-optimize/SKILL.md) before performance work. For data changes, spell out identifiers, uniqueness, writers, permissions, concurrency, and migration rollback; for interfaces, specify error and duplicate-request semantics. Run the baseline. Write a failing test at the real entry point and confirm the cause. Implement the smallest end-to-end slice that makes it pass, then refactor. For refactoring, freeze the old behavior first and compare normal, legacy-compatible, and exceptional samples for returns, errors, and side effects; do not switch implementations until you understand every difference.
+3. Extend that path one slice at a time until it meets the goal. For each item, ask "After the first success, what makes the second attempt fail?" Use that to fill in the relevant empty states, duplicates, cancellation, recovery, concurrency, resource release, and data boundaries. Repeat the UI checks as the flow evolves. In unattended mode, leave a [handoff point](../ambition-handoff/SKILL.md) for each package; recording is not pausing.
+4. Run [independent verification](../ambition-verify/SKILL.md) on the integrated result. Fix root causes and retest under the same conditions. For a complete product, repeat the [delivery checks](../ambition-deliver/SKILL.md) from a clean start and update the instructions for running and recovering it. Do not substitute a partial demo for full acceptance. For small changes, deliver the diff and measured results directly.

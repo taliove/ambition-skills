@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SKILLS = ROOT / 'skills' if (ROOT / 'skills').is_dir() else ROOT.parent / '.claude/skills'
+SKILLS = ROOT / 'skills'
 ENTRY = SKILLS / 'ambition/SKILL.md'
 
 
@@ -35,7 +35,7 @@ class Navigation(unittest.TestCase):
                 self.assertIn(SKILLS / f'ambition-{target}/SKILL.md', seen)
 
     def test_router_reaches_all_public_skills(self):
-        self.assertTrue(ENTRY.is_file(), 'missing /ambition')
+        self.assertTrue(ENTRY.is_file(), f'missing /ambition: {ENTRY}')
         routes = set(re.findall(r'\[/(ambition-[a-z-]+)\]\(\.\./\1/SKILL.md\)', ENTRY.read_text('utf-8')))
         self.assertIn('ambition-reframe', routes)
         self.assertEqual(routes, {p.parent.name for p in SKILLS.glob('ambition-*/SKILL.md')})
@@ -101,20 +101,64 @@ class Distribution(unittest.TestCase):
         self.cli('check', False)
         self.assertEqual('team edit', local.read_text('utf-8'))
 
-    def test_team_archive_roundtrip(self):
+    def unpack_team_archive(self):
         import zipfile
         archive = self.target / 'kit.zip'
-        dest = self.target / 'offline'
-        subprocess.run([sys.executable, '-B', ROOT / 'pack.py', archive], check=True)
+        subprocess.run([sys.executable, '-B', ROOT / 'pack.py', archive], check=True,
+                       capture_output=True, timeout=10)
         with zipfile.ZipFile(archive) as bundle:
             self.assertTrue(all(name.startswith('ambition-kit/') for name in bundle.namelist()))
-            bundle.extractall(dest)
-        standalone = dest / 'ambition-kit/kit.py'
-        subprocess.run([sys.executable, standalone, 'install', self.target], check=True)
+            bundle.extractall(self.target)
+        return self.target / 'ambition-kit'
+
+    def test_team_archive_includes_both_guides_and_their_local_links(self):
+        kit = self.unpack_team_archive()
+        guides = (kit / 'README.md', kit / 'README.zh-CN.md')
+        for guide, translation in (guides, guides[::-1]):
+            text = guide.read_text('utf-8')
+            links = re.findall(r'\]\(([^)]+)\)', text)
+            self.assertIn(translation.name, links)
+            for link in links:
+                if link.startswith('https://'):
+                    continue
+                path, _, fragment = link.partition('#')
+                target = (guide.parent / path if path else guide).resolve()
+                self.assertTrue(target.is_relative_to(kit.resolve()), link)
+                self.assertTrue(target.exists(), f'{guide.name}: missing {link}')
+                if fragment:
+                    headings = re.findall(r'^#{1,6} +(.+)$', target.read_text('utf-8'), re.M)
+                    anchors = {re.sub(r'[^\w -]', '', h.lower()).strip().replace(' ', '-')
+                               for h in headings}
+                    self.assertIn(fragment, anchors, f'{guide.name}: missing {link}')
+
+    def test_incomplete_bundle_never_uses_parent_installation(self):
+        kit = self.unpack_team_archive()
+        self.root.parent.mkdir()
+        (kit / 'skills').rename(self.root)
+        self.cli('check')
+        empty = self.target / 'empty'
+        empty.mkdir()
+        output = self.target / 'repacked.zip'
+        for command in (('kit.py', 'install', empty), ('kit.py', 'check', self.target),
+                        ('pack.py', '--checksums'), ('pack.py', output),
+                        ('test_kit.py', 'Navigation.test_router_reaches_all_public_skills')):
+            with self.subTest(command=command):
+                result = subprocess.run([sys.executable, '-B', *command], cwd=kit,
+                                        capture_output=True, text=True, timeout=10)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn('skills', result.stderr)
+                self.assertEqual(result.stdout, '')
+        self.assertFalse((empty / '.claude').exists())
+        self.assertFalse(output.exists())
+
+    def test_team_archive_roundtrip(self):
+        standalone = self.unpack_team_archive() / 'kit.py'
+        subprocess.run([sys.executable, '-I', standalone, 'install', self.target], check=True,
+                       capture_output=True, timeout=10)
         self.cli('check')
         (standalone.parent / 'skills/ambition/SKILL.md').write_text('changed', 'utf-8')
-        result = subprocess.run([sys.executable, standalone, 'check', self.target],
-                                capture_output=True, text=True)
+        result = subprocess.run([sys.executable, '-I', standalone, 'check', self.target],
+                                capture_output=True, text=True, timeout=10)
         self.assertEqual(result.returncode, 1)
         self.assertIn('源文件校验失败', result.stderr)
 

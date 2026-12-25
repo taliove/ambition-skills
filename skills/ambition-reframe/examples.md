@@ -1,13 +1,17 @@
-# 从原话到一条可复用的委托
+# From a rough request to a reusable brief
 
-**“订单页加缓存，快一点。”** 先辨别点击后迟迟没有反馈，还是数据确实晚到。前者看首次可见反馈，后者看结果可用时间。只测缓存命中可能掩盖冷启动变慢，甚至把别人的订单显示得更快。
+## “Cache the orders page. Make it faster.”
+
+A slow click can mean the page gives no feedback or that the data arrives late. Measure time to first feedback separately from time to a usable result. Testing only cache hits can hide slower cold starts or, worse, show someone else's orders faster.
 
 ```text
-让用户更快看到自己有权查看的最新订单。先沿一次真实查询分别量点击到首次反馈、到正确列表可用的耗时，固定数据量、设备与网络，分别测冷、热路径。缓存是候选，不是前提。用瓶颈证据选可撤回方案，在不改变接口和权限的前提下实施。用相同输入复测，覆盖切账号、修改后刷新与失败重试；出现串号、过期结果或错误率上升就淘汰。交前后样本、复跑步骤、未测条件和回退点，缺基线先补测。只改本地，不发布。
+Help customers see their latest authorized orders sooner. Trace a real query and measure click-to-feedback and click-to-correct-list times. Hold data volume, device, and network constant. Measure both cold and warm paths. Treat caching as an option, not a requirement. Use the bottleneck evidence to implement a reversible local change without altering the API or access rules. Retest the same inputs, including account switches, refresh after edits, and retries after failure. Reject any change that shows another customer's orders, serves stale results, or raises error rates. Supply before-and-after samples, rerun steps, untested conditions, and a rollback point. Measure the baseline first if missing. Do not publish.
 ```
 
-**“支付回调偶尔重复，只分析，别改。”** 重复送达与重复入账不是一件事。用“幂等”要求同一业务事件多次到达也只有一次业务效果。此处增加的是辨别能力，不是改动范围。
+## “Payment callbacks sometimes repeat. Analyze only, no changes.”
+
+Duplicate delivery is different from double charging. Idempotency means that receiving one business event several times has only one business effect. The rewrite sharpens the diagnosis without authorizing a fix.
 
 ```text
-只读分析支付回调偶发重复。沿一条已脱敏事件，从接收、幂等判定追到入账，区分重复送达、重复记录和重复生效。用现有测试或日志给出能支持和推翻各解释的证据；缺材料就列最小补证步骤。给最可能原因和仍不能排除的情况，不重放线上请求、不改文件、不实施修复。
+Investigate repeated payment callbacks in read-only mode. Trace one redacted event from receipt through the idempotency check to the ledger. Distinguish repeated delivery, duplicate records, and repeated financial effects. Use existing tests or logs to show what supports and contradicts each explanation. If evidence is missing, identify the smallest check that would resolve it. Report the most likely cause and what you still cannot rule out. Do not replay live requests, change files, or implement a fix.
 ```

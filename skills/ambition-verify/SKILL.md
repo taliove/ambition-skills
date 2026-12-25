@@ -1,13 +1,13 @@
 ---
 name: ambition-verify
-description: 野心协议独立验收。审查变更、检查功能回退、验证故障恢复、建设可重复自测或复核交付证据；默认只验不修。
+description: Review a change independently, check for regressions, verify recovery, build repeatable self-tests, or inspect delivery evidence. Read-only by default; fixes require a separate request.
 ---
 
-# 先写会判失败的条件
+# Write the failure criteria first
 
-先读[共同契约](../ambition/references/contract.md)。审查、验收默认为只读，不借机改实现。要求补自测才可改测试设施；要求连修带验才可修产品。
+Read the [shared contract](../ambition/references/contract.md) first. Review and acceptance are read-only by default; do not change the implementation while verifying. Change test infrastructure only when asked to add self-tests; fix the product only when asked to both fix and verify.
 
-1. 先从需求、既有契约和测试预期独立推演成功条件与反例，再读差异和作者结论。锁定基线和候选身份；没给 diff 时找可比较的版本或真实产物，不臆造变更。沿调用链检查业务结果、权限边界、状态一致性、错误传播和资源释放。
-2. 每条标准至少有能观察到错误的检查。选最可能推翻结论的一项：重复提交与乱序、取消与恢复、空值、历史数据或跨端状态。授权范围内在隔离环境复跑，比较输出和副作用；模拟故障前限定数据、资源、停止条件与恢复方法，绝不在生产注入。UI 按[体验验收](../ambition-design/SKILL.md)只验，性能核对口径与盲样。
-3. 建自测时，复用项目入口，把安装、启动、就绪、核心操作、断言、清理串成可重跑路径。用已知错误或受控负例证明它能失败，再在正确版本通过。环境不可用时明确缺口，不替换成只测 mock 的成功结论。
-4. 先报会阻塞用户的真实偏差：触发输入、位置、预期与实际、影响和最短复测。授权修复时走[故障闭环](../ambition-fix/SKILL.md)再复核。按验收逐条给通过、失败或未验证；没有发现也列已覆盖范围与盲区。未执行的检查不能支撑放行。
+1. Derive success conditions and counterexamples independently from the requirements, existing contracts, and test expectations before reading the diff and the author's conclusions. Pin the baseline and candidate identity; when no diff is provided, find a comparable version or real artifact and do not invent changes. Along the call chain, check business results, permission boundaries, state consistency, error propagation, and resource release.
+2. Each criterion needs at least one check that can observe an error. Choose the one most likely to overturn the conclusion: duplicate submissions and out-of-order events, cancellation and recovery, null values, historical data, or cross-platform state. Rerun in an isolated environment within the authorized scope and compare outputs and side effects; before simulating failures, bound the data, resources, stop conditions, and recovery method, and never inject into production. Run [UI checks](../ambition-design/SKILL.md) without changing the interface; for performance, check the measurement criteria and blind samples.
+3. When building self-tests, reuse the project entry point and chain install, start, readiness, core operation, assertions, and cleanup into one rerunnable path. Prove it can fail with a known bug or a controlled negative case, then pass on the correct version. When the environment is unavailable, state the gap explicitly; do not substitute a passing result based only on mocks.
+4. Report real deviations that would block the user first: trigger input, location, expected vs. actual, impact, and the shortest retest. When a fix is authorized, go through the [bug-fix loop](../ambition-fix/SKILL.md) and re-verify. Report pass, fail, or unverified for each acceptance item; even with no findings, list covered scope and blind spots. Checks not executed cannot support a release decision.

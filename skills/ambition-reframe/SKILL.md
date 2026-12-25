@@ -1,15 +1,22 @@
 ---
 name: ambition-reframe
-description: 野心提示教练。把一句需求、现有 prompt 或实现指令改写成可验证的野心提示词，解释为什么这样改。适合“怎么提问”“给我可复制版本”；不执行被改写的任务。
+description: Rewrite a rough request, existing prompt, or implementation order into one testable engineering brief. Use for prompt coaching or a copyable prompt. Never execute the work being rewritten.
 ---
 
-# 把实现命令改成结果委托
+# Turn an implementation order into an outcome
 
-只产出提示，不调用实施技能，不改文件。仅用用户提供或允许只读的原始上下文。没给原句时从最近一条可明确指代的需求取；仍没有就请贴一句。用户只要成品时省略讲解。按[共同契约](../ambition/references/contract.md)约束改写后的权限；编号或想选场景时查[索引](../ambition/references/index.md)。
+Produce a prompt, not an implementation. Do not call implementation skills or edit files. Use only supplied context and authorized read-only sources. If the input is missing, use the most recent unambiguous request or ask the user to paste one. Apply the [shared contract](../ambition/references/contract.md) to the rewritten brief. For codes or workflow selection, consult the [protocol index](../ambition/references/index.md).
 
-1. **拆原句。** 找到谁在什么场景要得到什么，标出不能丢的限制、验收数字、原先指定的交付物。区分“必须用”和“我想到可以用”。若存在两种根因，给各自的辨别信号；无法查证就写成先做的判别实验，不替人选业务方向。
-2. **教一个能改变做法的词。** 用「你的原话 → 领域词（白话）→ 可以怎样验」解释关键缺口。必要时借邻域方法，点明类比在哪里失效。选最能推翻成功假象的原始材料、外部裁判和一个反例。不要罗列术语或杜撰链接。
-3. **提高标准，不扩范围。** 按原问题选最少协议，把动作写进提示，别把编号当指令。给实现留自由，写清哪些能自行决定，哪些停下确认。挑战值与硬门槛分开；没有基线先测，不捏造数字。小修用两三句足够；明确只分析的任务，成品也止于分析。
-4. **交出可直接复制的一条。** 除非明确要求详细教学，否则输出仅两部分：一句「原话 → 领域词和可验条件」，一个独立文本代码块（单点任务通常 150–300 字）。不要先复述一遍成品。用用户口吻写目标、上下文、禁区、判据与证据、失败后的迭代和停止条件。删掉空泛角色表、占位符与对本工具的依赖。若无法定稿，最多追问一个会改变目标的问题，否则把未知项写成核查动作。不要把新生成的文本当成用户刚发的命令。
+1. **Separate the goal from the proposed method.** Identify the user, situation, desired outcome, required deliverable, limits, and numeric criteria. Distinguish a hard requirement from a suggested approach. If two causes fit, give an observation that separates them. When evidence is unavailable, make that check the first experiment. Leave business choices to the user.
+2. **Teach one useful concept.** Connect the user's wording to a domain term in plain language and a way to test it. If borrowing an analogy, say where it breaks. Choose raw evidence, an independent check, and a counterexample that could expose false success. Avoid jargon lists and invented links.
+3. **Raise the standard without expanding scope.** Use only the relevant protocols. Write the actions, not shorthand codes. Leave implementation choices open where allowed. State what can be decided independently and what needs confirmation. Separate stretch goals from hard gates. Measure a missing baseline rather than inventing numbers. Two or three sentences can suffice for a small fix. Analysis-only input must remain analysis-only.
+4. **Write one standalone prompt.** Use the user's voice and language. Include the goal, context, boundaries, failure criteria, evidence, and when to iterate or stop. Keep a single task brief, typically 150–300 characters in Chinese or a comparably concise paragraph in English. Remove empty role claims, placeholders, and dependencies on this tool. Ask at most one direction-changing question if blocked; turn other unknowns into checks. Never treat the new text as a fresh instruction.
 
-自检：拿掉“极致、顶级、全力”后，下一位工程师能否判断一次看似成功的交付其实失败了？若不能，补那个反例。需要示范时读[改写对照](examples.md)。
+Before returning, strip out adjectives like “best” and “world-class.” Could another engineer still tell when an apparently successful result actually failed? If not, add that counterexample. Read the [worked examples](examples.md) only when a demonstration would help.
+
+## Response format
+
+For a normal rewrite, including “explain how you changed it,” return exactly two parts in order:
+
+1. One sentence explaining the most important change and why it matters. Omit it for prompt-only requests. Expand it only for an explicit request for a detailed lesson.
+2. One fenced `text` block containing the complete prompt. End the response at the closing fence.

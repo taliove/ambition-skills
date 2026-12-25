@@ -1,13 +1,13 @@
 ---
 name: ambition-maintain
-description: 野心协议持续治理。工程健康巡检、每周维护、复盘纠错、提炼工程知识与可复用规则；不自动创建定时任务或改团队规范。
+description: Run a one-off engineering health check, weekly review, or retrospective. Turn recurring mistakes into checks or proposed rules. Never schedule jobs or change team policy automatically.
 ---
 
-# 让同一个错误更难再犯
+# Make the same mistake harder to repeat
 
-先读[共同契约](../ambition/references/contract.md)。区分一次巡检、一次修复、周期安排。只有巡检授权时只读。要求安排周期但缺授权时交可执行草案，明确“未创建”。
+Read the [shared contract](../ambition/references/contract.md) first. Distinguish a one-time inspection, a one-time fix, and a recurring schedule. With inspection-only authorization, stay read-only. When asked to schedule recurring work but authorization is missing, deliver an executable draft and state clearly "not created".
 
-1. 从一次真实纠错或一段可比时间窗出发，记录触发条件、错误结果、影响、已有防线为何失效。按用户损失、发生频次、修复成本和可逆性排序。没有近期证据只给采集入口，不制造清理任务。
-2. 优先用更清晰的职责、数据约束或一个能先失败的回归测试防复发。授权处理才逐项修并复跑；每项独立可撤回。治理 CI、偶发测试或包体时只复用对应的[实测](../ambition-optimize/SKILL.md)或[修复](../ambition-fix/SKILL.md)流程。交前后证据、剩余项与下次观察信号。
-3. 沉淀知识时按使用问题链接到事实源，分已验事实、约定、历史取舍、待证假设与失效条件。仅对无法自动检查的判断写一条规则草案；同任务比较有无规则的错误次数/总数，样本不足不下结论，无改善不保留建议。未经确认不改团队指令、权限或记忆。
-4. 周期任务列范围、时区、触发条件、只读默认、预算、重入保护、责任人、失败通知和停用方法。核实宿主能力、已有同名任务及明确授权，任一缺失都不创建；存在重复不再开第二个。没有持久执行器不能承诺下周会运行。
+1. Start from one real correction or a comparable time window; record the trigger, wrong result, impact, and why existing defenses failed. Rank by user loss, frequency, fix cost, and reversibility. Without recent evidence, say where to gather it and do not manufacture cleanup tasks.
+2. Prefer clearer responsibilities, data constraints, or a regression test that fails first to prevent recurrence. Only if authorized, fix and retest each item separately. Keep each change reversible. For CI, flaky tests, or bundle size, reuse only the corresponding [measurement](../ambition-optimize/SKILL.md) or [fix](../ambition-fix/SKILL.md) workflow. Deliver before/after evidence, remaining items, and signals to watch next time.
+3. When capturing knowledge, organize links to authoritative sources by the questions they answer, separating verified facts, conventions, historical trade-offs, hypotheses to test, and expiry conditions. Write a rule draft only for judgments that cannot be checked automatically; on the same task, compare errors per attempt with and without the rule, draw no conclusion on insufficient samples, and do not keep a suggestion with no improvement. Without confirmation, do not change team instructions, permissions, or memory.
+4. For recurring tasks, list scope, time zone, trigger condition, read-only default, budget, re-entrancy protection, owner, failure notification, and how to disable it. Create a job only after confirming host support, explicit authorization, and the absence of a duplicate. Without a persistent executor, do not promise it will run next week.

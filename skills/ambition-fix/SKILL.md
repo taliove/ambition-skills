@@ -1,13 +1,13 @@
 ---
 name: ambition-fix
-description: 野心协议故障处理。回归、偶发失败、flaky tests、CI 红灯、重复提交、异常恢复或已知行为不符；区分只定位和授权修复。
+description: Diagnose regressions, flaky tests, failing CI, duplicate submissions, or broken recovery paths. Reproduce the problem before fixing it, and stop at diagnosis unless a fix is authorized.
 ---
 
-# 让故障在你面前发生
+# Reproduce the failure before fixing it
 
-先读[共同契约](../ambition/references/contract.md)。先确认预期契约和影响，保留失败样本、版本、条件与原始错误的脱敏片段。线上故障只做获准的只读分析，给隔离复现和止损建议，不直接操作生产。
+Read the [shared contract](../ambition/references/contract.md) first. Confirm the expected contract and impact, and keep a redacted excerpt of the failing sample, version, conditions, and original error. For production incidents, do only authorized read-only analysis, give isolated reproduction and mitigation advice, and never operate on production directly.
 
-1. 从用户看到的错误倒推到第一次偏离预期的边界。按相同输入复现，给两个可区分的解释，改变一个变量做对照。不能复现则缩小条件、报告已排除项和下一项可取证信号，不盲改。仅诊断时交证据、置信边界与最小复测步骤即停。
-2. 偶发问题按顺序、时钟、并发、共享状态、资源和环境分组，记录失败次数/总次数、种子与分组。用可控调度、隔离时钟或固定输入让竞态可重放；盲加等待、重试或隔离掉失败测试不能算修复。
-3. 在允许修改时，把最小反例写成**留在项目里、下次能自动运行的测试文件**，即便单文件工具也可用标准库从 CLI 断言。临时命令或回复里的例子不算留下回归。先跑测试，确认它因该缺陷失败。修首次失约处，保留兼容与错误可见性。先重跑它，再跑相邻路径与完整回归。对偶发问题重放原失败条件，再变换顺序与并发，报告前后分布，有限次全绿不等于故障永不再现。
-4. 交付「现象 → 触发条件 → 根因证据 → 改动 → 红绿结果 → 未覆盖」。如果实际问题是预期未定，先列出会改变行为的选择，不替业务改契约。
+1. Work backward from the error the user sees to the first boundary that deviated from expectations. Reproduce with the same input, state two distinguishable explanations, and change one variable for a controlled comparison. If you cannot reproduce, narrow the conditions, report what you ruled out and the next signal you can collect, and do not change code blindly. For diagnosis only, deliver the evidence, limits of the diagnosis, and minimal retest steps, then stop.
+2. Group intermittent issues by order, clock, concurrency, shared state, resources, and environment; record failures/total runs, seeds, and groups. Use controlled scheduling, an isolated clock, or fixed input to make the race replayable; blindly adding waits or retries, or quarantining the failing test, is not a fix.
+3. When changes are authorized, turn the minimal counterexample into a **test file that stays in the project and runs automatically next time**; even for a single-file tool, assert from the CLI with the standard library. Temporary commands or examples in a reply do not count as a regression test. Run the test first and confirm it fails because of that defect. Fix the first point where behavior violates the contract while preserving compatibility and error visibility. Rerun it first, then adjacent paths and the full regression suite. For intermittent issues, replay the original failure conditions, then vary order and concurrency, and report the before/after distribution; a finite run of green results does not mean the failure can never recur.
+4. Deliver "symptom → trigger conditions → root-cause evidence → change → red/green results → not covered". If the real issue is that the expectation is undecided, first list the choices that would change behavior; do not change the business contract on the user's behalf.
