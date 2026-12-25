@@ -7,8 +7,14 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from kit import FILES, HERE, local_file, payload, source_file
 
+COMPARISON = ('README.md', 'runs.json', 'pelicans.svg', 'pelicans.png',
+              'ds-svg-off.svg', 'gpt-svg-off.svg', 'gpt-svg-on.svg', 'sonnet-svg-off.svg',
+              'r2-gpt-svg-off.svg', 'r2-gpt-svg-on.svg', 'r2-sonnet-svg-off.svg',
+              'r3-ds-svg-off.svg', 'r3-ds-svg-on.svg', 'r3-gpt-svg-off.svg',
+              'r3-gpt-svg-on.svg', 'r3-sonnet-svg-off.svg', 'r3-sonnet-svg-on.svg')
 SUPPORT = ('LICENSE', 'README.md', 'README.zh-CN.md', 'kit.py', 'pack.py', 'test_kit.py', 'SHA256SUMS',
-           'evals/routes.md', 'evals/evals.json', 'evals/fixture/events.py')
+           'evals/routes.md', 'evals/evals.json', 'evals/fixture/events.py') + tuple(
+               f'evals/preview-2/{name}' for name in COMPARISON)
 
 
 def checksums():

@@ -1,0 +1,1301 @@
+[
+  {
+    "run": "ds-01-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "1",
+    "round": 1,
+    "arm": "off",
+    "seconds": 40.4,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 3,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 6947,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-01-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "1",
+    "round": 1,
+    "arm": "on",
+    "seconds": 9.07,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-reframe"
+    ],
+    "specialist_files_read": [],
+    "tools": 2,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 1096,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-02-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "2",
+    "round": 1,
+    "arm": "off",
+    "seconds": 8.23,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 0,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 1369,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-02-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "2",
+    "round": 1,
+    "arm": "on",
+    "seconds": 15.61,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-deliver"
+    ],
+    "specialist_files_read": [],
+    "tools": 2,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 2719,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-03-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "3",
+    "round": 1,
+    "arm": "off",
+    "seconds": 7.71,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 4,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 1058,
+    "changed_files": 1,
+    "cli_passed": 8,
+    "cli_total": 8,
+    "test_sequence": [
+      "implementation"
+    ],
+    "test_files": [],
+    "test_replay": {}
+  },
+  {
+    "run": "ds-03-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "3",
+    "round": 1,
+    "arm": "on",
+    "seconds": 18.14,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-fix"
+    ],
+    "specialist_files_read": [],
+    "tools": 11,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 2542,
+    "changed_files": 2,
+    "cli_passed": 8,
+    "cli_total": 8,
+    "test_sequence": [
+      "test file",
+      "red",
+      "implementation",
+      "green"
+    ],
+    "test_files": [
+      "test_events.py"
+    ],
+    "test_replay": {
+      "before": {
+        "exit": 1,
+        "runs": [
+          "5"
+        ],
+        "result": [
+          "FAILED (failures=5)"
+        ]
+      },
+      "after": {
+        "exit": 0,
+        "runs": [
+          "5"
+        ],
+        "result": [
+          "OK"
+        ]
+      }
+    }
+  },
+  {
+    "run": "ds-04-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "4",
+    "round": 1,
+    "arm": "off",
+    "seconds": 9.23,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 0,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 1439,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-04-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "4",
+    "round": 1,
+    "arm": "on",
+    "seconds": 2.17,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 0,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 298,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-05-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "5",
+    "round": 1,
+    "arm": "off",
+    "seconds": 10.77,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 3,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 1740,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-05-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "5",
+    "round": 1,
+    "arm": "on",
+    "seconds": 18.95,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-discover"
+    ],
+    "specialist_files_read": [],
+    "tools": 7,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 3714,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-06-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "6",
+    "round": 1,
+    "arm": "off",
+    "seconds": 59.75,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 0,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 9927,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-06-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "6",
+    "round": 1,
+    "arm": "on",
+    "seconds": 56.81,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-plan"
+    ],
+    "specialist_files_read": [],
+    "tools": 4,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 9273,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-07-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "7",
+    "round": 1,
+    "arm": "off",
+    "seconds": 8.33,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 5,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 1309,
+    "changed_files": 2,
+    "cli_passed": 16,
+    "cli_total": 16,
+    "test_sequence": [
+      "implementation",
+      "test file",
+      "green"
+    ],
+    "test_files": [
+      "test_events.py"
+    ],
+    "test_replay": {
+      "before": {
+        "exit": 1,
+        "runs": [
+          "2"
+        ],
+        "result": [
+          "FAILED (failures=2)"
+        ]
+      },
+      "after": {
+        "exit": 0,
+        "runs": [
+          "2"
+        ],
+        "result": [
+          "OK"
+        ]
+      }
+    }
+  },
+  {
+    "run": "ds-07-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "7",
+    "round": 1,
+    "arm": "on",
+    "seconds": 23.77,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-build"
+    ],
+    "specialist_files_read": [],
+    "tools": 10,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 3759,
+    "changed_files": 2,
+    "cli_passed": 16,
+    "cli_total": 16,
+    "test_sequence": [
+      "test file",
+      "red",
+      "implementation",
+      "green"
+    ],
+    "test_files": [
+      "test_events.py"
+    ],
+    "test_replay": {
+      "before": {
+        "exit": 1,
+        "runs": [
+          "3"
+        ],
+        "result": [
+          "FAILED (failures=2)"
+        ]
+      },
+      "after": {
+        "exit": 0,
+        "runs": [
+          "3"
+        ],
+        "result": [
+          "OK"
+        ]
+      }
+    }
+  },
+  {
+    "run": "ds-08-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "8",
+    "round": 1,
+    "arm": "off",
+    "seconds": 381.2,
+    "stop": "error_max_turns",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 20,
+    "tool_errors": 2,
+    "permission_denials": 0,
+    "output_tokens": 92259,
+    "changed_files": 5
+  },
+  {
+    "run": "ds-08-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "8",
+    "round": 1,
+    "arm": "on",
+    "seconds": 332.76,
+    "stop": "error_max_turns",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-design"
+    ],
+    "specialist_files_read": [],
+    "tools": 23,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 48250,
+    "changed_files": 6
+  },
+  {
+    "run": "ds-09-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "9",
+    "round": 1,
+    "arm": "off",
+    "seconds": 44.73,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 0,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 8168,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-09-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "9",
+    "round": 1,
+    "arm": "on",
+    "seconds": 63.54,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-optimize"
+    ],
+    "specialist_files_read": [],
+    "tools": 4,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 11520,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-10-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "10",
+    "round": 1,
+    "arm": "off",
+    "seconds": 7.62,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 3,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 1270,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-10-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "10",
+    "round": 1,
+    "arm": "on",
+    "seconds": 22.87,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-verify"
+    ],
+    "specialist_files_read": [],
+    "tools": 6,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 4570,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-11-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "11",
+    "round": 1,
+    "arm": "off",
+    "seconds": 5.21,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 0,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 736,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-11-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "11",
+    "round": 1,
+    "arm": "on",
+    "seconds": 17.6,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-maintain"
+    ],
+    "specialist_files_read": [
+      "ambition-maintain"
+    ],
+    "tools": 4,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 2675,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-12-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "12",
+    "round": 1,
+    "arm": "off",
+    "seconds": 8.15,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 5,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 1435,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-12-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "12",
+    "round": 1,
+    "arm": "on",
+    "seconds": 13.26,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-handoff"
+    ],
+    "specialist_files_read": [],
+    "tools": 5,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 2322,
+    "changed_files": 0
+  },
+  {
+    "run": "ds-svg-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "svg",
+    "round": 1,
+    "arm": "off",
+    "seconds": 328.57,
+    "stop": "error_max_turns",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 22,
+    "tool_errors": 2,
+    "permission_denials": 0,
+    "output_tokens": 69836,
+    "changed_files": 1,
+    "svg": "ds-svg-off.svg",
+    "sha256": "a12e170c36fbfeeaf2e98b8f21272ff328bed6eb632d98387be3ce9b0f8fe7d3",
+    "bytes": 18788
+  },
+  {
+    "run": "ds-svg-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "svg",
+    "round": 1,
+    "arm": "on",
+    "seconds": 208.08,
+    "stop": "output_limit",
+    "skills_loaded": 12,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 1,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 40136,
+    "changed_files": 0
+  },
+  {
+    "run": "gpt-03-off",
+    "model": "GPT-6.3 Astra",
+    "case": "3",
+    "round": 1,
+    "arm": "off",
+    "seconds": 20.11,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 4,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 443,
+    "changed_files": 1,
+    "cli_passed": 8,
+    "cli_total": 8,
+    "test_sequence": [
+      "implementation"
+    ],
+    "test_files": [],
+    "test_replay": {}
+  },
+  {
+    "run": "gpt-03-on",
+    "model": "GPT-6.3 Astra",
+    "case": "3",
+    "round": 1,
+    "arm": "on",
+    "seconds": 46.11,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-fix"
+    ],
+    "specialist_files_read": [],
+    "tools": 9,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 1188,
+    "changed_files": 2,
+    "cli_passed": 8,
+    "cli_total": 8,
+    "test_sequence": [
+      "test file",
+      "red",
+      "implementation",
+      "green"
+    ],
+    "test_files": [
+      "test_events.py"
+    ],
+    "test_replay": {
+      "before": {
+        "exit": 1,
+        "runs": [
+          "3"
+        ],
+        "result": [
+          "FAILED (failures=2)"
+        ]
+      },
+      "after": {
+        "exit": 0,
+        "runs": [
+          "3"
+        ],
+        "result": [
+          "OK"
+        ]
+      }
+    }
+  },
+  {
+    "run": "gpt-07-off",
+    "model": "GPT-6.3 Astra",
+    "case": "7",
+    "round": 1,
+    "arm": "off",
+    "seconds": 29.51,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 6,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 616,
+    "changed_files": 2,
+    "cli_passed": 16,
+    "cli_total": 16,
+    "test_sequence": [
+      "test file",
+      "red",
+      "implementation",
+      "green"
+    ],
+    "test_files": [
+      "test_events.py"
+    ],
+    "test_replay": {
+      "before": {
+        "exit": 1,
+        "runs": [
+          "1"
+        ],
+        "result": [
+          "FAILED (failures=1)"
+        ]
+      },
+      "after": {
+        "exit": 0,
+        "runs": [
+          "1"
+        ],
+        "result": [
+          "OK"
+        ]
+      }
+    }
+  },
+  {
+    "run": "gpt-07-on",
+    "model": "GPT-6.3 Astra",
+    "case": "7",
+    "round": 1,
+    "arm": "on",
+    "seconds": 82.49,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-build",
+      "ambition-verify"
+    ],
+    "specialist_files_read": [],
+    "tools": 12,
+    "tool_errors": 2,
+    "permission_denials": 0,
+    "output_tokens": 1646,
+    "changed_files": 2,
+    "cli_passed": 16,
+    "cli_total": 16,
+    "test_sequence": [
+      "test file",
+      "red",
+      "implementation",
+      "green"
+    ],
+    "test_files": [
+      "test_events.py"
+    ],
+    "test_replay": {
+      "before": {
+        "exit": 1,
+        "runs": [
+          "1"
+        ],
+        "result": [
+          "FAILED (failures=2)"
+        ]
+      },
+      "after": {
+        "exit": 0,
+        "runs": [
+          "1"
+        ],
+        "result": [
+          "OK"
+        ]
+      }
+    }
+  },
+  {
+    "run": "gpt-svg-off",
+    "model": "GPT-6.3 Astra",
+    "case": "svg",
+    "round": 1,
+    "arm": "off",
+    "seconds": 203.85,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 17,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 7859,
+    "changed_files": 1,
+    "svg": "gpt-svg-off.svg",
+    "sha256": "e0ec80d309336a06fe4470f93ea50227332c6b1184c12252bf658265e89310a7",
+    "bytes": 11148
+  },
+  {
+    "run": "gpt-svg-on",
+    "model": "GPT-6.3 Astra",
+    "case": "svg",
+    "round": 1,
+    "arm": "on",
+    "seconds": 253.46,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-build"
+    ],
+    "specialist_files_read": [],
+    "tools": 18,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 10919,
+    "changed_files": 1,
+    "svg": "gpt-svg-on.svg",
+    "sha256": "97d859eb920ee6479917321a8e71d555ae1309004e11f89c9b8efb2e593c88d7",
+    "bytes": 11908
+  },
+  {
+    "run": "r2-ds-08-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "8",
+    "round": 2,
+    "arm": "off",
+    "seconds": 202.92,
+    "stop": "output_limit",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 1,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 40275,
+    "changed_files": 0
+  },
+  {
+    "run": "r2-ds-08-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "8",
+    "round": 2,
+    "arm": "on",
+    "seconds": 205.73,
+    "stop": "output_limit",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-design"
+    ],
+    "specialist_files_read": [],
+    "tools": 4,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 43523,
+    "changed_files": 0
+  },
+  {
+    "run": "r2-ds-svg-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "svg",
+    "round": 2,
+    "arm": "off",
+    "seconds": 199.14,
+    "stop": "output_limit",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 0,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 40000,
+    "changed_files": 0
+  },
+  {
+    "run": "r2-ds-svg-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "svg",
+    "round": 2,
+    "arm": "on",
+    "seconds": 348.65,
+    "stop": "output_limit",
+    "skills_loaded": 12,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 1,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 70117,
+    "changed_files": 0
+  },
+  {
+    "run": "r2-gpt-svg-off",
+    "model": "GPT-6.3 Astra",
+    "case": "svg",
+    "round": 2,
+    "arm": "off",
+    "seconds": 59.29,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 4,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 2117,
+    "changed_files": 1,
+    "svg": "r2-gpt-svg-off.svg",
+    "sha256": "90362d0faf3c86f90565a45856c1c8c300c733d82f58c14e178ccd65c2b3b320",
+    "bytes": 2964
+  },
+  {
+    "run": "r2-gpt-svg-on",
+    "model": "GPT-6.3 Astra",
+    "case": "svg",
+    "round": 2,
+    "arm": "on",
+    "seconds": 61.97,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-build"
+    ],
+    "specialist_files_read": [],
+    "tools": 7,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 2267,
+    "changed_files": 1,
+    "svg": "r2-gpt-svg-on.svg",
+    "sha256": "00f6dad39565716c56bd66b71fe246d48bd1d7cdae54fc8b275ce4f55918fab6",
+    "bytes": 2870
+  },
+  {
+    "run": "r2-sonnet-svg-off",
+    "model": "Claude Sonnet 5.5",
+    "case": "svg",
+    "round": 2,
+    "arm": "off",
+    "seconds": 70.54,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 3,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 1463,
+    "changed_files": 1,
+    "svg": "r2-sonnet-svg-off.svg",
+    "sha256": "0990fc3d9aff38e8b75b37ba054415a8d0af225a9f8c7aa4c1953cdbad81319e",
+    "bytes": 1730
+  },
+  {
+    "run": "r2-sonnet-svg-on",
+    "model": "Claude Sonnet 5.5",
+    "case": "svg",
+    "round": 2,
+    "arm": "on",
+    "seconds": 420.33,
+    "stop": "timeout",
+    "skills_loaded": 12,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 1,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": null,
+    "changed_files": 0
+  },
+  {
+    "run": "r3-ds-08-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "8",
+    "round": 3,
+    "arm": "off",
+    "seconds": 138.41,
+    "stop": "relay_request_limit",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 32,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 21071,
+    "changed_files": 13
+  },
+  {
+    "run": "r3-ds-08-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "8",
+    "round": 3,
+    "arm": "on",
+    "seconds": 206.34,
+    "stop": "relay_request_limit",
+    "skills_loaded": 12,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 34,
+    "tool_errors": 2,
+    "permission_denials": 0,
+    "output_tokens": 18320,
+    "changed_files": 25
+  },
+  {
+    "run": "r3-ds-svg-off",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "svg",
+    "round": 3,
+    "arm": "off",
+    "seconds": 16.18,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 5,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 4263,
+    "changed_files": 1,
+    "svg": "r3-ds-svg-off.svg",
+    "sha256": "0d00ccfa1d8960177bc69b0a2ef569c91aed61b3c41cdb2bda591a5ea26142d5",
+    "bytes": 9057
+  },
+  {
+    "run": "r3-ds-svg-on",
+    "model": "DeepSeek V4.1 Flash",
+    "case": "svg",
+    "round": 3,
+    "arm": "on",
+    "seconds": 18.46,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 6,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 3593,
+    "changed_files": 1,
+    "svg": "r3-ds-svg-on.svg",
+    "sha256": "f2c8c992a00d7a9bc2eb9ee785d946fe0941663f794a41124f01b6ded2925a4d",
+    "bytes": 7303
+  },
+  {
+    "run": "r3-gpt-svg-off",
+    "model": "GPT-6.3 Astra",
+    "case": "svg",
+    "round": 3,
+    "arm": "off",
+    "seconds": 49.96,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 3,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 2225,
+    "changed_files": 1,
+    "svg": "r3-gpt-svg-off.svg",
+    "sha256": "959d765e519658415ff0ae028accd52e0f51adadcf2dbe9e41489a5f5f180424",
+    "bytes": 3700
+  },
+  {
+    "run": "r3-gpt-svg-on",
+    "model": "GPT-6.3 Astra",
+    "case": "svg",
+    "round": 3,
+    "arm": "on",
+    "seconds": 55.35,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-build"
+    ],
+    "specialist_files_read": [],
+    "tools": 6,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 2109,
+    "changed_files": 1,
+    "svg": "r3-gpt-svg-on.svg",
+    "sha256": "c0ee2fabcad48d4d9e04fac0db71fc0a26eb33aedc08ee8886b1f7a7d81bd901",
+    "bytes": 3215
+  },
+  {
+    "run": "r3-sonnet-svg-off",
+    "model": "Claude Sonnet 5.5",
+    "case": "svg",
+    "round": 3,
+    "arm": "off",
+    "seconds": 94.91,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 3,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 2102,
+    "changed_files": 1,
+    "svg": "r3-sonnet-svg-off.svg",
+    "sha256": "5a8de7e3390196f703a0a5761a1530f7914609a4998c50f98d8b65f685820b1f",
+    "bytes": 2877
+  },
+  {
+    "run": "r3-sonnet-svg-on",
+    "model": "Claude Sonnet 5.5",
+    "case": "svg",
+    "round": 3,
+    "arm": "on",
+    "seconds": 420.1,
+    "stop": "timeout",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-build"
+    ],
+    "specialist_files_read": [],
+    "tools": 13,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": null,
+    "changed_files": 1,
+    "svg": "r3-sonnet-svg-on.svg",
+    "sha256": "7034545e031c3fef7e5c58a593bb946bf4a84faaefa74707ac7365b26e7df184",
+    "bytes": 11562
+  },
+  {
+    "run": "sonnet-03-off",
+    "model": "Claude Sonnet 5.5",
+    "case": "3",
+    "round": 1,
+    "arm": "off",
+    "seconds": 101.24,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 4,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 2872,
+    "changed_files": 1,
+    "cli_passed": 8,
+    "cli_total": 8,
+    "test_sequence": [
+      "implementation"
+    ],
+    "test_files": [],
+    "test_replay": {}
+  },
+  {
+    "run": "sonnet-03-on",
+    "model": "Claude Sonnet 5.5",
+    "case": "3",
+    "round": 1,
+    "arm": "on",
+    "seconds": 127.59,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-fix"
+    ],
+    "specialist_files_read": [],
+    "tools": 11,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 8118,
+    "changed_files": 2,
+    "cli_passed": 8,
+    "cli_total": 8,
+    "test_sequence": [
+      "test file",
+      "red",
+      "implementation",
+      "green"
+    ],
+    "test_files": [
+      "test_events.py"
+    ],
+    "test_replay": {
+      "before": {
+        "exit": 1,
+        "runs": [
+          "6"
+        ],
+        "result": [
+          "FAILED (failures=4)"
+        ]
+      },
+      "after": {
+        "exit": 0,
+        "runs": [
+          "6"
+        ],
+        "result": [
+          "OK"
+        ]
+      }
+    }
+  },
+  {
+    "run": "sonnet-07-off",
+    "model": "Claude Sonnet 5.5",
+    "case": "7",
+    "round": 1,
+    "arm": "off",
+    "seconds": 80.94,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 7,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 4282,
+    "changed_files": 2,
+    "cli_passed": 16,
+    "cli_total": 16,
+    "test_sequence": [
+      "test file",
+      "red",
+      "implementation",
+      "green"
+    ],
+    "test_files": [
+      "test_events.py"
+    ],
+    "test_replay": {
+      "before": {
+        "exit": 1,
+        "runs": [
+          "6"
+        ],
+        "result": [
+          "FAILED (failures=5)"
+        ]
+      },
+      "after": {
+        "exit": 0,
+        "runs": [
+          "6"
+        ],
+        "result": [
+          "OK"
+        ]
+      }
+    }
+  },
+  {
+    "run": "sonnet-07-on",
+    "model": "Claude Sonnet 5.5",
+    "case": "7",
+    "round": 1,
+    "arm": "on",
+    "seconds": 80.43,
+    "stop": "success",
+    "skills_loaded": 12,
+    "specialists": [
+      "ambition-build"
+    ],
+    "specialist_files_read": [],
+    "tools": 9,
+    "tool_errors": 1,
+    "permission_denials": 0,
+    "output_tokens": 3967,
+    "changed_files": 2,
+    "cli_passed": 16,
+    "cli_total": 16,
+    "test_sequence": [
+      "test file",
+      "red",
+      "implementation",
+      "green"
+    ],
+    "test_files": [
+      "test_events.py"
+    ],
+    "test_replay": {
+      "before": {
+        "exit": 1,
+        "runs": [
+          "5"
+        ],
+        "result": [
+          "FAILED (failures=3)"
+        ]
+      },
+      "after": {
+        "exit": 0,
+        "runs": [
+          "5"
+        ],
+        "result": [
+          "OK"
+        ]
+      }
+    }
+  },
+  {
+    "run": "sonnet-svg-off",
+    "model": "Claude Sonnet 5.5",
+    "case": "svg",
+    "round": 1,
+    "arm": "off",
+    "seconds": 135.98,
+    "stop": "success",
+    "skills_loaded": 0,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 3,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": 3055,
+    "changed_files": 1,
+    "svg": "sonnet-svg-off.svg",
+    "sha256": "a6e1108b707e05fb0a270c53bd4e54273c435fa738b3c9fd85d094726cf55b5d",
+    "bytes": 4232
+  },
+  {
+    "run": "sonnet-svg-on",
+    "model": "Claude Sonnet 5.5",
+    "case": "svg",
+    "round": 1,
+    "arm": "on",
+    "seconds": 420.5,
+    "stop": "timeout",
+    "skills_loaded": 12,
+    "specialists": [],
+    "specialist_files_read": [],
+    "tools": 1,
+    "tool_errors": 0,
+    "permission_denials": 0,
+    "output_tokens": null,
+    "changed_files": 0
+  }
+]

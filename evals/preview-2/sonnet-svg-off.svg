@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0f0"/><stop offset="1" stop-color="#fdf1c9"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#sky)"/>
+<circle cx="660" cy="100" r="50" fill="#ffd54a"/>
+<g fill="#fff" opacity=".9"><ellipse cx="150" cy="110" rx="70" ry="20"/><ellipse cx="190" cy="95" rx="40" ry="18"/><ellipse cx="420" cy="70" rx="55" ry="15"/></g>
+<path d="M0 440 Q200 400 400 430 T800 420 V600 H0Z" fill="#7ac36a"/>
+<rect y="480" width="800" height="120" fill="#6b6f7a"/>
+<rect y="476" width="800" height="8" fill="#4f535d"/>
+<g fill="#fff" opacity=".7"><rect x="60" y="540" width="90" height="10"/><rect x="300" y="540" width="90" height="10"/><rect x="540" y="540" width="90" height="10"/></g>
+<ellipse cx="415" cy="483" rx="230" ry="9" fill="#000" opacity=".25"/>
+<!-- speed lines -->
+<g stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"><path d="M40 300H120"/><path d="M70 340H150"/><path d="M30 380H100"/></g>
+<!-- wheels -->
+<g fill="none" stroke="#222" stroke-width="9">
+<circle cx="270" cy="410" r="68"/><circle cx="570" cy="410" r="68"/></g>
+<g fill="none" stroke="#999" stroke-width="2">
+<circle cx="270" cy="410" r="60"/><circle cx="570" cy="410" r="60"/>
+<path d="M270 350V470M210 410H330M228 368L312 452M312 368L228 452M570 350V470M510 410H630M528 368L612 452M612 368L528 452"/></g>
+<!-- bike frame -->
+<g fill="none" stroke="#e63946" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M270 410L385 410L365 315L270 410"/><path d="M365 315L525 305L385 410"/><path d="M525 305L570 410"/></g>
+<path d="M525 305L515 280M515 280L545 272" stroke="#222" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M365 315L362 292" stroke="#222" stroke-width="7"/>
+<path d="M335 289H392Q398 289 392 297H340Q330 297 335 289Z" fill="#222"/>
+<circle cx="385" cy="410" r="14" fill="#444"/><circle cx="270" cy="410" r="8" fill="#444"/><circle cx="570" cy="410" r="8" fill="#444"/>
+<path d="M385 410L355 450" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+<path d="M415 370L415 380" stroke="#222" stroke-width="2"/>
+<path d="M385 410L412 372" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+<rect x="338" y="448" width="34" height="8" rx="3" fill="#222"/>
+<!-- far leg -->
+<path d="M355 285Q395 320 412 372" stroke="#f08a24" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M400 376L430 378L425 386L398 386Z" fill="#f08a24"/>
+<!-- tail -->
+<path d="M335 255L240 285L250 262L225 262L335 235Z" fill="#8a96a3"/>
+<!-- body -->
+<path d="M330 225Q340 180 410 190Q470 200 475 250Q470 305 400 312Q335 315 322 270Q318 245 330 225Z" fill="#fff" stroke="#3a4650" stroke-width="4"/>
+<!-- neck -->
+<path d="M430 205Q395 160 445 140Q480 125 485 105L520 108Q522 150 495 175Q470 200 470 240Z" fill="#fff" stroke="#3a4650" stroke-width="4" stroke-linejoin="round"/>
+<!-- head -->
+<ellipse cx="505" cy="108" rx="30" ry="24" fill="#fff" stroke="#3a4650" stroke-width="4"/>
+<path d="M480 90Q495 72 515 82" stroke="#ffd54a" stroke-width="9" fill="none" stroke-linecap="round"/>
+<!-- pouch -->
+<path d="M520 120Q545 190 640 148L535 125Z" fill="#f6a24a" stroke="#b5651d" stroke-width="3" stroke-linejoin="round"/>
+<!-- bill -->
+<path d="M522 100L668 132Q672 138 664 142L525 126Z" fill="#f4b942" stroke="#b5651d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M525 126L664 141" stroke="#b5651d" stroke-width="3"/>
+<circle cx="510" cy="104" r="6" fill="#111"/><circle cx="512" cy="102" r="2" fill="#fff"/>
+<!-- wing to handlebar -->
+<path d="M385 215Q445 215 500 255Q530 270 535 278Q520 286 505 280Q440 290 385 270Q360 245 385 215Z" fill="#aab6c2" stroke="#3a4650" stroke-width="4" stroke-linejoin="round"/>
+<path d="M410 240Q460 245 500 268" stroke="#3a4650" stroke-width="3" fill="none"/>
+<circle cx="535" cy="276" r="9" fill="#aab6c2" stroke="#3a4650" stroke-width="3"/>
+<!-- near leg -->
+<path d="M360 290Q335 360 352 410L354 446" stroke="#f08a24" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340 446L385 446L388 456L335 456Z" fill="#f08a24" stroke="#b5651d" stroke-width="2"/>
+</svg>

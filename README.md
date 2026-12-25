@@ -1,6 +1,6 @@
 # Ambition Skills
 
-**English** · [Simplified Chinese](README.zh-CN.md)
+**English** · [中文](README.zh-CN.md)
 
 A set of project skills for Claude Code that turns an engineering request into work you can verify.
 
@@ -12,7 +12,7 @@ The important part of this request isn't “fix the export.” It's what happens
 
 Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack). Runs independently. Start with **`/ambition`**; you don't need to memorize the other commands.
 
-[Install](#install) · [First run](#your-first-run) · [Skills](#choose-a-skill) · [Protocol](#the-ambition-protocol) · [Contributing](#contributing) · [License](#license)
+[Install](#install) · [First run](#your-first-run) · [Comparison](#a-pelican-on-a-bicycle) · [Skills](#choose-a-skill) · [Protocol](#the-ambition-protocol) · [Contributing](#contributing) · [License](#license)
 
 ## Install
 
@@ -59,6 +59,20 @@ Open a fresh Claude Code session at the **target project root**. Try a request t
 Expect a recommendation for `/ambition-fix`, not a test run or an edit. With no arguments or prior context, `/ambition` asks what you want to accomplish. You can ask in English or Chinese.
 
 If the command is missing, check the working directory, reopen the session, and look for disabled skills or a personal command with the same name. Claude Code decides when to invoke a skill in ordinary chat. Use the slash command to select it explicitly. See [how Claude Code discovers skills](https://code.claude.com/docs/en/skills).
+
+## A pelican on a bicycle
+
+Three models, one request: **draw a pelican riding a bicycle as a standalone SVG**. Each row compares the same model in two fresh Docker containers. The left received the plain prompt. The right had Preview 2 installed and received the same prompt prefixed with `/ambition`.
+
+![Three pairs of pelican illustrations. Left: baseline. Right: Ambition. Rows: DeepSeek V4.1 Flash, GPT-6.3 Astra and Claude Sonnet 5.5.](evals/preview-2/pelicans.png)
+
+[Open the original SVG](evals/preview-2/pelicans.svg) · [View individual drawings](evals/preview-2/README.md#all-svg-attempts)
+
+This is the entire third round, not a best-of selection. Sonnet wrote the bottom-right SVG before timing out. DeepSeek used the router without a recorded specialist call. Across all three prompt variants, **8/9 baseline runs and 5/9 Ambition runs** left a renderable SVG. These examples don't establish a visual winner.
+
+**The difference was clearer on the bug fix.** All three models repaired the same CLI bug in both arms. Without Ambition, none left a regression test. With Ambition, all three left tests that independently failed on the old program and passed on the fix. Across the bug fix and a new `--count` flag, both arms passed 72/72 CLI checks. Summed run time rose from 248 to 379 seconds.
+
+[All attempts, exact prompts and limitations](evals/preview-2/README.md) · [Paired run records](evals/preview-2/runs.json)
 
 ## One export, three different requests
 

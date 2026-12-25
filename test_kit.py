@@ -128,11 +128,24 @@ class Distribution(unittest.TestCase):
                     self.assertTrue(fixture.is_relative_to((kit / 'evals/fixture').resolve()))
                     self.assertTrue(fixture.is_file(), name)
 
+    def test_english_guide_offers_the_chinese_switch(self):
+        kit = self.unpack_team_archive()
+        english = (kit / 'README.md').read_text('utf-8')
+        self.assertIn('[\u4e2d\u6587](README.zh-CN.md)', english.splitlines()[2])
+
     def test_only_the_localized_guide_contains_han_text(self):
         kit = self.unpack_team_archive()
         han = re.compile(r'[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]')
-        matches = {path.relative_to(kit).as_posix() for path in kit.rglob('*')
-                   if path.is_file() and han.search(path.read_text('utf-8'))}
+        switch = '[\u4e2d\u6587](README.zh-CN.md)'
+        matches = set()
+        for path in kit.rglob('*'):
+            if not path.is_file() or path.suffix == '.png':
+                continue
+            text = path.read_text('utf-8')
+            if path == kit / 'README.md':
+                text = text.replace(switch, '', 1)
+            if han.search(text):
+                matches.add(path.relative_to(kit).as_posix())
         self.assertEqual(matches, {'README.zh-CN.md'})
 
     def test_license_survives_packaging_and_installation(self):
@@ -148,6 +161,41 @@ class Distribution(unittest.TestCase):
                 installed = self.root / skill.parent.name / 'LICENSE'
                 self.assertTrue(installed.is_file(), f'Missing license for {skill.parent.name}')
                 self.assertEqual(installed.read_bytes(), notice.read_bytes())
+
+    def test_both_guides_embed_the_packaged_png_and_link_the_svg(self):
+        import struct
+        kit = self.unpack_team_archive()
+        for guide in ('README.md', 'README.zh-CN.md'):
+            text = (kit / guide).read_text('utf-8')
+            self.assertRegex(text, r'!\[[^\]]+\]\(evals/preview-2/pelicans\.png\)')
+            self.assertRegex(text, r'(?<!!)\[[^\]]+\]\(evals/preview-2/pelicans\.svg\)')
+        preview = (kit / 'evals/preview-2/pelicans.png').read_bytes()
+        self.assertEqual(preview[:8], b'\x89PNG\r\n\x1a\n')
+        self.assertEqual(struct.unpack('>II', preview[16:24]), (1680, 2160))
+        self.assertTrue(preview.endswith(b'\x00\x00\x00\x00IEND\xaeB`\x82'))
+
+    def test_published_comparison_matches_the_packaged_artifacts(self):
+        import hashlib
+        import xml.etree.ElementTree as ET
+        kit = self.unpack_team_archive()
+        comparison = kit / 'evals/preview-2'
+        self.assertTrue((comparison / 'runs.json').is_file(), 'Missing comparison evidence')
+        rows = json.loads((comparison / 'runs.json').read_text('utf-8'))
+        cases = {(row['model'], row['case'], row['round'], row['arm']) for row in rows}
+        self.assertTrue(rows, 'Empty comparison evidence')
+        self.assertEqual(len(cases), len(rows))
+        panel = ET.parse(comparison / 'pelicans.svg').getroot()
+        self.assertEqual(len(panel.findall('{http://www.w3.org/2000/svg}svg')), 6)
+        self.assertEqual({arm for *_, arm in cases}, {'off', 'on'})
+        for model, task, run, _ in cases:
+            self.assertIn((model, task, run, 'on'), cases)
+            self.assertIn((model, task, run, 'off'), cases)
+        for row in rows:
+            if row.get('svg'):
+                path = comparison / row['svg']
+                self.assertTrue(path.resolve().is_relative_to(comparison.resolve()))
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), row['sha256'])
+                self.assertEqual(ET.parse(path).getroot().tag, '{http://www.w3.org/2000/svg}svg')
 
     def test_team_archive_includes_both_guides_and_their_local_links(self):
         kit = self.unpack_team_archive()

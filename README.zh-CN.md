@@ -1,6 +1,6 @@
 # Ambition Skills · 野心协议
 
-[English](README.md) · **简体中文**
+[English](README.md) · **中文**
 
 一套面向 Claude Code 的项目技能。你说清楚想交付什么，Ambition 负责选流程、完成获准的工作，并给出可以复验的证据。
 
@@ -12,7 +12,7 @@
 
 设计受 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 启发，运行不依赖它。日常只需记住一个入口：**`/ambition`**。
 
-[安装](#安装) · [第一次使用](#第一次使用) · [技能](#选择技能) · [野心协议](#野心协议) · [参与贡献](#参与贡献) · [许可](#许可)
+[安装](#安装) · [第一次使用](#第一次使用) · [实测对照](#鹈鹕骑自行车) · [技能](#选择技能) · [野心协议](#野心协议) · [参与贡献](#参与贡献) · [许可](#许可)
 
 ## 安装
 
@@ -59,6 +59,20 @@ python3 -I kit.py check "$project"
 预期是推荐 `/ambition-fix`，不跑测试、不改文件。没有上下文时，单独输入 `/ambition` 应只询问目标。技能指令用英文编写，你仍然可以用中文沟通。
 
 如果找不到命令，检查启动目录、是否已重新打开会话、技能是否被禁用，以及个人同名命令是否遮蔽了项目技能。普通对话是否自动触发由客户端决定；希望明确选中时，直接用斜杠命令。详见 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。
+
+## 鹈鹕骑自行车
+
+给三个模型同一道题：**用一个独立 SVG 文件画一只骑自行车的鹈鹕**。每行是同一个模型在两个全新 Docker 容器里的结果。左侧直接发送原始提示，右侧安装 Preview 2，给同一段提示加上 `/ambition` 前缀。
+
+![三组鹈鹕骑车原图对照。左侧为基线，右侧为 Ambition。从上到下依次为 DeepSeek V4.1 Flash、GPT-6.3 Astra 和 Claude Sonnet 5.5。](evals/preview-2/pelicans.png)
+
+[查看 SVG 原图](evals/preview-2/pelicans.svg) · [逐张查看各模型的作品](evals/preview-2/README.md#all-svg-attempts)
+
+这里展示的是完整第三轮，没有跨轮挑图。右下角的 Sonnet 在超时前写出了文件；DeepSeek 使用了入口，但没有记录到专用技能调用。合计三轮不同题面，基线组有 **8/9** 次留下可渲染的 SVG，Ambition 组为 **5/9**。这组样例不足以判定哪一边画得更好。
+
+**修复缺陷时，差别更明确。** 三个模型在两组中都修好了同一个 CLI 缺陷。基线组没有一个留下回归测试；Ambition 组三个都留下了测试，独立复跑时旧版失败、修复版通过。合并缺陷修复与新增 `--count` 功能两题，两组都通过了 72/72 项 CLI 检查，各次运行耗时之和从 248 秒增加到 379 秒。
+
+[全部样本、原始提示与实验限制](evals/preview-2/README.md) · [逐次运行记录](evals/preview-2/runs.json)
 
 ## 同一个导出需求，三种不同的委托
 
