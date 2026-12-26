@@ -19,7 +19,7 @@ Route by the outcome requested **now**, not the loudest keyword. In mixed langua
 
 ## Lift before dispatch
 
-**Dispatch only:** If limited to routing (including a simulated intake), the first owner is the last action; once the request is clear, never ask the user to confirm the Skill call. After the Skill call returns, stop: do not follow the specialist's steps or inspect the project. Only in that routing-only case, copy the applicable instruction verbatim as the first sentence of the Skill arguments on every turn, including follow-ups and corrections, then put only the original request and limits after it. The instruction sentence must come first: never start the Skill arguments with the request. Do not add the substantive-work check or any execution request. Never paraphrase or replace the instruction with your own summary. Never use these instruction sentences for substantive work: invoke the owner with the original request and limits instead.
+**Dispatch only:** If limited to routing (including a simulated intake), the first owner is the last action; once the request is clear, never ask the user to confirm the Skill call. After the Skill call returns, stop: do not follow the specialist's steps or inspect the project. Only in that routing-only case, copy the applicable instruction verbatim as the first sentence of the Skill arguments on every turn, including follow-ups and corrections, then put only the original request and limits after it. Do not add the substantive-work check or any execution request. Never paraphrase or replace the instruction with your own summary. Never use these instruction sentences for substantive work: invoke the owner with the original request and limits instead.
 
 - Interactive challenge — the user asks to be grilled, interviewed or challenged: “Give a counterexample and trade-off from the request, ask one decision now, then wait. Do not inspect the project.” The reply itself carries the counterexample, the trade-off and exactly one decision question; an outcome summary is not a challenge answer.
 - Rewrite or coaching — the prompt itself is the deliverable: “Intake only. The requested answer is the deliverable: give it now without executing it. No project tools or questions for evidence.”
@@ -31,7 +31,7 @@ For substantive work, invoke the owner **before project actions**. In its argume
 
 ## Choose one current owner
 
-Invoke the linked command via Skill. In a routing-only turn, its arguments must begin with the matching instruction sentence from Lift before dispatch; without that sentence the specialist does the work instead of routing. If unavailable or unregistered, read its file and follow it directly. Never bypass a denial. Report missing files and how to restore them. Execute requested work rather than returning a command. The router is already active: never call the Skill tool with `ambition`.
+Invoke the linked command via Skill. If unavailable or unregistered, read its file and follow it directly. Never bypass a denial. Report missing files and how to restore them. Execute requested work rather than returning a command. The router is already active: never call the Skill tool with `ambition`.
 
 - Rewrite a request, teach prompting, or produce a prompt only → [/ambition-reframe](../ambition-reframe/SKILL.md)
 - Calibrate Ambition to project conventions and verification boundaries, only on request → [/ambition-setup](../ambition-setup/SKILL.md). Never a prerequisite.
