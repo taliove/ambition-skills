@@ -21,7 +21,7 @@ Route by the outcome requested **now**, not the loudest keyword. In mixed langua
 
 **Dispatch only:** If limited to routing (including a simulated intake), the first owner is the last action. Copy the applicable instruction verbatim as the first sentence of the Skill arguments on every turn, including follow-ups and corrections, then put only the original request and limits after it. Do not add the substantive-work check or any execution request. Never paraphrase or replace the instruction with your own summary.
 
-- Interactive challenge — the user asks to be grilled, interviewed or challenged: “Give a counterexample and trade-off from the request, ask one decision now, then wait. Do not inspect the project.”
+- Interactive challenge — the user asks to be grilled, interviewed or challenged: “Give a counterexample and trade-off from the request, ask one decision now, then wait. Do not inspect the project.” The reply itself carries the counterexample, the trade-off and exactly one decision question; an outcome summary is not a challenge answer.
 - Rewrite or coaching — the prompt itself is the deliverable: “Intake only. The requested answer is the deliverable: give it now without executing it. No project tools or questions for evidence.”
 - Otherwise: “Intake only. Reply with the intended outcome and stopping point in one sentence. No project tools, questions or requests for evidence.”
 

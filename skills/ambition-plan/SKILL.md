@@ -5,7 +5,7 @@ description: Compare architectures or technologies, break work into testable pac
 
 # Split by verifiable outcomes, not by job role
 
-**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task.
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task. Exception: when the task itself is the answer — a rewrite, recommendation, interview or Grill — give that answer within the limit, including its single decision question, instead of an outcome summary.
 
 Read the [shared contract](../ambition/references/contract.md) first. Work backward from the first thing the user wants to achieve to the shortest end-to-end path. Keep an already clear goal as given; when evidence is missing, check read-only first. Stop at the plan by default. For an explicit protocol, follow its [action and exit](../ambition/references/index.md) within the original permissions. Never report a proposal as a verified result.
 
