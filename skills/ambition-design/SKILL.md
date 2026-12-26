@@ -1,6 +1,6 @@
 ---
 name: ambition-design
-description: Review or improve a UI, compare isolated prototypes, test accessibility across devices, craft polished visual, motion or interactive deliverables, or render an existing evidence trace as an interactive explainer.
+description: Review or improve a UI, refine typography, compare isolated prototypes, test accessibility across devices, craft polished visual, motion or interactive deliverables, or render an existing evidence trace as an interactive explainer.
 ---
 
 # Let the same user finish the same task
@@ -10,6 +10,8 @@ description: Review or improve a UI, compare isolated prototypes, test accessibi
 Read the [shared contract](../ambition/references/contract.md) and project visual guidelines. Reuse existing tokens and components.
 
 **Visual craft:** For rendered, animated or interactive work, aim for the quality a practitioner would respect. Study references of the real thing first, then get a rough version working end to end. Spend most of the time looking at the output: render it, zoom in, compare it with the references, check back-to-back frames for flicker or strange motion, and play an interaction like a real user. Judge small details such as background elements, not only the main subject. Fix the worst problem and look again; if something still looks off after a few tweaks, rebuild it. Treat the first complete version as a draft: have a fresh reviewer or subagent critique the frames like a picky expert, then take another full pass. Use quick previews while working and leave time for a sharp final render. Report what still looks weak and what you could not check. When the user is unavailable, make the creative calls yourself and state the assumptions.
+
+**Typography:** Most information travels through text, so hierarchy starts there. Use size, weight, color and proximity before decoration: keep related items close, separate groups with space instead of dividers, and never emphasize everything. Keep body measure near 40 CJK characters (`40ic`) or 45–65 Latin characters (`65ch`); scale line height with measure and size (about 1.5 for body, tighter for large headlines). Tighten large type (about -0.03em), open small all-caps labels (about 0.09em), and use a 1px-step scale for dense UI (for example 11, 13, 14, 15px). Pick faces for real UI legibility, not specimen headlines; match x-height when pairing fonts (inline code often needs about 2px less than body). For Chinese–Latin text, keep spacing under a quarter em (`text-autospace` or a space), protect meaningful word breaks with `white-space: nowrap`, keep numbers with units via `&nbsp;`, and prevent lone last-line words with `text-wrap: pretty` (`balance` for headlines). Avoid font-loading layout shift with fallback metrics (`size-adjust`, `ascent-override`, `descent-override`) and CJK subsetting or `unicode-range` sharding. Judge typography on the rendered page at wide, medium and narrow widths.
 
 **Explicitly requested interactive explainer or review page:** Ground it in a source trace or matched comparison. Build one isolated offline HTML artifact, not competing prototypes. Let the reader change an input or switch versions, see what changed and trace why to source. Label observations, simulation assumptions and unknowns separately. Verify controls and outputs using steps 3–4, then stop. Leave the product untouched.
 
