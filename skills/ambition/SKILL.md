@@ -39,7 +39,7 @@ Invoke the linked command via Skill. If unavailable or unregistered, read its fi
 - Compare architectures, plan parallel work, or split a brief into testable packages → [/ambition-plan](../ambition-plan/SKILL.md)
 - Build a product or feature, refactor locally without changing behavior, or own delivery end to end → [/ambition-build](../ambition-build/SKILL.md)
 - Diagnose or fix broken behavior, intermittent failures, or failing CI → [/ambition-fix](../ambition-fix/SKILL.md)
-- Improve a UI, reduce friction, prototype product flows, or test interactions → [/ambition-design](../ambition-design/SKILL.md)
+- Improve a UI, reduce friction, prototype product flows, test interactions, or craft a polished visual, motion or interactive deliverable → [/ambition-design](../ambition-design/SKILL.md)
 - Improve speed, cost, size, or CI time; rebuild a system or compare contenders → [/ambition-optimize](../ambition-optimize/SKILL.md)
 - Review a change (including visual diffs), check regressions, or add repeatable verification → [/ambition-verify](../ambition-verify/SKILL.md)
 - Decide whether a build or release can ship, assess release readiness, prepare delivery, or plan rollback → [/ambition-deliver](../ambition-deliver/SKILL.md)
