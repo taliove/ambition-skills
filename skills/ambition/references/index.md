@@ -45,7 +45,7 @@ Find `ambition-` plus the owner in the third column via the [router's links](../
 | P19 | Simple oracle | optimize | Compare with a reference implementation in isolation. Minimize any discrepancy in output or side effects before continuing. |
 | P20 | Minimal context pack | discover | Give a one-page entry point, sample, contract, and reproduction. Check understanding in a fresh session or mark it unverified. |
 | P21 | Blind comparison | optimize | Freeze versions before comparing groups. Use new samples if tuning resumes. |
-| P22 | Learn from corrections | maintain | Prefer regression tests. Compare behavior with and without a proposed rule first. |
+| P22 | Learn from corrections | maintain | Prefer regression tests or a reproducible eval of the real failure. Compare behavior with and without the proposed change first. |
 | P23 | Demonstrate a proposal | design | Show two flows for one task in offline HTML. Stop after the recommendation. |
 | P24 | Prototype exit criteria | plan | Define only the hypothesis, time limit, rejection criteria, and what to discard. |
 | P25 | Original baseline | optimize | Do not edit the implementation without before-state measurements. |

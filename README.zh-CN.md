@@ -131,11 +131,11 @@ python3 -I kit.py check "$project"
 | 交付功能 | [`/ambition-build`](skills/ambition-build/SKILL.md) | 能走通的用户路径与回归证据 |
 | 修复故障 | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | 复现、修复与回归测试 |
 | 改进界面布局或排版，或打磨视觉与交互作品 | [`/ambition-design`](skills/ambition-design/SKILL.md) | 按委托交付隔离原型、打磨过的成品或实测过的交互 |
-| 提速、降本或缩小体积 | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | 同口径实测，以及保留或淘汰改动的理由 |
-| 独立验收 | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | 反例和逐项结论 |
+| 提速、降本、缩小体积或优化 CI / 智能体工作流耗时 | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | 同口径实测，以及保留或淘汰改动的理由 |
+| 独立验收或审计测试价值 | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | 反例和逐项结论 |
 | 判断能否发布 | [`/ambition-deliver`](skills/ambition-deliver/SKILL.md) | 针对具体版本的结论、缺口和回退步骤 |
-| 排查反复出现的问题 | [`/ambition-maintain`](skills/ambition-maintain/SKILL.md) | 一次巡检或复盘，不默认建立定时任务 |
-| 收尾已完成的任务 | [`/ambition-closeout`](skills/ambition-closeout/SKILL.md) | 只读检查残留、冗余和最值得保留的经验；不自动删除或写规则 |
+| 排查反复出现的问题或清理积压的 Issue / PR | [`/ambition-maintain`](skills/ambition-maintain/SKILL.md) | 一次巡检或复盘，不默认建立定时任务 |
+| 收尾已完成的任务或审计 AI 垃圾代码 | [`/ambition-closeout`](skills/ambition-closeout/SKILL.md) | 只读检查残留、冗余和最值得保留的经验；不自动删除或写规则 |
 | 暂停或接续工作 | [`/ambition-handoff`](skills/ambition-handoff/SKILL.md) | 可复制的交接单，或重新核实过的起点 |
 
 ## 野心协议

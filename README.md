@@ -131,11 +131,11 @@ After verified implementation, a light closeout stays silent unless something me
 | Deliver a feature | [`/ambition-build`](skills/ambition-build/SKILL.md) | A working user path and regression evidence |
 | Repair broken behavior | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | A reproduction, a fix, and a regression test |
 | Improve a UI layout or typography, or craft a visual or interactive deliverable | [`/ambition-design`](skills/ambition-design/SKILL.md) | An isolated prototype, a polished render, or a verified interaction, as requested |
-| Improve speed, cost, or size | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | Comparable measurements and a reason to keep or reject a change |
-| Challenge a change independently | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | Counterexamples and a verdict for each requirement |
+| Improve speed, cost, size, CI time, or agent workflow time | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | Comparable measurements and a reason to keep or reject a change |
+| Challenge a change or test suite independently | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | Counterexamples and a verdict for each requirement |
 | Decide whether to release | [`/ambition-deliver`](skills/ambition-deliver/SKILL.md) | A decision tied to a specific build, with gaps and rollback steps |
-| Review recurring problems | [`/ambition-maintain`](skills/ambition-maintain/SKILL.md) | A one-off inspection or retrospective, not a recurring job |
-| Wrap up completed work | [`/ambition-closeout`](skills/ambition-closeout/SKILL.md) | Read-only review of leftovers, redundant context and one reusable lesson; no automatic deletion or policy changes |
+| Review recurring problems or triage a stale issue/PR backlog | [`/ambition-maintain`](skills/ambition-maintain/SKILL.md) | A one-off inspection or retrospective, not a recurring job |
+| Wrap up completed work or audit AI-generated slop | [`/ambition-closeout`](skills/ambition-closeout/SKILL.md) | Read-only review of leftovers, redundant context and one reusable lesson; no automatic deletion or policy changes |
 | Pause or resume work | [`/ambition-handoff`](skills/ambition-handoff/SKILL.md) | A portable handoff or a rechecked starting point |
 
 ## The Ambition protocol

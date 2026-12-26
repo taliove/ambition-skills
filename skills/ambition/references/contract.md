@@ -22,7 +22,7 @@ For a code or named workflow, consult the [protocol index](index.md). A codes de
 
 ## Execute and verify
 
-Understand the goal, decide from evidence, implement the smallest testable slice, measure it, challenge it with a counterexample, and verify the revision. Reuse authorized tools, MCP integrations, and project skills. Parallelize independent investigations with a single writer per scope, clear interfaces, merge order, and an integration check. If parallel work is unavailable, examine the task from each perspective in turn. The owner verifies the integrated result personally.
+Understand the goal, decide from evidence, implement the smallest testable slice, measure it, challenge it with a counterexample, and verify the revision. Reuse authorized tools, MCP integrations, and project skills. Parallelize independent investigations with a single writer per scope, using a separate worktree or branch when candidates touch the same tree, plus clear interfaces, merge order, and an integration check. If parallel work is unavailable, examine the task from each perspective in turn. The owner verifies the integrated result personally.
 
 Address root causes. Check commands for out-of-scope effects before running them. Run focused tests before the full suite. Never skip tests to claim success, weaken assertions, or fabricate a pass.
 

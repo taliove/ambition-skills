@@ -40,11 +40,11 @@ Invoke the linked command via Skill. If unavailable or unregistered, read its fi
 - Build a product or feature, refactor locally without changing behavior, or own delivery end to end → [/ambition-build](../ambition-build/SKILL.md)
 - Diagnose why something broke (including diagnosis-only requests), or fix broken behavior, intermittent failures, or failing CI → [/ambition-fix](../ambition-fix/SKILL.md)
 - Improve a UI, reduce friction, refine typography, prototype product flows, test interactions, or craft a polished visual, motion or interactive deliverable → [/ambition-design](../ambition-design/SKILL.md)
-- Improve speed, cost, size, or CI time; rebuild a system or compare contenders → [/ambition-optimize](../ambition-optimize/SKILL.md)
-- Review a change (including visual diffs), check regressions, or add repeatable verification → [/ambition-verify](../ambition-verify/SKILL.md)
+- Improve speed, cost, size, CI time, or developer and agent workflow time; rebuild a system or compare contenders → [/ambition-optimize](../ambition-optimize/SKILL.md)
+- Review a change (including visual diffs), check regressions, audit test-suite value, or add repeatable verification → [/ambition-verify](../ambition-verify/SKILL.md)
 - Decide whether a build or release can ship, assess release readiness, prepare delivery, or plan rollback → [/ambition-deliver](../ambition-deliver/SKILL.md)
-- Run a retrospective, inspect project health, or preserve engineering knowledge and rules → [/ambition-maintain](../ambition-maintain/SKILL.md)
-- Explicitly wrap up completed work, inspect leftovers or distill session lessons → [/ambition-closeout](../ambition-closeout/SKILL.md)
+- Run a retrospective, inspect project health, triage a stale issue or PR backlog, or preserve engineering knowledge and rules → [/ambition-maintain](../ambition-maintain/SKILL.md)
+- Explicitly wrap up completed work, inspect leftovers, audit AI-generated slop across a repository, or distill session lessons → [/ambition-closeout](../ambition-closeout/SKILL.md)
 - Pause, resume unfinished work, or hand off across sessions → [/ambition-handoff](../ambition-handoff/SKILL.md)
 
 ## Follow dependencies
