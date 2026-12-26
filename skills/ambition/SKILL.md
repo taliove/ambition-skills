@@ -31,7 +31,7 @@ For substantive work, invoke the owner **before project actions**. In its argume
 
 ## Choose one current owner
 
-Invoke the linked command via Skill. If unavailable or unregistered, read its file and follow it directly. Never bypass a denial. Report missing files and how to restore them. Execute requested work rather than returning a command. The router is already active: never call the Skill tool with `ambition`.
+Invoke the linked command via Skill. In a routing-only turn, its arguments must begin with the matching instruction sentence from Lift before dispatch; without that sentence the specialist does the work instead of routing. If unavailable or unregistered, read its file and follow it directly. Never bypass a denial. Report missing files and how to restore them. Execute requested work rather than returning a command. The router is already active: never call the Skill tool with `ambition`.
 
 - Rewrite a request, teach prompting, or produce a prompt only → [/ambition-reframe](../ambition-reframe/SKILL.md)
 - Calibrate Ambition to project conventions and verification boundaries, only on request → [/ambition-setup](../ambition-setup/SKILL.md). Never a prerequisite.
