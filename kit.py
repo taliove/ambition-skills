@@ -14,6 +14,7 @@ FILES = tuple(Path(name, 'SKILL.md') for name in COMMANDS) + (
     Path('ambition/references/contract.md'), Path('ambition/references/index.md'),
     Path('ambition/references/rebuild.md'), Path('ambition-reframe/examples.md'),
     Path('ambition-design/references/layout.md'),
+    Path('ambition-design/references/visual-system.md'),
 ) + tuple(Path(name, 'LICENSE') for name in COMMANDS)
 
 
