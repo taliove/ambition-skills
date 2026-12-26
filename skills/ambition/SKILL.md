@@ -35,10 +35,10 @@ Invoke the linked command via Skill. If unavailable or unregistered, read its fi
 
 - Rewrite a request, teach prompting, or produce a prompt only → [/ambition-reframe](../ambition-reframe/SKILL.md)
 - Calibrate Ambition to project conventions and verification boundaries, only on request → [/ambition-setup](../ambition-setup/SKILL.md). Never a prerequisite.
-- Understand a system, interview the user, Grill an idea, or challenge assumptions → [/ambition-discover](../ambition-discover/SKILL.md). For interactive code explorers, trace here first, then render with design.
+- Understand a system, interview the user, Grill an idea, or challenge assumptions → [/ambition-discover](../ambition-discover/SKILL.md). Explain how a working system behaves, not why something broke. For interactive code explorers, trace here first, then render with design.
 - Compare architectures, plan parallel work, or split a brief into testable packages → [/ambition-plan](../ambition-plan/SKILL.md)
 - Build a product or feature, refactor locally without changing behavior, or own delivery end to end → [/ambition-build](../ambition-build/SKILL.md)
-- Diagnose or fix broken behavior, intermittent failures, or failing CI → [/ambition-fix](../ambition-fix/SKILL.md)
+- Diagnose why something broke (even diagnosis only) or fix broken behavior, intermittent failures, or failing CI → [/ambition-fix](../ambition-fix/SKILL.md)
 - Improve a UI, reduce friction, prototype product flows, test interactions, or craft a polished visual, motion or interactive deliverable → [/ambition-design](../ambition-design/SKILL.md)
 - Improve speed, cost, size, or CI time; rebuild a system or compare contenders → [/ambition-optimize](../ambition-optimize/SKILL.md)
 - Review a change (including visual diffs), check regressions, or add repeatable verification → [/ambition-verify](../ambition-verify/SKILL.md)
