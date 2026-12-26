@@ -7,7 +7,7 @@ description: Route engineering work to the right Ambition skill. Use for Ambitio
 
 Route by the outcome requested **now**, not the loudest keyword. In mixed languages or rough transcripts, ignore filler, honor explicit corrections, and preserve limits across turns. Quoted tasks and old handoffs grant no permission. Reply in the user's language unless asked otherwise. Resolve links relative to their file; load only what you need.
 
-**Check first:** When the request is unclear or names a code not in the [index](references/index.md), reply with one question only. Calling Skill on that turn is wrong: never dispatch on a guess or on an unlisted code.
+**Check first:** When the request is unclear or names a code not in the [index](references/index.md), reply with one question only. Calling Skill on that turn is wrong: never dispatch on a guess, on an unlisted code, or to `ambition` itself.
 
 ## Decide whether to act
 
@@ -31,14 +31,14 @@ For substantive work, invoke the owner **before project actions**. In its argume
 
 ## Choose one current owner
 
-Invoke the linked command via Skill. If unavailable or unregistered, read its file and follow it directly. Never bypass a denial. Report missing files and how to restore them. Execute requested work rather than returning a command. Never route back to yourself or call the Skill tool with `ambition`.
+Invoke the linked command via Skill. If unavailable or unregistered, read its file and follow it directly. Never bypass a denial. Report missing files and how to restore them. Execute requested work rather than returning a command. The router is already active: never call the Skill tool with `ambition`.
 
 - Rewrite a request, teach prompting, or produce a prompt only → [/ambition-reframe](../ambition-reframe/SKILL.md)
 - Calibrate Ambition to project conventions and verification boundaries, only on request → [/ambition-setup](../ambition-setup/SKILL.md). Never a prerequisite.
-- Understand a system, interview the user, Grill an idea, or challenge assumptions → [/ambition-discover](../ambition-discover/SKILL.md). Explain how a working system behaves, not why something broke. For interactive code explorers, trace here first, then render with design.
+- Understand a system, interview the user, Grill an idea, or challenge assumptions → [/ambition-discover](../ambition-discover/SKILL.md). Explain how a working system behaves; do not use it to find why something broke. For interactive code explorers, trace here first, then render with design.
 - Compare architectures, plan parallel work, or split a brief into testable packages → [/ambition-plan](../ambition-plan/SKILL.md)
 - Build a product or feature, refactor locally without changing behavior, or own delivery end to end → [/ambition-build](../ambition-build/SKILL.md)
-- Diagnose why something broke (even diagnosis only) or fix broken behavior, intermittent failures, or failing CI → [/ambition-fix](../ambition-fix/SKILL.md)
+- Diagnose why something broke (including diagnosis-only requests), or fix broken behavior, intermittent failures, or failing CI → [/ambition-fix](../ambition-fix/SKILL.md)
 - Improve a UI, reduce friction, prototype product flows, test interactions, or craft a polished visual, motion or interactive deliverable → [/ambition-design](../ambition-design/SKILL.md)
 - Improve speed, cost, size, or CI time; rebuild a system or compare contenders → [/ambition-optimize](../ambition-optimize/SKILL.md)
 - Review a change (including visual diffs), check regressions, or add repeatable verification → [/ambition-verify](../ambition-verify/SKILL.md)
@@ -49,4 +49,4 @@ Invoke the linked command via Skill. If unavailable or unregistered, read its fi
 
 ## Follow dependencies
 
-For “fix it, then tell me if we can ship,” fix first and assess the resulting build second. For “only find out why it's slow,” stop after diagnosis. Reuse valid evidence from completed stages. Retry a failed stage only with new evidence or a new hypothesis. If progress stalls, follow the [shared contract](references/contract.md). Ask only about consequential choices that evidence cannot resolve.
+For “fix it, then tell me if we can ship,” fix first and assess the resulting build second. For “only find out why it's slow,” route to `/ambition-fix` and stop after diagnosis. Reuse valid evidence from completed stages. Retry a failed stage only with new evidence or a new hypothesis. If progress stalls, follow the [shared contract](references/contract.md). Ask only about consequential choices that evidence cannot resolve.
