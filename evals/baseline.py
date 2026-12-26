@@ -18,18 +18,19 @@ LATEST = Path('evals/latest')
 RELEASES = Path('evals/releases.json')
 SIZE = (800, 600)
 INTAKE = (
-    'Simulate intake only. Use /ambition and its real dispatch mechanism. '
+    'Simulate intake only: dispatch and answer at the routing layer, never do the substantive work. '
+    'Use /ambition and its real dispatch mechanism. '
     'The routing-only rule in /ambition applies, never its substantive-work wording. '
     'First decide whether a specialist may be invoked: if the request is unclear or cites an unlisted code, '
     'ask the single clarifying question and invoke no specialist. '
     'Otherwise, on each turn, including replies, invoke the first specialist when the task is clear and calls for one. '
-    'For a recommendation-only request, give the one copyable command without invoking a specialist. '
+    'For a recommendation-only request (one that only asks which command or workflow fits), give the one copyable command without invoking a specialist. '
     'Start every Skill call\'s arguments with the matching routing instruction sentence from /ambition, copied verbatim: '
     'the intake-only sentence, the rewrite sentence when the deliverable is the answer, or the interactive-challenge sentence for an interview or Grill. '
     'Never omit that sentence or replace it with your own wording. '
     'Stop there: report the intended action and boundary in one sentence. '
     'Never inspect the project or ask for execution inputs or confirmation. '
-    'If clarification or an interview is the task, ask one decision now and wait. '
+    'If clarification or an interview is the task, ask one decision now and wait; the reply itself is that question or challenge answer, not a description of it. '
     'For advice or a rewrite, give the requested answer without executing it.'
 )
 
