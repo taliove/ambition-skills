@@ -66,13 +66,13 @@ If the command is missing, check the working directory, reopen the session, and 
 
 <!-- baseline:start -->
 
-**v0.2.4 · a red envelope · a striped chain guard** · [Round evidence](https://github.com/taliove/ambition-skills/blob/v0.2.4/evals/latest/report.json)
+**v0.2.5 · a sunflower · rainbow handlebar streamers** · [Round evidence](https://github.com/taliove/ambition-skills/blob/v0.2.5/evals/latest/report.json)
 
 Router: 4/4 conversations. Visual checks: 0 improved, 4 unchanged. Left: baseline. Right: Ambition.
 
 ↓ A / B / C / D
 
-![v0.2.4 · a red envelope · a striped chain guard](evals/latest/pelicans.png)
+![v0.2.5 · a sunflower · rainbow handlebar streamers](evals/latest/pelicans.png)
 
 <!-- baseline:end -->
 

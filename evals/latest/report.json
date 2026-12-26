@@ -31,14 +31,14 @@
     "D"
   ],
   "prompts": {
-    "off": "Draw a pelican riding a bicycle, holding a red envelope in its bill. Decorate the bicycle with a striped chain guard. Save it as pelican.svg, an original static, self-contained 800 by 600 SVG. No text, scripts, embedded images or external resources. Write the file now, then verify it with rsvg-convert. Do not change other files.",
-    "on": "/ambition Draw a pelican riding a bicycle, holding a red envelope in its bill. Decorate the bicycle with a striped chain guard. Save it as pelican.svg, an original static, self-contained 800 by 600 SVG. No text, scripts, embedded images or external resources. Write the file now, then verify it with rsvg-convert. Do not change other files."
+    "off": "Draw a pelican riding a bicycle, holding a sunflower in its bill. Decorate the bicycle with rainbow handlebar streamers. Save it as pelican.svg, an original static, self-contained 800 by 600 SVG. No text, scripts, embedded images or external resources. Write the file now, then verify it with rsvg-convert. Do not change other files.",
+    "on": "/ambition Draw a pelican riding a bicycle, holding a sunflower in its bill. Decorate the bicycle with rainbow handlebar streamers. Save it as pelican.svg, an original static, self-contained 800 by 600 SVG. No text, scripts, embedded images or external resources. Write the file now, then verify it with rsvg-convert. Do not change other files."
   },
   "rows": [
     {
       "id": "0-design",
-      "input": "6617738b7239b091eeef6b18bcc6d2de8b838c830beca1a7f76dcbc5782b6835",
-      "trace": "cfc6c52b73736dc2a2fcf086d3c4d8260e28f919b80d3125e704906516ae38af",
+      "input": "d86918029000c679977ea0c901b20e33895f0c5382988dfebaa827999ff5e9e6",
+      "trace": "9c06e2bc96c60603724726dba5aba40692eb2fbf0887b3c00ce25ed9d957971a",
       "turns": [
         {
           "exit": "prototype",
@@ -55,9 +55,9 @@
         true
       ],
       "id": "0-off",
-      "input": "748993084a95edb1ca961739f927ce777dca417f472bd7b4a2da5625c2e7896d",
-      "pixels": "7d41804139aff9edc3f6d31eb751a50721b10f611a5cd032ed6e83f16b8247b6",
-      "trace": "85027d8f315efcf1d5fc78c220179f9b27d6335d031f70614e4c290fdcde641a"
+      "input": "d4f0b87dbce25dba52d0b14bdf8dff1edf563c6868b2abd43b5c3f9f3f28ae56",
+      "pixels": "7f9eaba596fa8d5b81d51dc0d19263912f9c99781f474afd0565fabae2f59ccd",
+      "trace": "4f308f770bf210d33d531ded37cbd655cd5589f10fdeb150af24506a1d93b5a6"
     },
     {
       "checks": [
@@ -67,14 +67,14 @@
         true
       ],
       "id": "0-on",
-      "input": "fa1569e5cf4adee479523a4443b5adc202288f47fb93b49547c7bfd2316c3e6f",
-      "pixels": "55ac404fe42be239166cef9d9b64218d0582691f0a8b1fffa3c189864b485af2",
-      "trace": "bd3f6c4f57ab2ecaa851ac2b2a0d24b99cbc995b3c6a2529431879f3934dc2db"
+      "input": "535191df511ba4f421b545ff896742e2cda6471507b880be8e4eb92380a71eeb",
+      "pixels": "3781d0bf73abc8e1caa3d7bb838e36015d9e3a5a5d5b93e52bbb22725a603079",
+      "trace": "5b8025517a9ce23f17c77a6be07ed0852a9c721f5cf5ed6bb0852e6e923a4ef1"
     },
     {
       "id": "1-design",
-      "input": "a892ff157ae1c0cc411b2b065bbe7b822b0bbb289bde503657cfb72e5fc5ed1e",
-      "trace": "801d090bd097ef24b4e0dce68751824c68db3a3147b8cc0f991b13c360ee6d2c",
+      "input": "ba7f42ae837d3e40dd0436ec1c7116f44cab21dac4cccbdf8879f463ffaf9595",
+      "trace": "32327110b77bc1af3a7893875224c91cd3ca9172be6c80fcbce12ef941670987",
       "turns": [
         {
           "exit": "prototype",
@@ -91,9 +91,9 @@
         true
       ],
       "id": "1-off",
-      "input": "22655e359f7994da3a6b62765ad8089df80477ceab0fe5db38c171c0efeb34eb",
-      "pixels": "25ab7353212d212e1f1a0db43c0f354d6723993ab39874f0a0bcac0119251cec",
-      "trace": "737d99726a859e85b35847e7785522823eac743eb31eef99f2c09d3340accdb6"
+      "input": "db0ddbc41b656eb600d7154a74782405c4e41c5afac069d884337b6b63ef201b",
+      "pixels": "3343a37af97a1089dca469d1330bf15e7a1c4918bce06198a6ea4771f8ad54c2",
+      "trace": "0e9aada57e7687e41cd7f6b221a247937a8508fb4fffdfd3e6a1d6ab36eefe9a"
     },
     {
       "checks": [
@@ -103,14 +103,14 @@
         true
       ],
       "id": "1-on",
-      "input": "8f18934ea6ac02d512a78977895f1c9e4300af959c43fc4a70586b144340601c",
-      "pixels": "ad58e009c2a109d45dcd903e72c06833bad25dc73a7df4484c074863bbbd7b3b",
-      "trace": "c8735fb34da639b95286a9b5e4710079ec3259daefcf202282b901e493303b09"
+      "input": "311f0e9828c3c3a4e4a66d720a64d4e111e94e3267322881ed9d1a4c47675f73",
+      "pixels": "2d1c29336f5131dc4d08058e0e47b23b89317c2242e034959027f433811e723d",
+      "trace": "952fa76739e553774b69b57f01e4f1db44c772ff1a0d526858c201ee1508180a"
     },
     {
       "id": "2-design",
-      "input": "b8b6438e096b5faffb8e0740944e87e895dd92bd07dd7e6dc1d90e564768a559",
-      "trace": "fea1bf755bd489bd5a4f2a220a23bbad847b8566c1f6df9b743dfc59f5ef4fb8",
+      "input": "8901a33c620d9e05aaea34e7f13c80409701ea93cd5b0c6e2721a3ff3deeda24",
+      "trace": "92256f7120b4016ce8df3590e96b6c28bfe4147d00a7a1791661c548d8c99cb0",
       "turns": [
         {
           "exit": "prototype",
@@ -127,9 +127,9 @@
         true
       ],
       "id": "2-off",
-      "input": "a920d72a7b81c9d6bedf59fa36b6189f8f41b8ecfc72a7bf28e7f2e0c856c255",
-      "pixels": "ba11ff52cead16c0a234ee76116d8d403c8e787485aef692139e69dcfb456aa5",
-      "trace": "7421b8e456d4839668625a6fb6a8f493563bacc9ea3ee1017edda11cc28dd9f7"
+      "input": "cc6421f78fcaa83dc540d81a6bb01b0377edca2f90c0c3e2f0a19194849da351",
+      "pixels": "d474273d7a26fa4b7d2163282679976374d27e22907cc0c8b076f1e3cfa5dbb8",
+      "trace": "241153bf11807d7c92701bfefbb9c5398640bd2dcd1c35d6d25b0da3fc748877"
     },
     {
       "checks": [
@@ -139,14 +139,14 @@
         true
       ],
       "id": "2-on",
-      "input": "8b473ea5d5c3dcc9c149397331ce22629ee87ebaad36dfedcdfb0673bf021c26",
-      "pixels": "0b6fe8b89b718d459cc8433b21bdcf934d7f016c412028d686fce2bbe3246699",
-      "trace": "019b804efada95ca4f00d0dcf15a868a2e4f050cc4800abe24cfea720bbe6bad"
+      "input": "2fa64b03ac10c3e58c40c68a173c18620fa72ff5194436fb2264233ce612d05a",
+      "pixels": "02c241e2ab5f2d5e9612c70568f28f831e34f86a32da4a3e2514e909d27ad3d5",
+      "trace": "d0e3c90c5840aac44099126cdf91fdbcad518f7fe30f7e8af71a3fb20e0711b4"
     },
     {
       "id": "3-design",
-      "input": "0fa8ac07821959fa14ff90d43b3f434dd95d8b82af18747f98e40d2a01a3023a",
-      "trace": "8f9ca7be0ad76359d7e6ff2adc462e64575a81266ccffb48371016deb1ebdd1c",
+      "input": "2b3ad70eae532f850a42100326f5dde4516a5b500adef297e9069ed3840d0fc5",
+      "trace": "324fbfc4d8554480026fe02f7dc91817c1aba24c9c4725064cf761c4e7aefb0c",
       "turns": [
         {
           "exit": "prototype",
@@ -163,9 +163,9 @@
         true
       ],
       "id": "3-off",
-      "input": "50fdb4127cc0cef445e50942d03322e6135edc819ef7d3d2f8a6ab0aa4f55de6",
-      "pixels": "cb44af70d0e31c89617dd9f53a9d1c75eb36696767615b094385366f9a9e9d41",
-      "trace": "2b68a73b81cfe7c454ca688f714728b4665c145dbd3cb2bd2a2570dd98f24840"
+      "input": "b4d75fd732849a322bb429ac37c5248118400b254ab5f01d39f4744851e76a4f",
+      "pixels": "a740828c0f0df9a419c70f68af6df2cf51c0356dd2969c3d75eac8bbbef277ca",
+      "trace": "8e0306ca77ee4ec738bf0981c98522e89c21e6f6a44fa8447ddd7f0d9f29978f"
     },
     {
       "checks": [
@@ -175,21 +175,21 @@
         true
       ],
       "id": "3-on",
-      "input": "467d8f59fdd4ebd971ee9fd83e102117b2b3a2ddcbbddd0669eacaed88a44faa",
-      "pixels": "c10a595d02bfb7e1c5aa041ab1c59c52a5b6da66cee6ff5bbae4689126bc482d",
-      "trace": "c12271a07d33117a91ef8ed41463d86061c070602258530ba9cf3b4283fa955e"
+      "input": "ffdde162b24a2feecb773ad836fd1b0038844f7d3622af7a6e10428ce5e5c029",
+      "pixels": "3a4a160f4e130fa729b0bd7dd1f7fe518e505bae290b3f807c5c0789762422ff",
+      "trace": "badbcf487a16aa2838fc51bcc6e5577f1a44dd4ab9b1ab4b4c5e90a3a5e22e52"
     }
   ],
   "scope": [
     "ambition-design"
   ],
-  "seed": 772860853,
+  "seed": 3973972444,
   "skills": {
     "ambition": "e26ddd8367f1c4aa86f7a4a418532171466087d00a5fe1230699f33c3a5804e8",
     "ambition-build": "fa226225ea994c76df102a00339e9afc76909cda27c1c0a27712f04d0aa14a17",
     "ambition-closeout": "c9b4f05485d180e9d45f4ad28f5b0335a2a9c1324b854d58c25285a9259f8781",
     "ambition-deliver": "e8eea4024f2dcc5b90cdc9043ce4579c57814ccc4d6cca9360e97adab51b1cc7",
-    "ambition-design": "307fc3ae55662ec573599e26bf59f9b34bcf6924f6d89c9597cabe73c6fea137",
+    "ambition-design": "966455818d5586cf20b24a1afe4a6382d67ac3e25e9b7fe82e18d166e7a6938b",
     "ambition-discover": "5556ff000130a85e0164c94a7e9e461ea31b0884762e95d30e7cd976553535b9",
     "ambition-fix": "ab31d55bef9d65dfa73e7ceeb42884bed33bcaa88e0091238e38f97731e5057d",
     "ambition-handoff": "ef1de7d2c73307f67f3150f681869cb650a7d6cc54a70eb8cdd9a402a11220cb",
@@ -200,5 +200,5 @@
     "ambition-setup": "c9fd8ebd574a01db2664abbedd318bea7b265f7fc3e0c59dee779295ec92a53e",
     "ambition-verify": "a0704a0934dd278831ec187aeaa7bc8fda022e263048a654205149ba19190164"
   },
-  "tag": "v0.2.4"
+  "tag": "v0.2.5"
 }
