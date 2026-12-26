@@ -92,6 +92,7 @@ class Baseline(unittest.TestCase):
         self.assertIn('unclear', policy['routing']['instruction'])
         self.assertIn('verbatim', policy['routing']['instruction'])
         self.assertIn('recommendation-only', policy['routing']['instruction'])
+        self.assertIn('Intake only. Reply with the intended outcome', policy['routing']['instruction'])
         self.assertIn('rewrite sentence', policy['routing']['instruction'])
         self.assertNotIn('instruction', policy['drawing'])
         self.assertEqual(policy['concurrent_per_model'], 1)
