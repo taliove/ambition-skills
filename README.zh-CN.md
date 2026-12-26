@@ -66,13 +66,13 @@ python3 -I kit.py check "$project"
 
 <!-- baseline:start -->
 
-**v0.2.3 · a paintbrush · a flower garland on the front basket** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.3/evals/latest/report.json)
+**v0.2.4 · a red envelope · a striped chain guard** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.4/evals/latest/report.json)
 
-入口对话：76/76。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
+入口对话：4/4。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
 
 ↓ A / B / C / D
 
-![v0.2.3 · a paintbrush · a flower garland on the front basket](evals/latest/pelicans.png)
+![v0.2.4 · a red envelope · a striped chain guard](evals/latest/pelicans.png)
 
 <!-- baseline:end -->
 
