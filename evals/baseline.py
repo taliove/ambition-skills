@@ -39,7 +39,7 @@ def execution_policy():
         'concurrent_per_model': 1,
         'routing': {'instruction': INTAKE, 'seconds_per_turn': 240, 'max_output_tokens': 3200,
                     'max_turns': 7, 'thinking': 'disabled'},
-        'drawing': {'seconds_per_turn': 1200, 'max_output_tokens': 32000,
+        'drawing': {'seconds_per_turn': 1800, 'max_output_tokens': 32000,
                     'max_turns': 60, 'thinking': 'disabled'},
     }
 
