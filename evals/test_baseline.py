@@ -16,17 +16,20 @@ class Baseline(unittest.TestCase):
         self.root = Path(folder.name)
         self.work = self.root / 'run'
         self.tag = 'v1.2.3-test'
-        self.plan = b.start(self.tag, self.work)
-        for job in self.plan['jobs']:
+        self.plan = b.start(self.tag, self.work, 'all', True)
+        self.write_observations(self.work, self.plan)
+
+    def write_observations(self, work, plan):
+        for job in plan['jobs']:
             name = job['id']
             if 'case' in job:
                 turns = [self.turn(expected) for expected in b.CASES[job['case']][1]]
                 result = {'turns': turns}
             else:
                 color = (len(name), ord(name[0]), ord(name[-1]))
-                Image.new('RGB', (800, 600), color).save(self.work / f'{name}.png')
+                Image.new('RGB', (800, 600), color).save(work / f'{name}.png')
                 result = {'checks': [True] * 4}
-            trace = self.work / f'{name}.jsonl'
+            trace = work / f'{name}.jsonl'
             events = []
             for turn in result.get('turns', [{}]):
                 content = [{'type': 'tool_use', 'name': tool, 'input': {'skill': target}}
@@ -35,7 +38,12 @@ class Baseline(unittest.TestCase):
                                json.dumps({'session_id': name, 'type': 'result', 'is_error': False})])
             trace.write_text('\n'.join(events), 'utf-8')
             record = dict(job, **result, trace=hashlib.sha256(trace.read_bytes()).hexdigest())
-            (self.work / f'{name}.json').write_text(json.dumps(record), 'utf-8')
+            (work / f'{name}.json').write_text(json.dumps(record), 'utf-8')
+
+    def seed_releases(self, previous):
+        path = self.root / b.RELEASES
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b.encode({'releases': [{'tag': 'v1.0.0-old', 'skills': previous}]}))
 
     @staticmethod
     def turn(expected):
@@ -275,6 +283,99 @@ class Baseline(unittest.TestCase):
         (self.work / '0-off.png').unlink()
         with self.assertRaises((ValueError, OSError)):
             b.collect(self.work)
+
+    def test_per_skill_baselines_match_cases_and_manifest(self):
+        data = b.load_baselines()
+        definitions = data['skills']
+        expected = {p.parent.name for p in (b.ROOT / 'skills').glob('ambition-*/SKILL.md')}
+        self.assertEqual(set(definitions), expected | {'ambition'})
+        for name, (_, goals) in b.CASES.items():
+            self.assertIn(name, definitions['ambition']['cases'])
+            for owner in {goal.split(':')[0] for goal in goals} - {'router'}:
+                self.assertIn(name, definitions[f'ambition-{owner}']['cases'])
+        for skill, entry in definitions.items():
+            self.assertTrue(set(entry['cases']) <= set(b.CASES))
+            self.assertIs(entry['drawing'], skill in ('ambition', 'ambition-design'))
+        checksums = (b.ROOT / 'SHA256SUMS').read_text('utf-8')
+        for path, owners in data['shared'].items():
+            self.assertIn(path, checksums)
+            self.assertTrue(set(owners) <= set(definitions))
+
+    def test_scope_selects_cases_and_drawing(self):
+        plan = b.plan_for('v1.2.4-test', 7, ['ambition-fix'], False)
+        self.assertEqual([j['id'] for j in plan['jobs']],
+                         [f'{i}-{case}' for i in range(len(b.MODELS)) for case in ('vague-fix', 'fix')])
+        self.assertTrue(all('arm' not in job for job in plan['jobs']))
+        plan = b.plan_for('v1.2.4-test', 7, ['ambition-design'], True)
+        ids = [job['id'] for job in plan['jobs']]
+        self.assertEqual(len(ids), len(b.MODELS) * 3)
+        self.assertEqual([name for name in ids if name.endswith(('-off', '-on'))],
+                         [f'{i}-{arm}' for i in range(len(b.MODELS)) for arm in ('off', 'on')])
+        self.assertEqual(b.plan_for('v1.2.4-test', 7, [], False)['jobs'], [])
+
+    def test_change_detection_and_defaults(self):
+        definitions = b.load_baselines()
+        current = b.skill_digests()
+        self.assertEqual(b.changed_skills(current, None), sorted(current))
+        previous = {**current, 'ambition-fix': '0' * 64}
+        self.assertEqual(b.changed_skills(current, previous), ['ambition-fix'])
+        self.assertEqual(b.scope_for(['ambition-fix'], None, definitions), ['ambition-fix'])
+        self.assertEqual(b.scope_for(['ambition-fix'], ['ambition-design'], definitions),
+                         ['ambition-design', 'ambition-fix'])
+        self.assertEqual(b.scope_for([], 'all', definitions), sorted(definitions['skills']))
+        with self.assertRaisesRegex(ValueError, 'unknown skill'):
+            b.scope_for([], ['nope'], definitions)
+        self.assertTrue(b.drawing_for(['ambition-design'], definitions, None))
+        self.assertFalse(b.drawing_for(['ambition-fix'], definitions, None))
+        self.assertFalse(b.drawing_for(['ambition-design'], definitions, False))
+        self.assertTrue(b.drawing_for(['ambition-fix'], definitions, True))
+        self.assertEqual(b.resolve_skills(['fix'], definitions), ['ambition-fix'])
+        with self.assertRaisesRegex(ValueError, 'unknown skill'):
+            b.resolve_skills(['nope'], definitions)
+
+    def test_partial_round_without_drawing_keeps_visual_evidence(self):
+        for guide in b.GUIDES:
+            (self.root / guide).write_text(b.BEGIN + '\n' + b.END, 'utf-8')
+        b.render(self.work, self.root)
+        current = b.skill_digests()
+        releases = b.load_releases(self.root)
+        releases[-1]['skills'] = {**current, 'ambition-fix': '0' * 64}
+        (self.root / b.RELEASES).write_bytes(b.encode({'releases': releases}))
+        guides_before = {guide: (self.root / guide).read_bytes() for guide in b.GUIDES}
+        panel_before = (self.root / b.LATEST / 'pelicans.png').read_bytes()
+        tag = 'v1.2.4-test'
+        work = self.root / 'partial'
+        plan = b.start(tag, work, ['ambition-fix'], False, root=self.root)
+        self.assertEqual(plan['scope'], ['ambition-fix'])
+        self.assertFalse(plan['drawing'])
+        self.write_observations(work, plan)
+        b.render(work, self.root)
+        b.check(tag, self.root)
+        report = json.loads((self.root / b.LATEST / 'report.json').read_bytes())
+        self.assertEqual(report['scope'], ['ambition-fix'])
+        self.assertFalse(report['drawing'])
+        self.assertEqual(len(report['rows']), len(b.MODELS) * 2)
+        for guide in b.GUIDES:
+            self.assertEqual((self.root / guide).read_bytes(), guides_before[guide])
+        self.assertEqual((self.root / b.LATEST / 'pelicans.png').read_bytes(), panel_before)
+        (self.root / b.GUIDES[0]).write_text('stale')
+        with self.assertRaises(ValueError):
+            b.check(tag, self.root)
+
+    def test_check_blocks_scope_that_skips_changed_skills(self):
+        for guide in b.GUIDES:
+            (self.root / guide).write_text(b.BEGIN + '\n' + b.END, 'utf-8')
+        (self.root / b.LATEST).mkdir(parents=True, exist_ok=True)
+        Image.new('RGB', (1600, 2400)).save(self.root / b.LATEST / 'pelicans.png')
+        current = b.skill_digests()
+        self.seed_releases({**current, 'ambition-fix': '0' * 64, 'ambition-design': '1' * 64})
+        work = self.root / 'skip'
+        plan = b.plan_for('v1.2.4-test', 11, ['ambition-fix'], False)
+        work.mkdir(parents=True)
+        (work / 'plan.json').write_bytes(b.encode(plan))
+        self.write_observations(work, plan)
+        with self.assertRaisesRegex(ValueError, 'scope skips changed skills: ambition-design'):
+            b.render(work, self.root)
 
 
 if __name__ == '__main__':

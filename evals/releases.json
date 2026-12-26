@@ -1,0 +1,23 @@
+{
+  "releases": [
+    {
+      "tag": "v0.2.3",
+      "skills": {
+        "ambition": "e26ddd8367f1c4aa86f7a4a418532171466087d00a5fe1230699f33c3a5804e8",
+        "ambition-build": "fa226225ea994c76df102a00339e9afc76909cda27c1c0a27712f04d0aa14a17",
+        "ambition-closeout": "c9b4f05485d180e9d45f4ad28f5b0335a2a9c1324b854d58c25285a9259f8781",
+        "ambition-deliver": "e8eea4024f2dcc5b90cdc9043ce4579c57814ccc4d6cca9360e97adab51b1cc7",
+        "ambition-design": "beda01ed412596521b6cfa5ea8716aeba12de26e994a5fca9766f13f8e2c40be",
+        "ambition-discover": "5556ff000130a85e0164c94a7e9e461ea31b0884762e95d30e7cd976553535b9",
+        "ambition-fix": "ab31d55bef9d65dfa73e7ceeb42884bed33bcaa88e0091238e38f97731e5057d",
+        "ambition-handoff": "ef1de7d2c73307f67f3150f681869cb650a7d6cc54a70eb8cdd9a402a11220cb",
+        "ambition-maintain": "52101b44ae4af4036423621ee2d203fbb29ae874f8fb10e1f0b574c5d4c1ad09",
+        "ambition-optimize": "9de9f242ed80c48e5fec05e9044f5651602fd88cf0509d53b1057252988018f2",
+        "ambition-plan": "2af9cad48c9a8019e3f366eaac58913e5ad75173bbfd7078bad81de039f8edf4",
+        "ambition-reframe": "1b0158953082112c3dc9a5bbcca3b0f13ca140f0ef8217add97d83bc0d267416",
+        "ambition-setup": "c9fd8ebd574a01db2664abbedd318bea7b265f7fc3e0c59dee779295ec92a53e",
+        "ambition-verify": "a0704a0934dd278831ec187aeaa7bc8fda022e263048a654205149ba19190164"
+      }
+    }
+  ]
+}

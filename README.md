@@ -66,7 +66,7 @@ If the command is missing, check the working directory, reopen the session, and 
 
 <!-- baseline:start -->
 
-**v0.2.3 · a paintbrush · a flower garland on the front basket** · [Round evidence](evals/latest/report.json)
+**v0.2.3 · a paintbrush · a flower garland on the front basket** · [Round evidence](https://github.com/taliove/ambition-skills/blob/v0.2.3/evals/latest/report.json)
 
 Router: 76/76 conversations. Visual checks: 0 improved, 4 unchanged. Left: baseline. Right: Ambition.
 
@@ -130,7 +130,7 @@ After verified implementation, a light closeout stays silent unless something me
 | Decide what to build first | [`/ambition-plan`](skills/ambition-plan/SKILL.md) | Testable slices, dependencies, and trade-offs |
 | Deliver a feature | [`/ambition-build`](skills/ambition-build/SKILL.md) | A working user path and regression evidence |
 | Repair broken behavior | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | A reproduction, a fix, and a regression test |
-| Improve a UI or typography, or craft a visual or interactive deliverable | [`/ambition-design`](skills/ambition-design/SKILL.md) | An isolated prototype, a polished render, or a verified interaction, as requested |
+| Improve a UI layout or typography, or craft a visual or interactive deliverable | [`/ambition-design`](skills/ambition-design/SKILL.md) | An isolated prototype, a polished render, or a verified interaction, as requested |
 | Improve speed, cost, or size | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | Comparable measurements and a reason to keep or reject a change |
 | Challenge a change independently | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | Counterexamples and a verdict for each requirement |
 | Decide whether to release | [`/ambition-deliver`](skills/ambition-deliver/SKILL.md) | A decision tied to a specific build, with gaps and rollback steps |
@@ -199,7 +199,7 @@ python3 -B pack.py /tmp/ambition-team-new.zip
 
 ### Evaluate behavior
 
-**Test `/ambition` on every release.** Run the fixed mixed-language, transcription, correction and clarification cases in fresh sessions on each model. Check actual dispatch, question count and stopping point. In the source checkout, `python3 -B evals/baseline.py start "$TAG" "$WORK"` freezes a round. With evidence collected, use `render "$WORK"` to refresh both guides, then `check "$TAG"` to verify them. See `evals/BASELINE.md` in the source repository. Improved or unchanged means same-round visual requirements, not aesthetic rank.
+**Test `/ambition` on every release.** Run the fixed mixed-language, transcription, correction and clarification cases in fresh sessions on each model. Check actual dispatch, question count and stopping point. In the source checkout, `python3 -B evals/baseline.py start "$TAG" "$WORK"` freezes a round for the changed skills; `--all` runs every baseline and `--drawing` adds the visual round. With evidence collected, use `render "$WORK"` to refresh both guides, then `check "$TAG"` to verify them. See `evals/BASELINE.md` in the source repository. Improved or unchanged means same-round visual requirements, not aesthetic rank.
 
 [Routing cases](evals/routes.md) check the first specialist and stopping point. They don't prove execution.
 

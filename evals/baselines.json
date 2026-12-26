@@ -1,0 +1,132 @@
+{
+  "shared": {
+    "ambition/references/contract.md": [
+      "ambition",
+      "ambition-build",
+      "ambition-closeout",
+      "ambition-deliver",
+      "ambition-design",
+      "ambition-discover",
+      "ambition-fix",
+      "ambition-handoff",
+      "ambition-maintain",
+      "ambition-optimize",
+      "ambition-plan",
+      "ambition-reframe",
+      "ambition-setup",
+      "ambition-verify"
+    ],
+    "ambition/references/rebuild.md": [
+      "ambition-deliver",
+      "ambition-optimize"
+    ]
+  },
+  "skills": {
+    "ambition": {
+      "cases": [
+        "vague-fix",
+        "vague-review",
+        "garbled",
+        "quote",
+        "noisy-help",
+        "wrong-code",
+        "trace",
+        "grill",
+        "plan",
+        "build",
+        "fix",
+        "design",
+        "cost",
+        "review",
+        "release",
+        "retro",
+        "setup",
+        "closeout",
+        "pause"
+      ],
+      "drawing": true
+    },
+    "ambition-build": {
+      "cases": [
+        "build"
+      ],
+      "drawing": false
+    },
+    "ambition-closeout": {
+      "cases": [
+        "closeout"
+      ],
+      "drawing": false
+    },
+    "ambition-deliver": {
+      "cases": [
+        "garbled",
+        "release"
+      ],
+      "drawing": false
+    },
+    "ambition-design": {
+      "cases": [
+        "design"
+      ],
+      "drawing": true
+    },
+    "ambition-discover": {
+      "cases": [
+        "trace",
+        "grill"
+      ],
+      "drawing": false
+    },
+    "ambition-fix": {
+      "cases": [
+        "vague-fix",
+        "fix"
+      ],
+      "drawing": false
+    },
+    "ambition-handoff": {
+      "cases": [
+        "pause"
+      ],
+      "drawing": false
+    },
+    "ambition-maintain": {
+      "cases": [
+        "retro"
+      ],
+      "drawing": false
+    },
+    "ambition-optimize": {
+      "cases": [
+        "cost"
+      ],
+      "drawing": false
+    },
+    "ambition-plan": {
+      "cases": [
+        "plan"
+      ],
+      "drawing": false
+    },
+    "ambition-reframe": {
+      "cases": [
+        "quote"
+      ],
+      "drawing": false
+    },
+    "ambition-setup": {
+      "cases": [
+        "setup"
+      ],
+      "drawing": false
+    },
+    "ambition-verify": {
+      "cases": [
+        "vague-review",
+        "review"
+      ],
+      "drawing": false
+    }
+  }
+}

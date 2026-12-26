@@ -14,7 +14,8 @@ COMPARISON = ('README.md', 'runs.json', 'pelicans.svg', 'pelicans.png',
               'r3-gpt-svg-on.svg', 'r3-sonnet-svg-off.svg', 'r3-sonnet-svg-on.svg')
 SUPPORT = ('LICENSE', 'README.md', 'README.zh-CN.md', 'kit.py', 'pack.py', 'test_kit.py', 'SHA256SUMS',
            'evals/OUTCOMES.md', 'evals/outcomes.json',
-           'evals/routes.md', 'evals/evals.json', 'evals/pelican.py', 'evals/fixture/events.py') + tuple(
+           'evals/routes.md', 'evals/evals.json', 'evals/pelican.py', 'evals/fixture/events.py',
+           'evals/baselines.json', 'evals/releases.json') + tuple(
                f'evals/preview-2/{name}' for name in COMPARISON)
 
 PREVIEW_ASSET = b'https://github.com/taliove/ambition-skills/releases/download/v0.1.0-preview.2/pelicans.png'

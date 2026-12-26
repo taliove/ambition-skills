@@ -15,6 +15,7 @@ CASES = {name: (prompts, expected) for name, prompts, expected in json.loads(CAS
 GUIDES = ('README.md', 'README.zh-CN.md')
 BEGIN, END = '<!-- baseline:start -->', '<!-- baseline:end -->'
 LATEST = Path('evals/latest')
+RELEASES = Path('evals/releases.json')
 SIZE = (800, 600)
 INTAKE = (
     'Simulate intake only. Use /ambition and its real dispatch mechanism. '
@@ -56,25 +57,125 @@ def encode(value):
     return json.dumps(value, sort_keys=True, indent=2).encode() + b'\n'
 
 
-def plan_for(tag, seed):
+def load_baselines(root=ROOT):
+    data = json.loads((root / 'evals/baselines.json').read_bytes())
+    require(isinstance(data, dict) and set(data) == {'shared', 'skills'}, 'invalid baseline file')
+    definitions = data['skills']
+    require(isinstance(definitions, dict) and definitions, 'missing skill baselines')
+    for skill, entry in definitions.items():
+        require(isinstance(entry, dict) and set(entry) == {'cases', 'drawing'}, f'{skill}: invalid baseline entry')
+        require(type(entry['drawing']) is bool, f'{skill}: invalid drawing flag')
+        cases = entry['cases']
+        require(isinstance(cases, list) and cases and len(set(cases)) == len(cases)
+                and all(case in CASES for case in cases), f'{skill}: invalid baseline cases')
+    shared = data['shared']
+    require(isinstance(shared, dict), 'invalid shared files')
+    for path, owners in shared.items():
+        require(isinstance(owners, list) and owners and all(owner in definitions for owner in owners),
+                f'{path}: invalid shared owners')
+    return data
+
+
+def skill_digests(root=ROOT):
+    definitions = load_baselines(root)
+    owned = {skill: [] for skill in definitions['skills']}
+    for line in (root / 'SHA256SUMS').read_text('utf-8').splitlines():
+        require('  ' in line, 'invalid checksum line')
+        checksum, path = line.split('  ', 1)
+        require(re.fullmatch('[0-9a-f]{64}', checksum), f'invalid checksum for {path}')
+        if Path(path).name == 'LICENSE':
+            continue
+        targets = definitions['shared'].get(path, [path.split('/')[0]])
+        for skill in targets:
+            require(skill in owned, f'unknown skill for {path}: {skill}')
+            owned[skill].append(f'{checksum}  {path}\n')
+    require(all(owned.values()), 'skill without baseline files')
+    return {skill: digest(''.join(sorted(files)).encode()) for skill, files in owned.items()}
+
+
+def load_releases(root=ROOT):
+    path = root / RELEASES
+    if not path.exists():
+        return []
+    data = json.loads(path.read_bytes())
+    require(isinstance(data, dict) and set(data) == {'releases'} and isinstance(data['releases'], list),
+            'invalid release history')
+    for entry in data['releases']:
+        require(isinstance(entry, dict) and set(entry) == {'tag', 'skills'}
+                and isinstance(entry['skills'], dict), 'invalid release entry')
+    return data['releases']
+
+
+def previous_skills(root=ROOT):
+    releases = load_releases(root)
+    return releases[-1]['skills'] if releases else None
+
+
+def changed_skills(current, previous):
+    if previous is None:
+        return sorted(current)
+    return sorted(skill for skill in current if previous.get(skill) != current[skill])
+
+
+def scope_for(changed, requested, definitions):
+    if requested is None:
+        return list(changed)
+    if requested == 'all':
+        return sorted(definitions['skills'])
+    require(isinstance(requested, list), 'invalid skill list')
+    unknown = [skill for skill in requested if skill not in definitions['skills']]
+    require(not unknown, 'unknown skill: ' + ', '.join(unknown))
+    return sorted(set(changed) | set(requested))
+
+
+def drawing_for(changed, definitions, choice):
+    if choice is not None:
+        require(type(choice) is bool, 'invalid drawing choice')
+        return choice
+    return any(definitions['skills'][skill]['drawing'] for skill in changed)
+
+
+def plan_for(tag, seed, scope, drawing):
     require(re.fullmatch(r'v[0-9][\w.-]*', tag), 'Expected a v-prefixed release tag')
     require(type(seed) is int and 0 <= seed < 2**32, 'Invalid seed')
+    definitions = load_baselines()
+    require(isinstance(scope, list) and scope == sorted(set(scope)), 'invalid scope')
+    require(all(skill in definitions['skills'] for skill in scope), 'unknown skill in scope')
+    require(type(drawing) is bool, 'invalid drawing flag')
     topic = make_round(seed)
+    names = [case for case in CASES
+             if any(case in definitions['skills'][skill]['cases'] for skill in scope)]
     base = {'tag': tag, 'seed': seed, 'models': list(MODELS), 'prompts': topic['prompts'],
             'execution': execution_policy(),
             'criteria': ['pelican', 'riding pose and two wheels', 'bill item', 'bicycle decoration'],
-            'cases': digest(CASES_FILE.read_bytes()), 'skills': digest((ROOT / 'SHA256SUMS').read_bytes())}
+            'cases': digest(CASES_FILE.read_bytes()),
+            'baselines': digest(encode(definitions)),
+            'skills': skill_digests(), 'scope': scope, 'drawing': drawing}
     key = digest(encode(base))
-    requests = [{'case': case, 'prompts': ['/ambition ' + first, *rest]}
-                for case, ((first, *rest), _) in CASES.items()]
-    drawings = [{'arm': arm, 'prompts': [text]} for arm, text in topic['prompts'].items()]
+    requests = [{'case': case, 'prompts': ['/ambition ' + CASES[case][0][0], *CASES[case][0][1:]]}
+                for case in names]
+    drawings = ([{'arm': arm, 'prompts': [text]} for arm, text in topic['prompts'].items()]
+                if drawing else [])
     jobs = [dict(req, model=model, round=key, id=f"{index}-{req.get('case') or req['arm']}")
             for index, model in enumerate(MODELS) for req in requests + drawings]
     return dict(base, jobs=jobs)
 
 
-def start(tag, work):
-    plan = plan_for(tag, secrets.randbits(32))
+def resolve_skills(names, definitions):
+    resolved = []
+    for name in names:
+        skill = name if name in definitions['skills'] else 'ambition-' + name
+        require(skill in definitions['skills'], f'unknown skill: {name}')
+        resolved.append(skill)
+    return resolved
+
+
+def start(tag, work, skills=None, drawing=None, root=ROOT):
+    definitions = load_baselines()
+    current = skill_digests()
+    changed = changed_skills(current, previous_skills(root))
+    scope = scope_for(changed, skills, definitions)
+    plan = plan_for(tag, secrets.randbits(32), scope, drawing_for(changed, definitions, drawing))
     work.mkdir(parents=True, exist_ok=False)
     (work / 'plan.json').write_bytes(encode(plan))
     return plan
@@ -168,8 +269,11 @@ def score(job, result):
 def validate_pairs(rows):
     require(len({r['trace'] for r in rows}) == len(rows), 'reused trace')
     checks = {r['id']: r['checks'] for r in rows if 'checks' in r}
+    if not checks:
+        return
     for i, model in enumerate(MODELS):
-        off, on = checks[f'{i}-off'], checks[f'{i}-on']
+        off, on = checks.get(f'{i}-off'), checks.get(f'{i}-on')
+        require(off is not None and on is not None, f'{model}: incomplete drawing pair')
         require(all(on), f'{model}: regression or incomplete drawing: off={off}, on={on}')
 
 
@@ -222,7 +326,7 @@ def observed(job, result, raw, mapping=None):
 
 def collect(work):
     plan = json.loads((work / 'plan.json').read_bytes())
-    require(plan == plan_for(plan['tag'], plan['seed']), 'stale or altered plan')
+    require(plan == plan_for(plan['tag'], plan['seed'], plan['scope'], plan['drawing']), 'stale or altered plan')
     private = work / 'models.json'
     mapping = json.loads(private.read_bytes()) if private.exists() else {m: m for m in MODELS}
     require(isinstance(mapping, dict) and set(mapping) == set(MODELS)
@@ -249,19 +353,22 @@ def collect(work):
 
 def snippet(report, guide):
     topic = make_round(report['seed'])
+    routed = sum(1 for r in report['rows'] if 'turns' in r)
     improved = sum(not all(r['checks']) for r in report['rows'] if r['id'].endswith('-off'))
-    total = len(MODELS) * len(CASES)
     models = ' / '.join(MODELS)
     if guide == 'README.md':
-        caption = (f"Router: {total}/{total} conversations. Visual checks: {improved} improved, "
+        router = f'Router: {routed}/{routed} conversations.' if routed else 'Router: not run.'
+        caption = (f"{router} Visual checks: {improved} improved, "
                    f"{len(MODELS)-improved} unchanged. Left: baseline. Right: Ambition.")
         link = 'Round evidence'
     else:
-        caption = (f"入口对话：{total}/{total}。画面验收：{improved} 组改善，"
+        router = f'入口对话：{routed}/{routed}。' if routed else '入口对话：本轮未运行。'
+        caption = (f"{router}画面验收：{improved} 组改善，"
                    f"{len(MODELS)-improved} 组持平。左为基线，右为 Ambition。")
         link = '当轮证据'
     title = f"{report['tag']} · {topic['item']} · {topic['decoration']}"
-    return (f'{BEGIN}\n\n**{title}** · [{link}](evals/latest/report.json)\n\n{caption}\n\n'
+    evidence = f'https://github.com/taliove/ambition-skills/blob/{report["tag"]}/evals/latest/report.json'
+    return (f'{BEGIN}\n\n**{title}** · [{link}]({evidence})\n\n{caption}\n\n'
             f'↓ {models}\n\n![{title}](evals/latest/pelicans.png)\n\n{END}')
 
 
@@ -270,23 +377,42 @@ def tiles():
             for i in range(len(MODELS)) for j, arm in enumerate(('off', 'on')))
 
 
+def markers(text):
+    require(text.count(BEGIN) == text.count(END) == 1 and text.index(BEGIN) < text.index(END),
+            'missing or ambiguous README markers')
+
+
+def update_releases(root, report):
+    releases = load_releases(root)
+    entry = {'tag': report['tag'], 'skills': report['skills']}
+    if releases and releases[-1]['tag'] == report['tag']:
+        releases[-1] = entry
+    else:
+        require(all(item['tag'] != report['tag'] for item in releases), 'tag already released')
+        releases.append(entry)
+    path = root / RELEASES
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(encode({'releases': releases}))
+
+
 def render(work, root):
     report = collect(work)
-    panel = Image.new('RGBA', (SIZE[0] * 2, SIZE[1] * len(MODELS)))
-    for name, xy in tiles():
-        with Image.open(work / f'{name}.png') as image:
-            panel.paste(image.convert('RGBA'), xy)
     guides = {guide: (root / guide).read_text('utf-8') for guide in GUIDES}
     for text in guides.values():
-        require(text.count(BEGIN) == text.count(END) == 1 and text.index(BEGIN) < text.index(END),
-                'missing or ambiguous README markers')
+        markers(text)
     output = root / LATEST
     output.mkdir(parents=True, exist_ok=True)
-    panel.save(output / 'pelicans.png')
+    if report['drawing']:
+        panel = Image.new('RGBA', (SIZE[0] * 2, SIZE[1] * len(MODELS)))
+        for name, xy in tiles():
+            with Image.open(work / f'{name}.png') as image:
+                panel.paste(image.convert('RGBA'), xy)
+        panel.save(output / 'pelicans.png')
+        for guide, text in guides.items():
+            (root / guide).write_text(text.partition(BEGIN)[0] + snippet(report, guide)
+                                      + text.partition(END)[2], 'utf-8')
     (output / 'report.json').write_bytes(encode(report))
-    for guide, text in guides.items():
-        (root / guide).write_text(text.partition(BEGIN)[0] + snippet(report, guide)
-                                  + text.partition(END)[2], 'utf-8')
+    update_releases(root, report)
     check(report['tag'], root)
 
 
@@ -309,7 +435,7 @@ def check(tag, root):
         require((folder / name).is_file(),
                 f'missing release evidence: {LATEST / name}; render the complete passing round before tagging')
     report = json.loads((folder / 'report.json').read_bytes())
-    plan = plan_for(tag, report['seed'])
+    plan = plan_for(tag, report['seed'], report['scope'], report['drawing'])
     require(all(report.get(k) == v for k, v in plan.items() if k != 'jobs'), 'stale release evidence')
     require(set(report) == (set(plan) - {'jobs'}) | {'rows'}, 'unexpected report fields')
     rows = report['rows']
@@ -317,14 +443,27 @@ def check(tag, root):
     for job, row in zip(plan['jobs'], rows):
         validate_public_row(job, row)
     validate_pairs(rows)
-    hashes = {r['id']: r['pixels'] for r in rows if 'checks' in r}
+    releases = load_releases(root)
+    matches = [i for i, entry in enumerate(releases) if entry['tag'] == tag]
+    require(matches, f'missing release record for {tag}')
+    index = matches[0]
+    require(releases[index]['skills'] == report['skills'], 'stale release record')
+    previous = releases[index - 1]['skills'] if index else None
+    changed = changed_skills(report['skills'], previous)
+    missing = sorted(set(changed) - set(report['scope']))
+    require(not missing, 'scope skips changed skills: ' + ', '.join(missing))
     with Image.open(folder / 'pelicans.png', formats=['PNG']) as panel:
         require(panel.size == (2 * SIZE[0], len(MODELS) * SIZE[1]), 'wrong panel dimensions')
-        for name, (x, y) in tiles():
-            tile = panel.crop((x, y, x + SIZE[0], y + SIZE[1])).convert('RGBA')
-            require(digest(tile.tobytes()) == hashes[name], f'{name}: wrong image')
+        if report['drawing']:
+            hashes = {r['id']: r['pixels'] for r in rows if 'checks' in r}
+            for name, (x, y) in tiles():
+                tile = panel.crop((x, y, x + SIZE[0], y + SIZE[1])).convert('RGBA')
+                require(digest(tile.tobytes()) == hashes[name], f'{name}: wrong image')
     for guide in GUIDES:
-        require(snippet(report, guide) in (root / guide).read_text('utf-8'), f'{guide}: stale comparison')
+        text = (root / guide).read_text('utf-8')
+        markers(text)
+        if report['drawing']:
+            require(snippet(report, guide) in text, f'{guide}: stale comparison')
 
 
 if __name__ == '__main__':
@@ -333,12 +472,24 @@ if __name__ == '__main__':
     new = commands.add_parser('start')
     new.add_argument('tag')
     new.add_argument('work', type=Path)
+    choice = new.add_mutually_exclusive_group()
+    choice.add_argument('--skills', help='comma-separated extra skill baselines to run')
+    choice.add_argument('--all', action='store_true', help='run every skill baseline')
+    choice.add_argument('--drawing', action='store_true', default=None)
+    choice.add_argument('--no-drawing', dest='drawing', action='store_false')
     commands.add_parser('render').add_argument('work', type=Path)
     commands.add_parser('check').add_argument('tag')
     args = parser.parse_args()
     try:
         if args.action == 'start':
-            start(args.tag, args.work)
+            requested = None
+            if args.all:
+                requested = 'all'
+            elif args.skills:
+                names = [name.strip() for name in args.skills.split(',') if name.strip()]
+                requested = resolve_skills(names, load_baselines())
+            plan = start(args.tag, args.work, requested, args.drawing)
+            print(f"scope: {', '.join(plan['scope']) or 'none'}; drawing: {'yes' if plan['drawing'] else 'no'}")
         elif args.action == 'render':
             render(args.work, ROOT)
         else:

@@ -66,7 +66,7 @@ python3 -I kit.py check "$project"
 
 <!-- baseline:start -->
 
-**v0.2.3 · a paintbrush · a flower garland on the front basket** · [当轮证据](evals/latest/report.json)
+**v0.2.3 · a paintbrush · a flower garland on the front basket** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.3/evals/latest/report.json)
 
 入口对话：76/76。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
 
@@ -130,7 +130,7 @@ python3 -I kit.py check "$project"
 | 决定先做什么 | [`/ambition-plan`](skills/ambition-plan/SKILL.md) | 可验收的工作包、依赖与取舍 |
 | 交付功能 | [`/ambition-build`](skills/ambition-build/SKILL.md) | 能走通的用户路径与回归证据 |
 | 修复故障 | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | 复现、修复与回归测试 |
-| 改进界面或排版，或打磨视觉与交互作品 | [`/ambition-design`](skills/ambition-design/SKILL.md) | 按委托交付隔离原型、打磨过的成品或实测过的交互 |
+| 改进界面布局或排版，或打磨视觉与交互作品 | [`/ambition-design`](skills/ambition-design/SKILL.md) | 按委托交付隔离原型、打磨过的成品或实测过的交互 |
 | 提速、降本或缩小体积 | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | 同口径实测，以及保留或淘汰改动的理由 |
 | 独立验收 | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | 反例和逐项结论 |
 | 判断能否发布 | [`/ambition-deliver`](skills/ambition-deliver/SKILL.md) | 针对具体版本的结论、缺口和回退步骤 |
@@ -199,7 +199,7 @@ python3 -B pack.py /tmp/ambition-team-new.zip
 
 ### 行为对照怎么跑
 
-**每次发版都从 `/ambition` 测起。** 固定题覆盖中英混说、语音误转、临时改口和追问后分流。四个模型各用独立会话跑完，核对实际选路、追问次数和停止点。源仓库用 `python3 -B evals/baseline.py start "$TAG" "$WORK"` 建立当轮题单，收齐证据后用 `render "$WORK"` 更新双语对照图，再用 `check "$TAG"` 复核。详见源码中的 `evals/BASELINE.md`。图片的改善或持平只指同轮可核对的画面要求，不代表审美排名。
+**每次发版都从 `/ambition` 测起。** 固定题覆盖中英混说、语音误转、临时改口和追问后分流。四个模型各用独立会话跑完，核对实际选路、追问次数和停止点。源仓库用 `python3 -B evals/baseline.py start "$TAG" "$WORK"` 按变更的 Skill 建立当轮题单（`--all` 跑全部基线，`--drawing` 加画面轮），收齐证据后用 `render "$WORK"` 更新双语对照图，再用 `check "$TAG"` 复核。详见源码中的 `evals/BASELINE.md`。图片的改善或持平只指同轮可核对的画面要求，不代表审美排名。
 
 [路由验收题](evals/routes.md)只检查首站和停止点，不能代替真实执行。
 
