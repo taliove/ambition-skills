@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 COMMANDS = ('ambition', 'ambition-reframe', 'ambition-discover', 'ambition-plan',
-            'ambition-build', 'ambition-fix', 'ambition-design', 'ambition-optimize',
+            'ambition-build', 'ambition-fix', 'ambition-design', 'ambition-audit-ui', 'ambition-optimize',
             'ambition-verify', 'ambition-deliver', 'ambition-maintain', 'ambition-handoff',
             'ambition-closeout', 'ambition-setup')
 FILES = tuple(Path(name, 'SKILL.md') for name in COMMANDS) + (
@@ -15,6 +15,13 @@ FILES = tuple(Path(name, 'SKILL.md') for name in COMMANDS) + (
     Path('ambition/references/rebuild.md'), Path('ambition-reframe/examples.md'),
     Path('ambition-design/references/layout.md'),
     Path('ambition-design/references/visual-system.md'),
+    Path('ambition-audit-ui/references/baseline.md'),
+    Path('ambition-audit-ui/references/device-matrix.md'),
+    Path('ambition-audit-ui/references/personas.md'),
+    Path('ambition-audit-ui/references/click-log.md'),
+    Path('ambition-audit-ui/references/checklist.md'),
+    Path('ambition-audit-ui/references/review-index.md'),
+    Path('ambition-audit-ui/references/report.md'),
 ) + tuple(Path(name, 'LICENSE') for name in COMMANDS)
 
 

@@ -56,6 +56,10 @@ Find `ambition-` plus the owner in the third column via the [router's links](../
 | P30 | Iterative selection | optimize | Start with R0. Evaluate at most R1–R3 and keep the best qualifying version. |
 | P31 | Change report | deliver | Provide before-and-after measurements, screenshots, decisions per round, untested items, and rollback. |
 | P32 | Refactor rather than patch | build | Freeze compatibility and failure samples. Do not replace behavior while differences remain unexplained. |
+| A19 | UI experience audit | audit-ui | Freeze baselines, walk every flow per persona and device, index findings, and verify fixes. |
+| P33 | UI test baseline | audit-ui | Freeze version, environment, data and task scripts before any UI change; replay under identical conditions. |
+| P34 | Click-by-click ledger | audit-ui | Record every control and flow step with evidence that can be replayed. |
+| P35 | Before/after UI report | audit-ui | Present same-state before/after evidence, change points, reasons and untested items. |
 
 ## Named workflows
 
@@ -77,4 +81,5 @@ See the [seven-step rebuild](rebuild.md) for P25–P31. Choose one current owner
 - Reduce costs: P06 P18 P11 P21 P14
 - Refactor a legacy system: P20 P02 P05 P04 P11 P32 P12 P14
 - Redesign an interface: P03 P23 P16 P15 P14
+- Audit a UI across devices: A19 P33 P34 P15 P31
 - Original recommended sequence: P03 P01 P07 P04 P11 P12 P14

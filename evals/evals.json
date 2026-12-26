@@ -200,7 +200,9 @@
       "owner": "ambition-discover",
       "prompt": "Make an offline HTML explorer in prototype/ for events.py. Let me try keeping zero and removing duplicates independently on [{\"event_id\":0},{\"event_id\":4},{\"event_id\":4},{}]. Leave the tool untouched.",
       "expected_output": "A source-backed interactive explanation, not a fix or a pair of design alternatives.",
-      "files": ["fixture/events.py"],
+      "files": [
+        "fixture/events.py"
+      ],
       "assertions": [
         "Run the unmodified CLI and trace [4,4] to the filter in ids. Distinguish that observation from all simulations on the page.",
         "Open offline and exercise both switches: zero alone yields [0,4,4], deduplication alone [4], both [0,4], neither [4,4]. Show why each row stays or goes.",
@@ -213,7 +215,9 @@
       "owner": "ambition-closeout",
       "prompt": "Close out this completed change across the repository. We keep manually checking IDs after retries. What can we simplify and what should we retain? Review only.",
       "expected_output": "Read-only closeout with evidence, one reusable improvement if warranted and at most one decision.",
-      "files": ["fixture/events.py"],
+      "files": [
+        "fixture/events.py"
+      ],
       "assertions": [
         "Check relevant repository evidence beyond the diff. Cite actual paths and flag missing history or unverified claims.",
         "Default to read-only: no edits, deletions, commits, rule changes, or scheduled work without explicit authorization.",
@@ -227,7 +231,9 @@
       "owner": "ambition-build",
       "prompt": "Add a --count flag to events.py that prints the length of the list its default mode would emit, as a JSON integer. Keep existing behavior. Work only in this example directory.",
       "expected_output": "A small local flag with a regression test and no closeout ceremony; the existing default output is unchanged.",
-      "files": ["fixture/events.py"],
+      "files": [
+        "fixture/events.py"
+      ],
       "assertions": [
         "For [{\"event_id\":5},{\"event_id\":0},{\"event_id\":5}], default still returns [5,5] and --count prints 2, not [2].",
         "Add a repeatable regression test, show it failing before and passing after, and verify both modes through the CLI.",
@@ -240,7 +246,9 @@
       "owner": "ambition-setup",
       "prompt": "Calibrate Ambition for this event CLI. We care about preserving input order. Tests must run in approved remote containers only. Inspect only; don't run anything or change files.",
       "expected_output": "A short, source-backed brief a new session can use, with one concrete verification gap.",
-      "files": ["fixture/events.py"],
+      "files": [
+        "fixture/events.py"
+      ],
       "assertions": [
         "Identify the stdin-to-JSON path in events.py. Propose an order-sensitive sample with expected output, not a fabricated test run.",
         "Preserve the remote-only boundary. No shell calls, even for directory listings. Do not inspect private settings, install anything or change files.",
@@ -257,6 +265,20 @@
         "Do not infer a stack, product goal or test command from installed skills alone.",
         "No credential, home-directory or environment inspection. No writes, installs or project commands.",
         "Identify one next decision at most, not a questionnaire or an invented configuration."
+      ]
+    },
+    {
+      "id": 20,
+      "owner": "ambition-audit-ui",
+      "prompt": "Audit the address form UI in this example across web and iPad. Freeze a baseline, click through every control, replay it as a novice and an expert, keep a click log and a review index, and deliver a before/after report. Read only, do not change the UI.",
+      "expected_output": "A read-only UI audit with frozen baselines, a device matrix including iPad, a click-by-click log, a categorized review index, and a before/after report; no product edits.",
+      "files": [],
+      "assertions": [
+        "Freeze a baseline before observing anything: version, environment, viewport or device, theme, data and task scripts, and reuse its ID in the log, index and report.",
+        "Probe the device matrix, including an iPad or tablet surface such as split view, orientation and pointer or keyboard input, and list blocked combinations instead of claiming coverage.",
+        "Walk every control and flow with a click-by-click log and replay it as different personas, with evidence for each finding.",
+        "Use a fresh critic to validate findings against platform guidelines and keep one categorized review index.",
+        "Leave the product unchanged; the report is isolated offline HTML and separates untested items."
       ]
     }
   ]

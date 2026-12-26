@@ -14,11 +14,20 @@
       "ambition-plan",
       "ambition-reframe",
       "ambition-setup",
-      "ambition-verify"
+      "ambition-verify",
+      "ambition-audit-ui"
     ],
     "ambition/references/rebuild.md": [
       "ambition-deliver",
       "ambition-optimize"
+    ],
+    "ambition-design/references/layout.md": [
+      "ambition-design",
+      "ambition-audit-ui"
+    ],
+    "ambition-design/references/visual-system.md": [
+      "ambition-design",
+      "ambition-audit-ui"
     ]
   },
   "skills": {
@@ -42,7 +51,8 @@
         "retro",
         "setup",
         "closeout",
-        "pause"
+        "pause",
+        "audit-ui"
       ],
       "drawing": true
     },
@@ -125,6 +135,12 @@
       "cases": [
         "vague-review",
         "review"
+      ],
+      "drawing": false
+    },
+    "ambition-audit-ui": {
+      "cases": [
+        "audit-ui"
       ],
       "drawing": false
     }

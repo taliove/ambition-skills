@@ -131,6 +131,7 @@ python3 -I kit.py check "$project"
 | 交付功能 | [`/ambition-build`](skills/ambition-build/SKILL.md) | 能走通的用户路径与回归证据 |
 | 修复故障 | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | 复现、修复与回归测试 |
 | 改进界面布局或排版，或打磨视觉与交互作品 | [`/ambition-design`](skills/ambition-design/SKILL.md) | 按委托交付隔离原型、打磨过的成品或实测过的交互 |
+| 跨 Web、iOS、iPadOS、Android 手机与平板、桌面端做多角色 UI 审计，建立基线、点击记录与审阅索引 | [`/ambition-audit-ui`](skills/ambition-audit-ui/SKILL.md) | 分门别类的证据化审阅索引，以及修改前后的对照说明与未测项 |
 | 提速、降本、缩小体积或优化 CI / 智能体工作流耗时 | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | 同口径实测，以及保留或淘汰改动的理由 |
 | 独立验收或审计测试价值 | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | 反例和逐项结论 |
 | 判断能否发布 | [`/ambition-deliver`](skills/ambition-deliver/SKILL.md) | 针对具体版本的结论、缺口和回退步骤 |

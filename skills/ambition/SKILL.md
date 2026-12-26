@@ -40,6 +40,7 @@ Invoke the linked command via Skill. If unavailable or unregistered, read its fi
 - Build a product or feature, refactor locally without changing behavior, or own delivery end to end → [/ambition-build](../ambition-build/SKILL.md)
 - Diagnose why something broke (including diagnosis-only requests), or fix broken behavior, intermittent failures, or failing CI → [/ambition-fix](../ambition-fix/SKILL.md)
 - Improve a UI, reduce friction, refine typography, prototype product flows, test interactions, or craft a polished visual, motion or interactive deliverable → [/ambition-design](../ambition-design/SKILL.md)
+- Audit a UI across web, iOS, iPadOS, Android phones and tablets, and desktop with personas, baselines, click logs, a review index and a before/after report → [/ambition-audit-ui](../ambition-audit-ui/SKILL.md)
 - Improve speed, cost, size, CI time, or developer and agent workflow time; rebuild a system or compare contenders → [/ambition-optimize](../ambition-optimize/SKILL.md)
 - Review a change (including visual diffs), check regressions, audit test-suite value, or add repeatable verification → [/ambition-verify](../ambition-verify/SKILL.md)
 - Decide whether a build or release can ship, assess release readiness, prepare delivery, or plan rollback → [/ambition-deliver](../ambition-deliver/SKILL.md)
