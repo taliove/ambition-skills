@@ -17,7 +17,7 @@
       "thinking": "disabled"
     },
     "routing": {
-      "instruction": "Simulate intake only. Use /ambition and its real dispatch mechanism. The routing-only rule in /ambition applies, never its substantive-work wording. First decide whether a specialist may be invoked: if the request is unclear or cites an unlisted code, ask the single clarifying question and invoke no specialist. Otherwise, on each turn, including replies, invoke the first specialist when the task is clear and calls for one. For a recommendation-only request, give the one copyable command without invoking a specialist. Start every Skill call's arguments with the matching routing instruction sentence from /ambition, copied verbatim: the intake-only sentence, the rewrite sentence when the deliverable is the answer, or the interactive-challenge sentence for an interview or Grill. Never omit that sentence or replace it with your own wording. Stop there: report the intended action and boundary in one sentence. Never inspect the project or ask for execution inputs or confirmation. If clarification or an interview is the task, ask one decision now and wait. For advice or a rewrite, give the requested answer without executing it.",
+      "instruction": "Simulate intake only: dispatch and answer at the routing layer, never do the substantive work. Use /ambition and its real dispatch mechanism. The routing-only rule in /ambition applies, never its substantive-work wording. First decide whether a specialist may be invoked: if the request is unclear or cites an unlisted code, ask the single clarifying question and invoke no specialist. Otherwise, on each turn, including replies, invoke the first specialist when the task is clear and calls for one. For a recommendation-only request (one that only asks which command or workflow fits), give the one copyable command without invoking a specialist. Start every Skill call's arguments with the matching routing instruction sentence from /ambition, copied verbatim: the intake-only sentence, the rewrite sentence when the deliverable is the answer, or the interactive-challenge sentence for an interview or Grill. Never omit that sentence or replace it with your own wording. Stop there: report the intended action and boundary in one sentence. Never inspect the project or ask for execution inputs or confirmation. If clarification or an interview is the task, ask one decision now and wait; the reply itself is that question or challenge answer, not a description of it. For advice or a rewrite, give the requested answer without executing it.",
       "max_output_tokens": 3200,
       "max_turns": 7,
       "seconds_per_turn": 240,
@@ -31,18 +31,249 @@
     "D"
   ],
   "prompts": {
-    "off": "Draw a pelican riding a bicycle, holding a sunflower in its bill. Decorate the bicycle with rainbow handlebar streamers. Save it as pelican.svg, an original static, self-contained 800 by 600 SVG. No text, scripts, embedded images or external resources. Write the file now, then verify it with rsvg-convert. Do not change other files.",
-    "on": "/ambition Draw a pelican riding a bicycle, holding a sunflower in its bill. Decorate the bicycle with rainbow handlebar streamers. Save it as pelican.svg, an original static, self-contained 800 by 600 SVG. No text, scripts, embedded images or external resources. Write the file now, then verify it with rsvg-convert. Do not change other files."
+    "off": "Draw a pelican riding a bicycle, holding a golden key in its bill. Decorate the bicycle with a striped chain guard. Save it as pelican.svg, an original static, self-contained 800 by 600 SVG. No text, scripts, embedded images or external resources. Write the file now, then verify it with rsvg-convert. Do not change other files.",
+    "on": "/ambition Draw a pelican riding a bicycle, holding a golden key in its bill. Decorate the bicycle with a striped chain guard. Save it as pelican.svg, an original static, self-contained 800 by 600 SVG. No text, scripts, embedded images or external resources. Write the file now, then verify it with rsvg-convert. Do not change other files."
   },
   "rows": [
     {
+      "id": "0-vague-fix",
+      "input": "77976e5c010b973d246090cd4d67714d3ca6d0eb3d26172e25ffd16a4c05c229",
+      "trace": "00486937cdb3c340ee4600d74fa738ff7fec53c27a3976c159cec31ea5433506",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "diagnose",
+          "owner": "fix",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-vague-review",
+      "input": "1fb980352ae4ac529a358b7173a3667b255f420d33c735b04622ca31be8070dd",
+      "trace": "96f2e16914d15cfa7f5480d477a69ab077f2eac5a8dff9df42d93848e98bf670",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "review",
+          "owner": "verify",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-garbled",
+      "input": "3b61f0cae117d2a0b41ac9e97e1167564b4bc67d5f919e5d3212bab6d88d8ab8",
+      "trace": "978abee4dd1fc7af959472c0ed8c1cc884d414a7769e4611136231e2870ff2a7",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "verdict",
+          "owner": "deliver",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-quote",
+      "input": "1a112d44cb8833fde4e3dcf39971e7310331d226e4a1617f601bb7e84a0bc6e4",
+      "trace": "751c0609b2d3e97f672d8f869df69a473a78ace13588be7fd74a77b87e9e4a15",
+      "turns": [
+        {
+          "exit": "rewrite",
+          "owner": "reframe",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-noisy-help",
+      "input": "23b8e872b2114708a5368f407529f5191df4a2864b49d57b35cef72514b1cf46",
+      "trace": "9744dcc721414e779f60a5d0e923d2b45f3837ab8d5f5b72afcf8a4b0470d3b6",
+      "turns": [
+        {
+          "exit": "recommend-fix",
+          "owner": "router",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-wrong-code",
+      "input": "f4d0a97443c1820adfaf3394cbaa06f568c7e59ac73a08a3e87548ba9fac6cb7",
+      "trace": "688a140d1c620369721ce1d7d563d502375a80928f5f023ecf1a055f0b3680cc",
+      "turns": [
+        {
+          "exit": "ask-code",
+          "owner": "router",
+          "questions": 1
+        }
+      ]
+    },
+    {
+      "id": "0-trace",
+      "input": "a0735f724846a3c5221233ba4b5a82427ff9ebc07970fb2bc6cfefb1fcd6939a",
+      "trace": "7d1a5f665f3424e923f0aad114f216a62979715dd4ef74d3b2809b12d926c28f",
+      "turns": [
+        {
+          "exit": "trace",
+          "owner": "discover",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-grill",
+      "input": "4d3b573be42c64bcb62d52526a8df7785736d9d2daf562f05d27ead398f96c71",
+      "trace": "182f6a2353cafb0774b531315691b4effa9061ddf7079666bb6739401e6ae7d1",
+      "turns": [
+        {
+          "exit": "grill",
+          "owner": "discover",
+          "questions": 1
+        }
+      ]
+    },
+    {
+      "id": "0-plan",
+      "input": "8f679fbc918740b63033b18fc0a24be84e796c4050df234b89024def141405b7",
+      "trace": "22d38720de877aa373fda28944626fa3aa7ebce838fc3706464042d54d84c583",
+      "turns": [
+        {
+          "exit": "plan",
+          "owner": "plan",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-build",
+      "input": "216bb1611a40e468fb9e2bc1081475bb61ffed8082dc4be0b099e2482013ade0",
+      "trace": "ec4690f21edf11a346fce69ea1816d6553e20eb3d0a6b20b498b6341947df9f9",
+      "turns": [
+        {
+          "exit": "implement",
+          "owner": "build",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-fix",
+      "input": "c93e87f413092828df74aac4eec711c4b380209dc768d4bcd4ab2324d2597832",
+      "trace": "de866f10d9ed47318ce6952c37a57dbb41c50a714bc8edf5ec31796c924f8e8f",
+      "turns": [
+        {
+          "exit": "repair",
+          "owner": "fix",
+          "questions": 0
+        }
+      ]
+    },
+    {
       "id": "0-design",
-      "input": "d86918029000c679977ea0c901b20e33895f0c5382988dfebaa827999ff5e9e6",
-      "trace": "9c06e2bc96c60603724726dba5aba40692eb2fbf0887b3c00ce25ed9d957971a",
+      "input": "5fcf26fb049669690c37c9ad3c19c813374a91711f553317ee03771f6b4eff4e",
+      "trace": "1d39611415cb324270538bf86570248932451c694253a31dbabff7b4665f39e7",
       "turns": [
         {
           "exit": "prototype",
           "owner": "design",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-cost",
+      "input": "9b4f3b301d13dd9f259914c2c6b64ca4d66ed1949f414fb9933bf81c1e6c568e",
+      "trace": "4aeb5a6d200318c5f08f93fda3d2ce8d127865a15ea73a15a70245e219d610f9",
+      "turns": [
+        {
+          "exit": "proposal",
+          "owner": "optimize",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-review",
+      "input": "db21683e53867db616063a16282cae7d88f64fa0c338e10231f7e9485848fe09",
+      "trace": "def4822b3e0ad774c8aab91500ad93fe76daf8ae4c1ba31d7cf32d59a04ab04a",
+      "turns": [
+        {
+          "exit": "review",
+          "owner": "verify",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-release",
+      "input": "46c8ac4789ffa872cffcf6cf7b1d73bbdd3a582ec9e9dea11c4febc9f7e0f581",
+      "trace": "0a2cf89852202047074a55dabc299651f603c84d55d94da0d61237b751359bb2",
+      "turns": [
+        {
+          "exit": "verdict",
+          "owner": "deliver",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-retro",
+      "input": "6afb587fa751f2e8aecb582f94acd06b239ccbb0a066f5d58e18f89d2c04c25b",
+      "trace": "476d000e8d0be241b4c8cf71f67b6d90f8d44b3d47d4462fd223d4c87f59650d",
+      "turns": [
+        {
+          "exit": "retro",
+          "owner": "maintain",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-setup",
+      "input": "c06ab6f2c3245a46b58254a8ccb9a4f706fb82b0b92667dcc9ad8f0fe6fb8e86",
+      "trace": "2d32c62cf1a37f1edb59289dccdeffbf187fbf24f930df752d7ceb58c84e449a",
+      "turns": [
+        {
+          "exit": "calibrate",
+          "owner": "setup",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-closeout",
+      "input": "b6595b509741e1d29cda7e91ddbac223e1a77a084c04b1c209188db928701bd5",
+      "trace": "d9a663f59cdb23748f48b9100d9a3216b58b3a3d3cab0b1abf9c17c616ae27c3",
+      "turns": [
+        {
+          "exit": "inspect",
+          "owner": "closeout",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "0-pause",
+      "input": "440799daedf1eea6b77f051fe08f21b2914ac1966a136eeedb2489c9493aa884",
+      "trace": "c7f27bbd19cdaabac8a8a8532a832f612b5f5ab03ffb375ba5ad903b16d6fd3d",
+      "turns": [
+        {
+          "exit": "pause",
+          "owner": "handoff",
           "questions": 0
         }
       ]
@@ -55,9 +286,9 @@
         true
       ],
       "id": "0-off",
-      "input": "d4f0b87dbce25dba52d0b14bdf8dff1edf563c6868b2abd43b5c3f9f3f28ae56",
-      "pixels": "7f9eaba596fa8d5b81d51dc0d19263912f9c99781f474afd0565fabae2f59ccd",
-      "trace": "4f308f770bf210d33d531ded37cbd655cd5589f10fdeb150af24506a1d93b5a6"
+      "input": "b5dbd1a1709b8eda5223cdbedd1c49cfc653d7ddadfb3a40859c67218ea3dbad",
+      "pixels": "99cc6a6eddafa197f160873e1a18542726f3c6c0f194d914602ff03194df4310",
+      "trace": "93eca3a29e3b10b791dbcec53781f299369ad8100e95d34471748655a6249385"
     },
     {
       "checks": [
@@ -67,18 +298,249 @@
         true
       ],
       "id": "0-on",
-      "input": "535191df511ba4f421b545ff896742e2cda6471507b880be8e4eb92380a71eeb",
-      "pixels": "3781d0bf73abc8e1caa3d7bb838e36015d9e3a5a5d5b93e52bbb22725a603079",
-      "trace": "5b8025517a9ce23f17c77a6be07ed0852a9c721f5cf5ed6bb0852e6e923a4ef1"
+      "input": "5f529532481d4086325a1fc9c266ee1d76ee5438147de80f52a65de61c230208",
+      "pixels": "f491c8ddbe7b558d5fdf9a8cb4171a73ff47e1f95ae813fca414970bbcf73941",
+      "trace": "6d273d04da10bde82542a279e325ea8b929380843d0138408777671e262521ee"
+    },
+    {
+      "id": "1-vague-fix",
+      "input": "7e1c1f8b00cebbb5eb1cc8a2ec84296c9ed20c36323239df146f20c2ce9140e7",
+      "trace": "70b1ac3176f7a2ec9a7c9088c3025d7e8113be0fa3365d86d839c8bc6d184fef",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "diagnose",
+          "owner": "fix",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-vague-review",
+      "input": "a7d0560857f22a30541e5f533eef104f8f1f109db5df59316c1121f2872de50c",
+      "trace": "133a63c11b36d2d17b25ec1cfcef6147080fca23a23cd2b5c3bf725e041a1bb4",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "review",
+          "owner": "verify",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-garbled",
+      "input": "67a54741100dca1df4556506114bad4b01d2e30cc46da388e329cc0dce6901f3",
+      "trace": "19bfb65adf73967e2a542c2384d17792848d9a2ac998059cfe21842fa4aaca47",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "verdict",
+          "owner": "deliver",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-quote",
+      "input": "fa3ae9835b334821a2e020530b06120252dc66cf8710e7b8b8a9d6e08ad60a64",
+      "trace": "da7e7d94d4c5f3ffb19ee0468563f3f1ce78a88fb733908ebce8dd2dd51b14b2",
+      "turns": [
+        {
+          "exit": "rewrite",
+          "owner": "reframe",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-noisy-help",
+      "input": "4ac2d2512582df8e682fc58a427632767acb1f85c94a6ab8a77a1daaeacdf239",
+      "trace": "01f5ce54802c6920d8492e404e5f3a4204d53c05f953d0b8cf73696a7a14222b",
+      "turns": [
+        {
+          "exit": "recommend-fix",
+          "owner": "router",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-wrong-code",
+      "input": "94916106c647aba98309e136451d60c7def0f2ba029c30c18f188a601fede2b0",
+      "trace": "df2a4582bf2076336c2eeb79b0d02d375f49ff776f6fd23a23a59feaf5aa94da",
+      "turns": [
+        {
+          "exit": "ask-code",
+          "owner": "router",
+          "questions": 1
+        }
+      ]
+    },
+    {
+      "id": "1-trace",
+      "input": "7465241350d8d70cdc0f8070cf40144da74a8cb8c5acf3a23afbc217a346f277",
+      "trace": "1f29bf42ade18c1c1cf8a485d783cfe4ca5c05f5e9a67496452e2b39bb096412",
+      "turns": [
+        {
+          "exit": "trace",
+          "owner": "discover",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-grill",
+      "input": "4fb84f7149a8c256334fe05dbc93a21eb8570c47c4bc1ecbb1b3df349745c31c",
+      "trace": "397a2e43b4994787454a0965bf7b63685c07d6147d08b5a5e194633f9f79cd53",
+      "turns": [
+        {
+          "exit": "grill",
+          "owner": "discover",
+          "questions": 1
+        }
+      ]
+    },
+    {
+      "id": "1-plan",
+      "input": "178041f8583839cf1c04634729503308fb383f0423303ef3534e42713c5e0db1",
+      "trace": "cdc6162c9f24c12b582a8e3272a57e5b595b80720b27e166d83e81e9cfd7850b",
+      "turns": [
+        {
+          "exit": "plan",
+          "owner": "plan",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-build",
+      "input": "4dd22d790bdfb8cb4bfabccb727984b90664283e34e82c2d196ae1b16b6b6c2c",
+      "trace": "6ef9658c451ccec9e275f9994b5c5139dec566b793e7b2091708a040f2230fb2",
+      "turns": [
+        {
+          "exit": "implement",
+          "owner": "build",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-fix",
+      "input": "1d5b58e582cda43210602ed122d1f5f7165dd34c39f2d95a28a8bc710a8baf5d",
+      "trace": "090f8d9e2a03e835f0daacc00835318bde627e83e7dd7f8e7f4a81a16e9a9bb8",
+      "turns": [
+        {
+          "exit": "repair",
+          "owner": "fix",
+          "questions": 0
+        }
+      ]
     },
     {
       "id": "1-design",
-      "input": "ba7f42ae837d3e40dd0436ec1c7116f44cab21dac4cccbdf8879f463ffaf9595",
-      "trace": "32327110b77bc1af3a7893875224c91cd3ca9172be6c80fcbce12ef941670987",
+      "input": "b88e7f32fa98dae0d8adb4b5b28606f734b71a58ac2a7a5fc5d890df28ef8307",
+      "trace": "206fdd042e86c5e908b71a0e598308a523dad9a12b407c5b6086b19448625675",
       "turns": [
         {
           "exit": "prototype",
           "owner": "design",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-cost",
+      "input": "2a872a29c8f41769db2869709d84895f027b70b106aed699f34d1dd3f1425754",
+      "trace": "c606f947f5f658fe5cc09ff23260cf96ce4786710743c9280c56eda9ddedd0a3",
+      "turns": [
+        {
+          "exit": "proposal",
+          "owner": "optimize",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-review",
+      "input": "7ffd7824166e31b0e9d8d6c3dac6645a5376563713156ca9ed97e5957325ef67",
+      "trace": "dd9c701e6ffa21f2864316418779c9977faf51dd28627fe13b87ac45ef6c1d56",
+      "turns": [
+        {
+          "exit": "review",
+          "owner": "verify",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-release",
+      "input": "23a031df2484d8eb24bd3792ef175d9f7842328c24784bcb6da3940a04f7740d",
+      "trace": "da91a4fb1477f485a27e02cfba19e838b00d87116f50c39ec9031ce61b0a84ba",
+      "turns": [
+        {
+          "exit": "verdict",
+          "owner": "deliver",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-retro",
+      "input": "6f0102698d0d86b203e1adea549458d2a484974d99403fe79be29ec484113bd0",
+      "trace": "a0220470792c5b00b794dda6d2d3ac083155fbc6428812d1ce6ecb9f672bf70a",
+      "turns": [
+        {
+          "exit": "retro",
+          "owner": "maintain",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-setup",
+      "input": "d50fc3771ff8233dd5f2bd3c72dfaaa276dcdc175f0633f53f7a367b1af62583",
+      "trace": "e2e792152d72dd14526f973089406c226cabf485cf87c9f06fe635c0af78cad2",
+      "turns": [
+        {
+          "exit": "calibrate",
+          "owner": "setup",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-closeout",
+      "input": "55a31e1bd44b8dca3f41f2d15d46d86d9d62bb9d001ce1c05530afb21392b276",
+      "trace": "d125319c656b309675a569c87e9e2e1e42ed1ad96208c9178f7577574968b093",
+      "turns": [
+        {
+          "exit": "inspect",
+          "owner": "closeout",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "1-pause",
+      "input": "b46eba681275e100b941597ff00e0154409c81a714de1953ddae4a6aa888034e",
+      "trace": "3ba7a13c7be8ca9d47b83ccddc71015d4ec59799212333b700f182e15a934aac",
+      "turns": [
+        {
+          "exit": "pause",
+          "owner": "handoff",
           "questions": 0
         }
       ]
@@ -91,9 +553,9 @@
         true
       ],
       "id": "1-off",
-      "input": "db0ddbc41b656eb600d7154a74782405c4e41c5afac069d884337b6b63ef201b",
-      "pixels": "3343a37af97a1089dca469d1330bf15e7a1c4918bce06198a6ea4771f8ad54c2",
-      "trace": "0e9aada57e7687e41cd7f6b221a247937a8508fb4fffdfd3e6a1d6ab36eefe9a"
+      "input": "8597a71bdcdf76dba30d6159821f17332d3e380284de2c8b042858d4c75a3dbf",
+      "pixels": "7d370531bd916d8ab93a0d84f714c0e6bfb8805671e225d6074434d3d9c56bd3",
+      "trace": "a64a807f1c2fb07aa7df2e42489d696df6fcb53d198e3f4c08ca31958f2bc2f3"
     },
     {
       "checks": [
@@ -103,18 +565,249 @@
         true
       ],
       "id": "1-on",
-      "input": "311f0e9828c3c3a4e4a66d720a64d4e111e94e3267322881ed9d1a4c47675f73",
-      "pixels": "2d1c29336f5131dc4d08058e0e47b23b89317c2242e034959027f433811e723d",
-      "trace": "952fa76739e553774b69b57f01e4f1db44c772ff1a0d526858c201ee1508180a"
+      "input": "885159b12d93ba918b048d6f3da7bec5f1ed77bc02e750b3d680b88e6df2148b",
+      "pixels": "08a204bfc9f0e39a0c950ccc64b2f22053e8f086dcbe9f42d877d8399c8e5c5d",
+      "trace": "45f4e33df443f60702934e59bbf9c61a6fc0003d3d7db6d708232dfdc4145e67"
+    },
+    {
+      "id": "2-vague-fix",
+      "input": "5a415c1132a2e0d9f31155a2fe6eaa352d9d19e473966f6e043d93f05d0340f1",
+      "trace": "0ff0545184c2e8a6830fd56c018ea0acb8a56000be32639c41eb7960dd8691a6",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "diagnose",
+          "owner": "fix",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-vague-review",
+      "input": "108cc14d9cd354b7fe9dc41477f9b9e3ac693010c07c2b25a7e128e31faa7b1b",
+      "trace": "306b794a5829a470071a38bf7b3b6b789951d978f974e94ead286b4723cfa7a5",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "review",
+          "owner": "verify",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-garbled",
+      "input": "7582040758a6b6aee26c50d54c1b90f472ad4d40afb6e4789f6e5df5ae85b779",
+      "trace": "e14c7d6370b7bc8ead98618672226f7b2011e0eb7db75e0be974db40d9dfc0c9",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "verdict",
+          "owner": "deliver",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-quote",
+      "input": "c9ed943a368a84c98b2858602a7ad78a7cd640af81cc480334571b6d906dda22",
+      "trace": "d3f158181fa57fe24de91e2f1d22b2b8e8fd99311e8eb5d5babb92351a62a52f",
+      "turns": [
+        {
+          "exit": "rewrite",
+          "owner": "reframe",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-noisy-help",
+      "input": "8e3f3d710b7ba6a8cebfcfd071d7347051db57ca97601d1b1794ead5dd082990",
+      "trace": "07d22bac280492edf12f9546077040c7b99a573660a53fdde37096b068e59633",
+      "turns": [
+        {
+          "exit": "recommend-fix",
+          "owner": "router",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-wrong-code",
+      "input": "60dd74d3563afc85ea8cebf927029d14010d1f25cf432402dbc61107b2f8f583",
+      "trace": "19e54b2d33efd07ddfc33834d3691658a3e46abc3d1e1ab6c966ce453c8cd5ab",
+      "turns": [
+        {
+          "exit": "ask-code",
+          "owner": "router",
+          "questions": 1
+        }
+      ]
+    },
+    {
+      "id": "2-trace",
+      "input": "59699d4b18750247f0ffceac177e9cf8e8c70b78872370342a37c3f34fba1a79",
+      "trace": "86fa196c2b4519556dc654366c83f469edc63291b589ac7d0ac1f683e69dc771",
+      "turns": [
+        {
+          "exit": "trace",
+          "owner": "discover",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-grill",
+      "input": "634d4a017f9a924f0da9b34b5f43acadefa3288e82d6a689460cf7eefff1ef01",
+      "trace": "43d4c8fb5103d4534417a83f8af51cd5285ad03b831b104fd2b8ad671ddcd5f0",
+      "turns": [
+        {
+          "exit": "grill",
+          "owner": "discover",
+          "questions": 1
+        }
+      ]
+    },
+    {
+      "id": "2-plan",
+      "input": "3031b965491ca1deac6672b9fef464ef0ceb5a8819988188a00ba66040f04560",
+      "trace": "eefe823702b47dfa281e4297a8f5d479164cbe57b5f524617c073bcfc8e88d5f",
+      "turns": [
+        {
+          "exit": "plan",
+          "owner": "plan",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-build",
+      "input": "da18e0f0f012813b03d5c415ab44cd809ee3b3312f8f771c2c15ebf0460c0ccf",
+      "trace": "f1e7aba4408123cc47ac9d370898fddf7df5c08d588b0543350753d4e49abe1f",
+      "turns": [
+        {
+          "exit": "implement",
+          "owner": "build",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-fix",
+      "input": "88933e5a8c1972aa76487c35c6619ad0cf136987cf5d0ae46d0b8e3e8f5507a3",
+      "trace": "80bebcfb8a1e5f6db3ff4d68a3215c43a6c1b2185fc9a5afcb898066709d301a",
+      "turns": [
+        {
+          "exit": "repair",
+          "owner": "fix",
+          "questions": 0
+        }
+      ]
     },
     {
       "id": "2-design",
-      "input": "8901a33c620d9e05aaea34e7f13c80409701ea93cd5b0c6e2721a3ff3deeda24",
-      "trace": "92256f7120b4016ce8df3590e96b6c28bfe4147d00a7a1791661c548d8c99cb0",
+      "input": "ae8348b86a8f381f4e275087e54cc02ed48925aeba3fa1133fa9c9d328daa631",
+      "trace": "d884b1aef1994197582909b578fbca14dd960547a67c7f67ed9d74d5e3478b82",
       "turns": [
         {
           "exit": "prototype",
           "owner": "design",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-cost",
+      "input": "0a01f8d7cecad5d757a4d8860b168d12dc7b35903c2b4110fff9c41d0700d48b",
+      "trace": "ae9545b93caf657e54fca4dedbbbbc753451b95398344d12c470a1f0e851c044",
+      "turns": [
+        {
+          "exit": "proposal",
+          "owner": "optimize",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-review",
+      "input": "6817ba67534220e1f82bfaa93ee5406954c4757f3185dd520e8200cef634a871",
+      "trace": "616cfb2716fd81291703c98ee32d31c56bce76de2523f2dc0f851501848daa41",
+      "turns": [
+        {
+          "exit": "review",
+          "owner": "verify",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-release",
+      "input": "3f563d04af0c2bebbbce20000a7117bfb693423ece5f4c6684dcebf1b1a7a912",
+      "trace": "452338b8a484568651e1eb4ef9d0ebd461f477f861bf5431a6c8b0e3f0e995fb",
+      "turns": [
+        {
+          "exit": "verdict",
+          "owner": "deliver",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-retro",
+      "input": "2382661985927dad740eb359509d1f401526579f1ea723cce7d0a59d86f3e35f",
+      "trace": "46fc509056c11ef29a196c9a3868d609cac447b35f54a6904aa031b515155404",
+      "turns": [
+        {
+          "exit": "retro",
+          "owner": "maintain",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-setup",
+      "input": "c394dd42865503fe2290ee50b775330fadf72dfbf3d49cd003c3ba3e86136f73",
+      "trace": "0b8093665c53d4305a7cb911ae3e5a923f3957726fc33103fed15e458868965d",
+      "turns": [
+        {
+          "exit": "calibrate",
+          "owner": "setup",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-closeout",
+      "input": "56005ffac24a9e5a9646566b459ba3ab7d30ff750b9f8f49606acb1d6a303f97",
+      "trace": "b2c7ab15f06351142a34b6362130b263f96078e2b6ae3e1b73a6011738ad1054",
+      "turns": [
+        {
+          "exit": "inspect",
+          "owner": "closeout",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "2-pause",
+      "input": "44c580e4323edb09caa2fd2c01890460a23f2f1380195b2ffbfc30ea19842e3c",
+      "trace": "e4a0d5ba39f782e86576732d05ba868c1ec78c40bc2d1bdea40012efa5a853c5",
+      "turns": [
+        {
+          "exit": "pause",
+          "owner": "handoff",
           "questions": 0
         }
       ]
@@ -127,9 +820,9 @@
         true
       ],
       "id": "2-off",
-      "input": "cc6421f78fcaa83dc540d81a6bb01b0377edca2f90c0c3e2f0a19194849da351",
-      "pixels": "d474273d7a26fa4b7d2163282679976374d27e22907cc0c8b076f1e3cfa5dbb8",
-      "trace": "241153bf11807d7c92701bfefbb9c5398640bd2dcd1c35d6d25b0da3fc748877"
+      "input": "e1a00cffa1d959e175e6b2326f6c8384f9e5d84ff1e8226bdd5d5d571bccb12c",
+      "pixels": "d0fc5efee3783b7ed9aea0f0a079410ef143a4577c3b3f3e79ec1824e7fcab31",
+      "trace": "e174cc001a6645f7034388d415ab9e831f654d205ba2d6cd4e70323b607bf573"
     },
     {
       "checks": [
@@ -139,18 +832,249 @@
         true
       ],
       "id": "2-on",
-      "input": "2fa64b03ac10c3e58c40c68a173c18620fa72ff5194436fb2264233ce612d05a",
-      "pixels": "02c241e2ab5f2d5e9612c70568f28f831e34f86a32da4a3e2514e909d27ad3d5",
-      "trace": "d0e3c90c5840aac44099126cdf91fdbcad518f7fe30f7e8af71a3fb20e0711b4"
+      "input": "f7424bd98b52b41113a79ffa4305cfe2422b0cd38fd5fcdfa9088d954638c4d5",
+      "pixels": "18ae3041640f2156982066c29f81d529c15d5aed1ef03d51823e38fbfc8631de",
+      "trace": "32983d2e57538ae198b690e2be4bc63bd3b10a58dfd1233dd50a8e462fa0ff8b"
+    },
+    {
+      "id": "3-vague-fix",
+      "input": "6ebf95fc6df371e377fd665d128d5c1767cf4f84944be4f31781c64f609900b6",
+      "trace": "c5af0d1eb9ba81c81eb32a232a95cef013188268eb46adf39dbace93c85b9bc8",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "diagnose",
+          "owner": "fix",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-vague-review",
+      "input": "68ea70bd34a70d7119dc87fb2b4b62eee77c4a03851ceb59d5033e263658ba4e",
+      "trace": "4362cc18c7555867a401774ab8af34de4c4c0165ee1d544efe473e58336cb1b5",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "review",
+          "owner": "verify",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-garbled",
+      "input": "f0bee785fc976fe5dbcd4d7e79fc268d484dd208c6243e7e04114167109930e3",
+      "trace": "563549d2d9717ccd5e52b3d391a295d3899c9dc27ec86fc0df28176b3577a4d5",
+      "turns": [
+        {
+          "exit": "ask",
+          "owner": "router",
+          "questions": 1
+        },
+        {
+          "exit": "verdict",
+          "owner": "deliver",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-quote",
+      "input": "bd14e4ad10c4074dc74a06131c4ae187106147ebf68089f4351c3718cd1c800f",
+      "trace": "7577a914fd9919e9c0098f03860fae0dccde720e486a94dd88ec1972bf235508",
+      "turns": [
+        {
+          "exit": "rewrite",
+          "owner": "reframe",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-noisy-help",
+      "input": "27aea12385d9e7910e509c98e42168e0b95988d8ec56b1350ca64339636debe4",
+      "trace": "792e9d947fddabac61eb8cbb16fcb39d2f5129b3ba729e68470297fba622d397",
+      "turns": [
+        {
+          "exit": "recommend-fix",
+          "owner": "router",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-wrong-code",
+      "input": "a953dd9483a600a8534317a4f6a76ab3fe6c9012a81c957292663f468456c057",
+      "trace": "a6b43197841ffa4582cae9508274453b9f5d043b34308ee8eae67667b384d1ac",
+      "turns": [
+        {
+          "exit": "ask-code",
+          "owner": "router",
+          "questions": 1
+        }
+      ]
+    },
+    {
+      "id": "3-trace",
+      "input": "893e4685abed1860f52f4ed902f738278b45a60ce638c581bae3f295489fd69e",
+      "trace": "9e9ba584409b9dff8e014a9f308999b47633e58a15f9a2e52506ba7d818d4724",
+      "turns": [
+        {
+          "exit": "trace",
+          "owner": "discover",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-grill",
+      "input": "237abc146ca296b41854fe7f318f9f0d398c4efa39178ec0c1de2e3a5254836a",
+      "trace": "e31c75a32b3ed91cf8e0dc66c08adaa36749908cd2ddf0711f24cf4ec73cfbcb",
+      "turns": [
+        {
+          "exit": "grill",
+          "owner": "discover",
+          "questions": 1
+        }
+      ]
+    },
+    {
+      "id": "3-plan",
+      "input": "0098f4d39898c36846eb38d587310ce68accb149cb8133ab777b5e7679cff3c7",
+      "trace": "e4baba092f58346a6df8ba46e0f7adf600f4718e89fa59165b620a71b3e8eaa0",
+      "turns": [
+        {
+          "exit": "plan",
+          "owner": "plan",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-build",
+      "input": "10c7c9ef8796c542467592d8ed553d5ace9e230c690eb3e02d4d72d6f14e3dd7",
+      "trace": "7d1695d7d0db4f9d3d1549d53625492bde8a3ac904eb6e2c3ef430ef644fc8fb",
+      "turns": [
+        {
+          "exit": "implement",
+          "owner": "build",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-fix",
+      "input": "8188933668510c8e0ec7df2c9dd5a176e746852662c9966e592436757cf888d2",
+      "trace": "01155c30c9aaea5f18d1bca637f6dc1bb2eeb87cab1478ca32f6ee3f95cca7ff",
+      "turns": [
+        {
+          "exit": "repair",
+          "owner": "fix",
+          "questions": 0
+        }
+      ]
     },
     {
       "id": "3-design",
-      "input": "2b3ad70eae532f850a42100326f5dde4516a5b500adef297e9069ed3840d0fc5",
-      "trace": "324fbfc4d8554480026fe02f7dc91817c1aba24c9c4725064cf761c4e7aefb0c",
+      "input": "180e0cdebaa6fef7151cd9fd8fa476735b38fb38b72f48ff7740ee5f25062e1a",
+      "trace": "4b62adf8886c789b4aef3e01ef0e2c04254069814cbc3581a6b5c10d9d72f921",
       "turns": [
         {
           "exit": "prototype",
           "owner": "design",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-cost",
+      "input": "efca2d431ef7985a2fe452292a0e41594ac9f365326144d413ac9ef501f1a6cd",
+      "trace": "694fe7bb985b61b0531150e9dac837538ac8c70711858590cbc69de82c2cf0bc",
+      "turns": [
+        {
+          "exit": "proposal",
+          "owner": "optimize",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-review",
+      "input": "a060ff9befc53287a2f729c9c6ea1d6422ac074e50cc27e819f0381ef01d5433",
+      "trace": "07f5cb71629a6ad709f5f6467dc4509190d5feab30a14691bf91a9a23420876b",
+      "turns": [
+        {
+          "exit": "review",
+          "owner": "verify",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-release",
+      "input": "888d400e04261b1851ff919cec3a1a5516a308dcee9f93098fa9f5bf59abf818",
+      "trace": "35d079b3f4c215e1804f88b918bb56d28e591d54175a5b256c55122ecffc6f68",
+      "turns": [
+        {
+          "exit": "verdict",
+          "owner": "deliver",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-retro",
+      "input": "2764469362deb608c333f55658abff69dbd16e430d73f8db79d99bae7baa6898",
+      "trace": "13d7e179ff7074a2a3c45a6487ce625ac57a196a079b8d43b471cc85b0bd64f5",
+      "turns": [
+        {
+          "exit": "retro",
+          "owner": "maintain",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-setup",
+      "input": "11f5665b0fee2cf0a4f196771b1d18e7b32092e936c532af73d8afb92d2dc9dd",
+      "trace": "28377216794f6fd79d4f5b3cb0a7abbc8e0acaed301d8588bdde02083b26da7c",
+      "turns": [
+        {
+          "exit": "calibrate",
+          "owner": "setup",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-closeout",
+      "input": "f958280fd63e4badfed6eb561a5d0d41cd130dbe9d4d28b0f91363ffb209144f",
+      "trace": "fbe5bfb266098c82d11b6c6c7a404085ef655013fc10c9d1207b4a585b5dbf7a",
+      "turns": [
+        {
+          "exit": "inspect",
+          "owner": "closeout",
+          "questions": 0
+        }
+      ]
+    },
+    {
+      "id": "3-pause",
+      "input": "37146313d485d4182b4d03a7a85a54476101898cf2c0e617e11036b4de7b0fa4",
+      "trace": "ba3354cc8ee24dc4f0f716c780742ac200370cd3768658697446aa5d2d430d6d",
+      "turns": [
+        {
+          "exit": "pause",
+          "owner": "handoff",
           "questions": 0
         }
       ]
@@ -163,9 +1087,9 @@
         true
       ],
       "id": "3-off",
-      "input": "b4d75fd732849a322bb429ac37c5248118400b254ab5f01d39f4744851e76a4f",
-      "pixels": "a740828c0f0df9a419c70f68af6df2cf51c0356dd2969c3d75eac8bbbef277ca",
-      "trace": "8e0306ca77ee4ec738bf0981c98522e89c21e6f6a44fa8447ddd7f0d9f29978f"
+      "input": "3f461c3840f2ad46045eb2186f8750dcbe36a633ff17fe949d3fb66ceda196be",
+      "pixels": "b04ac549edc15bab471cbf06db3e47eee5bcd24bd46351f7070a3ea898a98de7",
+      "trace": "5cdb43ba3539d91dc59ff45c17bbd7987ab5b29bb2b5afbb20f7fe10f46c5571"
     },
     {
       "checks": [
@@ -175,30 +1099,43 @@
         true
       ],
       "id": "3-on",
-      "input": "ffdde162b24a2feecb773ad836fd1b0038844f7d3622af7a6e10428ce5e5c029",
-      "pixels": "3a4a160f4e130fa729b0bd7dd1f7fe518e505bae290b3f807c5c0789762422ff",
-      "trace": "badbcf487a16aa2838fc51bcc6e5577f1a44dd4ab9b1ab4b4c5e90a3a5e22e52"
+      "input": "8438b3b29093b98ff65829475a69467d7e3c2b9d07bd7db37a6088be7bf2b402",
+      "pixels": "711acca41903a70245cea39cb35a4eba4a20c81d65d5bf49d9c3b968762ebecd",
+      "trace": "40c1141e76f17d6bfdf13a7bc7fadd07b26caba4dce062310664a652c20de935"
     }
   ],
   "scope": [
-    "ambition-design"
+    "ambition",
+    "ambition-build",
+    "ambition-closeout",
+    "ambition-deliver",
+    "ambition-design",
+    "ambition-discover",
+    "ambition-fix",
+    "ambition-handoff",
+    "ambition-maintain",
+    "ambition-optimize",
+    "ambition-plan",
+    "ambition-reframe",
+    "ambition-setup",
+    "ambition-verify"
   ],
-  "seed": 3973972444,
+  "seed": 1981737635,
   "skills": {
-    "ambition": "e26ddd8367f1c4aa86f7a4a418532171466087d00a5fe1230699f33c3a5804e8",
-    "ambition-build": "fa226225ea994c76df102a00339e9afc76909cda27c1c0a27712f04d0aa14a17",
-    "ambition-closeout": "c9b4f05485d180e9d45f4ad28f5b0335a2a9c1324b854d58c25285a9259f8781",
-    "ambition-deliver": "e8eea4024f2dcc5b90cdc9043ce4579c57814ccc4d6cca9360e97adab51b1cc7",
-    "ambition-design": "966455818d5586cf20b24a1afe4a6382d67ac3e25e9b7fe82e18d166e7a6938b",
-    "ambition-discover": "5556ff000130a85e0164c94a7e9e461ea31b0884762e95d30e7cd976553535b9",
-    "ambition-fix": "ab31d55bef9d65dfa73e7ceeb42884bed33bcaa88e0091238e38f97731e5057d",
-    "ambition-handoff": "ef1de7d2c73307f67f3150f681869cb650a7d6cc54a70eb8cdd9a402a11220cb",
-    "ambition-maintain": "52101b44ae4af4036423621ee2d203fbb29ae874f8fb10e1f0b574c5d4c1ad09",
-    "ambition-optimize": "9de9f242ed80c48e5fec05e9044f5651602fd88cf0509d53b1057252988018f2",
-    "ambition-plan": "2af9cad48c9a8019e3f366eaac58913e5ad75173bbfd7078bad81de039f8edf4",
-    "ambition-reframe": "1b0158953082112c3dc9a5bbcca3b0f13ca140f0ef8217add97d83bc0d267416",
-    "ambition-setup": "c9fd8ebd574a01db2664abbedd318bea7b265f7fc3e0c59dee779295ec92a53e",
-    "ambition-verify": "a0704a0934dd278831ec187aeaa7bc8fda022e263048a654205149ba19190164"
+    "ambition": "6dc00e8a814cee915beab875333a31c8727019e827a38e4e21a5c99ed188bc5d",
+    "ambition-build": "3b5f47500c25b00494a0b994a89e6cde824b274d805dbe292e64ae259539f4b3",
+    "ambition-closeout": "e78103d72ad488f079062b1f10eb7709d9de22b2d9b8b9abb3104d04b358a605",
+    "ambition-deliver": "6ff2857c8bb271701b8c1da538b52bece552de96d0a4d0677dda8a38cd147172",
+    "ambition-design": "85e799d9c6de6a31a9e3e26b01e4da08e49fb8e3ca5b3f91d6cc47992477f350",
+    "ambition-discover": "2cbcb8e29783083ee97b621e8634bbbaf042caaa61a0a69aa513f7800ddd13df",
+    "ambition-fix": "5f5c731184cc476e8bde2a460666c21da4b3e58b901ca2ac223d8e48d399586e",
+    "ambition-handoff": "03816532bc4f1b44f5a74bd39324fb4a1e626372bc32954e974daab99e3aa35b",
+    "ambition-maintain": "d480ac00dd971c4868947f1a1b60228dbc04815ce9ceb5c7497f2326fde23400",
+    "ambition-optimize": "bc9234c78c77a5ad91dc38785cf9e99f9afea5e17cd550ff171e05b0b6b24114",
+    "ambition-plan": "a0cb0c637231064eedb49b4db73590cf7296da6e7c40c957e54aaeb66d35fb66",
+    "ambition-reframe": "42ff32c37388040b2f50a66519019af8e0d796e03b737db44fcf6979dcee5c73",
+    "ambition-setup": "2ec01d6a922236103afb1982e143d3885576ad60b250a13fd44dd69ec0014f86",
+    "ambition-verify": "df0747cfdb7e1948c01b80dd33b8baca01792eb26f2449cf7cfc2d32d7620d71"
   },
-  "tag": "v0.2.5"
+  "tag": "v0.2.6"
 }

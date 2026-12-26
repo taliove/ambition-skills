@@ -56,6 +56,25 @@
         "ambition-verify": "a0704a0934dd278831ec187aeaa7bc8fda022e263048a654205149ba19190164"
       },
       "tag": "v0.2.5"
+    },
+    {
+      "skills": {
+        "ambition": "6dc00e8a814cee915beab875333a31c8727019e827a38e4e21a5c99ed188bc5d",
+        "ambition-build": "3b5f47500c25b00494a0b994a89e6cde824b274d805dbe292e64ae259539f4b3",
+        "ambition-closeout": "e78103d72ad488f079062b1f10eb7709d9de22b2d9b8b9abb3104d04b358a605",
+        "ambition-deliver": "6ff2857c8bb271701b8c1da538b52bece552de96d0a4d0677dda8a38cd147172",
+        "ambition-design": "85e799d9c6de6a31a9e3e26b01e4da08e49fb8e3ca5b3f91d6cc47992477f350",
+        "ambition-discover": "2cbcb8e29783083ee97b621e8634bbbaf042caaa61a0a69aa513f7800ddd13df",
+        "ambition-fix": "5f5c731184cc476e8bde2a460666c21da4b3e58b901ca2ac223d8e48d399586e",
+        "ambition-handoff": "03816532bc4f1b44f5a74bd39324fb4a1e626372bc32954e974daab99e3aa35b",
+        "ambition-maintain": "d480ac00dd971c4868947f1a1b60228dbc04815ce9ceb5c7497f2326fde23400",
+        "ambition-optimize": "bc9234c78c77a5ad91dc38785cf9e99f9afea5e17cd550ff171e05b0b6b24114",
+        "ambition-plan": "a0cb0c637231064eedb49b4db73590cf7296da6e7c40c957e54aaeb66d35fb66",
+        "ambition-reframe": "42ff32c37388040b2f50a66519019af8e0d796e03b737db44fcf6979dcee5c73",
+        "ambition-setup": "2ec01d6a922236103afb1982e143d3885576ad60b250a13fd44dd69ec0014f86",
+        "ambition-verify": "df0747cfdb7e1948c01b80dd33b8baca01792eb26f2449cf7cfc2d32d7620d71"
+      },
+      "tag": "v0.2.6"
     }
   ]
 }
