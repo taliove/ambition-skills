@@ -66,13 +66,13 @@ python3 -I kit.py check "$project"
 
 <!-- baseline:start -->
 
-**v0.2.2 · a paper airplane · a bow on the handlebars** · [当轮证据](evals/latest/report.json)
+**v0.2.3 · a paintbrush · a flower garland on the front basket** · [当轮证据](evals/latest/report.json)
 
 入口对话：76/76。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
 
 ↓ A / B / C / D
 
-![v0.2.2 · a paper airplane · a bow on the handlebars](evals/latest/pelicans.png)
+![v0.2.3 · a paintbrush · a flower garland on the front basket](evals/latest/pelicans.png)
 
 <!-- baseline:end -->
 
