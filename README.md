@@ -66,13 +66,13 @@ If the command is missing, check the working directory, reopen the session, and 
 
 <!-- baseline:start -->
 
-**v0.2.1 · a sunflower · a star-patterned frame** · [Round evidence](evals/latest/report.json)
+**v0.2.2 · a paper airplane · a bow on the handlebars** · [Round evidence](evals/latest/report.json)
 
 Router: 76/76 conversations. Visual checks: 0 improved, 4 unchanged. Left: baseline. Right: Ambition.
 
 ↓ A / B / C / D
 
-![v0.2.1 · a sunflower · a star-patterned frame](evals/latest/pelicans.png)
+![v0.2.2 · a paper airplane · a bow on the handlebars](evals/latest/pelicans.png)
 
 <!-- baseline:end -->
 
