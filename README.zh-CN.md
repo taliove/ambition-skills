@@ -66,13 +66,13 @@ python3 -I kit.py check "$project"
 
 <!-- baseline:start -->
 
-**v0.2.6 · a golden key · a striped chain guard** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.6/evals/latest/report.json)
+**v0.2.7 · a wooden spoon · a bow on the handlebars** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.7/evals/latest/report.json)
 
 入口对话：76/76。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
 
 ↓ A / B / C / D
 
-![v0.2.6 · a golden key · a striped chain guard](evals/latest/pelicans.png)
+![v0.2.7 · a wooden spoon · a bow on the handlebars](evals/latest/pelicans.png)
 
 <!-- baseline:end -->
 
