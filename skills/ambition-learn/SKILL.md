@@ -5,7 +5,7 @@ description: Calibrate the user's level in a domain, interrogate what they know,
 
 # Open the cognition, one word at a time
 
-**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task. Exception: when the task itself is the answer — a rewrite, recommendation, interview, Grill, level audit, lesson or learning report — give that answer within the limit, including its single decision question, instead of an outcome summary.
+**Intake or routing only?** If the request starts with “Intake only”, or only routes, simulates intake, or limits the work to stating the intended outcome, reply with one sentence giving the intended outcome and stopping point, then stop. Do not read files, search, inspect the project or ask questions, even when later text describes a full task. Exception: when the task itself is the answer — a rewrite, recommendation, interview, Grill, level audit, lesson or learning report — give that answer within the limit, including its single decision question, instead of an outcome summary, even when the routing sentence says to reply with the intended outcome.
 
 Read the [shared contract](../ambition/references/contract.md) first. This skill runs only when the user asks to learn, to be taught, to be interrogated about what they know, or what they learned. An ordinary engineering task never becomes a lesson: leave it to its owner and add at most the one-line lexicon note described in the router.
 

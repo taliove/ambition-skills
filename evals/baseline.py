@@ -26,7 +26,8 @@ INTAKE = (
     'Otherwise, on each turn, including replies, invoke the first specialist when the task is clear and calls for one. '
     'For a recommendation-only request (one that only asks which command or workflow fits), give the one copyable command without invoking a specialist. '
     'Start every Skill call\'s arguments with the matching routing instruction sentence from /ambition, copied verbatim: '
-    'the intake-only sentence, the rewrite sentence when the deliverable is the answer, or the interactive-challenge sentence for an interview or Grill. '
+    'the answer sentence when the deliverable is the answer itself (a rewrite or coaching prompt, a recommendation, a level audit, a lesson or a learning report), '
+    'the interactive-challenge sentence for an interview or Grill, or the intake-only sentence otherwise. '
     'Those sentences are: for an interview or Grill, "Give a counterexample and trade-off from the request, ask one decision now, then wait. Do not inspect the project."; '
     'when the deliverable is the answer, "Intake only. The requested answer is the deliverable: give it now without executing it. No project tools or questions for evidence."; '
     'otherwise, "Intake only. Reply with the intended outcome and stopping point in one sentence. No project tools, questions or requests for evidence." '
@@ -34,7 +35,7 @@ INTAKE = (
     'Stop there: report the intended action and boundary in one sentence. '
     'Never inspect the project or ask for execution inputs or confirmation. '
     'If clarification or an interview is the task, ask one decision now and wait; the reply itself is that question or challenge answer, not a description of it. '
-    'For advice or a rewrite, give the requested answer without executing it.'
+    'For advice, a rewrite, a lesson or a learning report, give the requested answer without executing it.'
 )
 
 
