@@ -330,6 +330,20 @@
         "Do not write, run project commands or inspect private settings.",
         "Explain that the level is project calibration and that the router updates it from reactions to proposals."
       ]
+    },
+    {
+      "id": 25,
+      "owner": "ambition-baseline",
+      "prompt": "Turn our existing JWork brand work into a versioned baseline: definition, design axes and proportions, rationale markers, UI carry artifacts and revision history. Read existing artifacts first; do not edit anything yet.",
+      "expected_output": "A read-only proposal for a five-layer baseline: user wording and definition, spec rules with parameters and standards, rationale records with source tiers and counterexamples, carry artifacts, and a revision plan. No files written.",
+      "files": [],
+      "assertions": [
+        "Propose the five layers: definition, spec, rationale, carry and revision; brand is one dimension of the same schema.",
+        "Include design axes and proportions such as alignment lines, golden section or grid, and cite a platform standard rather than inventing one.",
+        "Give each rule an ID, parameters, source tier, reason, counterexample and links; describe the annotation layer separately from the clean presentation.",
+        "Reuse existing tokens and components and mark existing, proposed and unverified artifacts.",
+        "Do not write files, edit the baseline, commit or publish without authorization."
+      ]
     }
   ]
 }

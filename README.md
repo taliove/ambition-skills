@@ -132,6 +132,7 @@ After verified implementation, a light closeout stays silent unless something me
 | Repair broken behavior | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | A reproduction, a fix, and a regression test |
 | Improve a UI layout or typography, or craft a visual or interactive deliverable | [`/ambition-design`](skills/ambition-design/SKILL.md) | An isolated prototype, a polished render, or a verified interaction, as requested |
 | Audit a UI across web, iOS, iPadOS, Android phones and tablets, and desktop with personas, baselines, click logs and a before/after report | [`/ambition-audit-ui`](skills/ambition-audit-ui/SKILL.md) | A categorized, evidenced review index and before/after report with untested items called out |
+| Establish or revise a versioned baseline for a taste dimension such as brand, interaction, motion, copy or accessibility | [`/ambition-baseline`](skills/ambition-baseline/SKILL.md) | A five-layer baseline with definition, spec, rationale markers, carry artifacts and revision history |
 | Improve speed, cost, size, CI time, or agent workflow time | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | Comparable measurements and a reason to keep or reject a change |
 | Challenge a change or test suite independently | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | Counterexamples and a verdict for each requirement |
 | Decide whether to release | [`/ambition-deliver`](skills/ambition-deliver/SKILL.md) | A decision tied to a specific build, with gaps and rollback steps |

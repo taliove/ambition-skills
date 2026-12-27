@@ -62,6 +62,9 @@ Find `ambition-` plus the owner in the third column via the [router's links](../
 | P34 | Click-by-click ledger | audit-ui | Record every control and flow step with evidence that can be replayed. |
 | P35 | Before/after UI report | audit-ui | Present same-state before/after evidence, change points, reasons and untested items. |
 | P36 | Ambition level | setup | Record the level (default L3), accepted directions and boundaries in project guidance only after approval. |
+| A21 | Baseline governance | baseline | Establish, revise or check one versioned taste dimension baseline with definition, spec, rationale, carry and revision layers. |
+| P37 | Baseline rationale | baseline | Give every rule an ID, parameters, source tier, reason, counterexample and links; annotate the design rationale without altering the clean presentation. |
+| P38 | Baseline revision | baseline | Propose a versioned diff with impact and regression checks; never rewrite history or fork a private baseline. |
 
 ## Named workflows
 
@@ -85,4 +88,5 @@ See the [seven-step rebuild](rebuild.md) for P25–P31. Choose one current owner
 - Refactor a legacy system: P20 P02 P05 P04 P11 P32 P12 P14
 - Redesign an interface: P03 P23 P16 P15 P14
 - Audit a UI across devices: A19 P33 P34 P15 P31
+- Establish or revise a taste baseline: A21 P37 P38 P14
 - Original recommended sequence: P03 P01 P07 P04 P11 P12 P14

@@ -51,6 +51,7 @@ Invoke the linked command via Skill. If unavailable or unregistered, read its fi
 - Review a change (including visual diffs), check regressions, audit test-suite value, or add repeatable verification → [/ambition-verify](../ambition-verify/SKILL.md)
 - Decide whether a build or release can ship, assess release readiness, prepare delivery, or plan rollback → [/ambition-deliver](../ambition-deliver/SKILL.md)
 - Run a retrospective, inspect project health, triage a stale issue or PR backlog, or preserve engineering knowledge and rules → [/ambition-maintain](../ambition-maintain/SKILL.md)
+- Establish, revise, or check a versioned baseline for a taste dimension such as brand, interaction, motion, copy or accessibility → [/ambition-baseline](../ambition-baseline/SKILL.md)
 - Explicitly wrap up completed work, inspect leftovers, audit AI-generated slop across a repository, or distill session lessons → [/ambition-closeout](../ambition-closeout/SKILL.md)
 - Pause, resume unfinished work, or hand off across sessions → [/ambition-handoff](../ambition-handoff/SKILL.md)
 

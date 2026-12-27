@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 COMMANDS = ('ambition', 'ambition-reframe', 'ambition-discover', 'ambition-plan',
             'ambition-build', 'ambition-fix', 'ambition-design', 'ambition-audit-ui', 'ambition-optimize',
             'ambition-verify', 'ambition-deliver', 'ambition-maintain', 'ambition-handoff',
-            'ambition-closeout', 'ambition-setup')
+            'ambition-closeout', 'ambition-setup', 'ambition-baseline')
 FILES = tuple(Path(name, 'SKILL.md') for name in COMMANDS) + (
     Path('ambition/references/contract.md'), Path('ambition/references/index.md'),
     Path('ambition/references/rebuild.md'), Path('ambition-reframe/examples.md'),
@@ -22,6 +22,8 @@ FILES = tuple(Path(name, 'SKILL.md') for name in COMMANDS) + (
     Path('ambition-audit-ui/references/checklist.md'),
     Path('ambition-audit-ui/references/review-index.md'),
     Path('ambition-audit-ui/references/report.md'),
+    Path('ambition-baseline/references/schema.md'),
+    Path('ambition-baseline/references/aesthetics.md'),
 ) + tuple(Path(name, 'LICENSE') for name in COMMANDS)
 
 

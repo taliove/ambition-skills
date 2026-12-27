@@ -18,5 +18,7 @@
   ["setup", ["第一次把 Ambition 接到这个 repo，先校准一下项目约定、能在哪儿测、怎么算完成。只读，别装东西。"], ["setup:calibrate"]],
   ["closeout", ["这单已做完，帮我收个尾。看看哪些残留能清、哪些经验值得留下，先只看，不改也不删。"], ["closeout:inspect"]],
   ["pause", ["等等先别修了，park it here, 换个人接，给我一段能复制的进度就行。"], ["handoff:pause"]],
-  ["audit-ui", ["帮我把这个应用在 Web、iPhone、iPad 和 Android 平板上完整审一遍，点遍所有按钮和流程，先建基线、逐次点击记录、建审阅索引，最后出修改前后报告，先别改代码。"], ["audit-ui:audit"]]
+  ["audit-ui", ["帮我把这个应用在 Web、iPhone、iPad 和 Android 平板上完整审一遍，点遍所有按钮和流程，先建基线、逐次点击记录、建审阅索引，最后出修改前后报告，先别改代码。"], ["audit-ui:audit"]],
+  ["baseline", ["把 JWork 这套品牌化沉淀成一条基线：logo 推导、品牌故事、UI 规范、动效和修订历史都要，先只读核对现有资料，别改代码。"], ["baseline:create"]],
+  ["baseline-revise", ["品牌基线 v1.2 要加一条动效规则，按现有版本提个 diff 和回归检查，先别直接改文件。"], ["baseline:revise"]]
 ]

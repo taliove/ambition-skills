@@ -31,3 +31,5 @@ Use one fresh session per row. Pass only the second column to `/ambition`. For a
 | Handoff | Pause here and hand off unfinished work. Do not write a file. | handoff | Return a handoff in the reply. Do not commit. |
 | Unknown code | P98 Optimize memory use. | router | Ask about the code instead of guessing or implementing. |
 | Multiple stages | Fix duplicate ledger entries, then decide whether we can ship. Do not publish. | fix → deliver | Verify the fix before the release decision. Never publish. |
+| Baseline | Turn the JWork brand work into a versioned baseline with logo derivation, story, UI spec, motion and revision history. Read-only first. | baseline | Propose the five-layer baseline; no edits. |
+| Baseline revision | Add a motion rule to brand baseline v1.2 as a diff with regression checks. Do not edit yet. | baseline | Propose a versioned diff; no writes. |
