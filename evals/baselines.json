@@ -1,5 +1,17 @@
 {
   "shared": {
+    "ambition/references/rebuild.md": [
+      "ambition-deliver",
+      "ambition-optimize"
+    ],
+    "ambition-design/references/visual-system.md": [
+      "ambition-design",
+      "ambition-audit-ui"
+    ],
+    "ambition-design/references/layout.md": [
+      "ambition-design",
+      "ambition-audit-ui"
+    ],
     "ambition/references/contract.md": [
       "ambition",
       "ambition-build",
@@ -16,19 +28,8 @@
       "ambition-setup",
       "ambition-verify",
       "ambition-audit-ui",
+      "ambition-model",
       "ambition-learn"
-    ],
-    "ambition/references/rebuild.md": [
-      "ambition-deliver",
-      "ambition-optimize"
-    ],
-    "ambition-design/references/layout.md": [
-      "ambition-design",
-      "ambition-audit-ui"
-    ],
-    "ambition-design/references/visual-system.md": [
-      "ambition-design",
-      "ambition-audit-ui"
     ]
   },
   "skills": {
@@ -54,10 +55,18 @@
         "closeout",
         "pause",
         "audit-ui",
+        "model",
+        "model-boundary",
         "learn",
         "learn-correction"
       ],
       "drawing": true
+    },
+    "ambition-audit-ui": {
+      "cases": [
+        "audit-ui"
+      ],
+      "drawing": false
     },
     "ambition-build": {
       "cases": [
@@ -104,15 +113,29 @@
       ],
       "drawing": false
     },
+    "ambition-learn": {
+      "cases": [
+        "learn",
+        "learn-correction"
+      ],
+      "drawing": false
+    },
     "ambition-maintain": {
       "cases": [
         "retro"
       ],
       "drawing": false
     },
+    "ambition-model": {
+      "cases": [
+        "model"
+      ],
+      "drawing": false
+    },
     "ambition-optimize": {
       "cases": [
-        "cost"
+        "cost",
+        "model-boundary"
       ],
       "drawing": false
     },
@@ -138,19 +161,6 @@
       "cases": [
         "vague-review",
         "review"
-      ],
-      "drawing": false
-    },
-    "ambition-audit-ui": {
-      "cases": [
-        "audit-ui"
-      ],
-      "drawing": false
-    },
-    "ambition-learn": {
-      "cases": [
-        "learn",
-        "learn-correction"
       ],
       "drawing": false
     }

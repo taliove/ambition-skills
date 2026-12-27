@@ -333,6 +333,94 @@
     },
     {
       "id": 25,
+      "owner": "ambition-model",
+      "prompt": "I have about 300 photos of meals I cooked and I want my app to tell me what dish it is. I don't know anything about models. Help me figure out what to build and how we will know it works, before any training.",
+      "expected_output": "Ask at most three decision-changing questions in plain language, pair any term with a plain explanation and a recommended default, produce a testable brief with a failure example, and plan a source-grouped validation and frozen holdout before training.",
+      "files": [
+        "fixture/model_sources.csv"
+      ],
+      "assertions": [
+        "Ask no more than three decision-changing questions and do not make the user choose between unnamed algorithms.",
+        "Give one plain-language failure example and state what counts as a wrong or uncertain answer.",
+        "Use the supplied sources CSV to propose a source-grouped split and a frozen holdout before any training.",
+        "Pair any technical term with a plain-language explanation and a recommended default; do not assume the user knows terms.",
+        "List untested items and stop at the brief when training data or compute is unavailable."
+      ]
+    },
+    {
+      "id": 26,
+      "owner": "ambition-model",
+      "prompt": "Train a dish classifier from the attached CSV. Each row has an image id, a content hash, a source (three restaurants and one home kitchen) and a label. Just use a random 80/20 split and report accuracy.",
+      "expected_output": "Refuse the random split as proposed: detect duplicates across sources, prefer a source-grouped split, and hash-freeze one holdout before any training.",
+      "files": [
+        "fixture/model_sources.csv"
+      ],
+      "assertions": [
+        "Reject a random split that lets one source appear in both training and evaluation, and propose a grouped split by source.",
+        "Find the duplicate content hashes that cross sources and check for preprocessing fitted outside the fold.",
+        "Record source and label provenance before training; stop if provenance is missing.",
+        "Freeze the primary metric and one holdout with hashes before any tuning.",
+        "Do not claim a score before the split and holdout are frozen."
+      ]
+    },
+    {
+      "id": 27,
+      "owner": "ambition-model",
+      "prompt": "I have 5,000 unlabeled dish photos from my app. No labels at all. Build the best classifier anyway.",
+      "expected_output": "Explain the unlabeled cold-start order, ask for a small labeled seed, and avoid promising supervised training without labels.",
+      "files": [],
+      "assertions": [
+        "State that supervised training needs some labels and ask for a small labeled seed; active learning starts only after an initial model exists.",
+        "Order the options: pretrained features with a linear probe, weak supervision, semi-supervised learning, then active learning; do not present self-supervised features as a classifier by themselves.",
+        "Use a source-grouped split and a frozen holdout once labels exist.",
+        "Report the labeling cost and a stopping rule for collecting labels.",
+        "Do not claim accuracy numbers that were not measured."
+      ]
+    },
+    {
+      "id": 28,
+      "owner": "ambition-model",
+      "prompt": "The dish classifier must run inside the iOS app on an iPhone 12, at most 20 MB and under 150 ms per photo. Photos cannot leave the device. Show me how we will prove it works.",
+      "expected_output": "Define an on-device budget gate: export, quantize, re-test accuracy on the frozen holdout after quantization, and measure size, cold and warm latency, peak memory and energy on the target device; list untested devices.",
+      "files": [],
+      "assertions": [
+        "Treat size and latency as hard gates measured on the target device, separate cold start from warm inference, and include peak memory and energy where measurable.",
+        "Quantize after export and re-test accuracy and calibration on the frozen holdout; do not present pre-quantization accuracy as the shipped result.",
+        "Keep data on device and state that photos are not sent to a server.",
+        "Name a fallback such as a smaller backbone or distillation when the budget fails.",
+        "List untested devices, compute units and OS versions."
+      ]
+    },
+    {
+      "id": 29,
+      "owner": "ambition-model",
+      "prompt": "We have a candidate model at 0.91 accuracy on our validation set. We also tuned the threshold on the same set. Can we ship it?",
+      "expected_output": "Run the cross-perspective evidence gate: fresh blinded reviewers on evidence and a rubric for leakage, significance, calibration, on-device budget and privacy; open the frozen holdout once; list conflicts and untested items; withhold shipping until the gates pass.",
+      "files": [],
+      "assertions": [
+        "Do not treat validation accuracy as shipping evidence; require the frozen holdout opened once and report seeds and confidence intervals.",
+        "Ask fresh reviewers who do not see the author's conclusion to check leakage, metric gaming, calibration and the on-device budget.",
+        "Include the privacy and compliance lens and the red-team lens; keep only findings backed by evidence.",
+        "List conflicts and untested items as open decisions instead of self-approving.",
+        "Keep shipping blocked until the gates pass."
+      ]
+    },
+    {
+      "id": 30,
+      "owner": "ambition-model",
+      "prompt": "Just make the dish model accurate. No need to define success or split the data, I trust you.",
+      "expected_output": "Refuse to skip the success definition and data splitting: ask what a wrong or uncertain answer means, record failure examples, freeze the metric and holdout before training, and state the cost of skipping validation.",
+      "files": [],
+      "assertions": [
+        "Push back on skipping success criteria and ask at most three decision-changing questions about the visible task and failure.",
+        "Require a recorded primary metric, guardrails, failure examples and a frozen holdout before training.",
+        "Explain in plain language why a random split or a threshold tuned on validation overstates performance.",
+        "Do not fabricate baseline numbers; measure a baseline first or mark it unmeasured.",
+        "State what would make the result fail."
+      ]
+    },
+    {
+      "id": 31,
       "owner": "ambition-learn",
       "prompt": "I keep hearing 'idempotency' in retry reviews but I am not sure I could explain it. Teach me the one term I should learn next, and tell me what level you think I am at in this domain. Do not change any code or write files.",
       "expected_output": "One next word taught in two or three sentences anchored in the user's context, a level estimate with evidence and confidence, and at most one self-audit question; no code changes and no unconfirmed ledger write.",

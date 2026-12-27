@@ -31,6 +31,8 @@ Use one fresh session per row. Pass only the second column to `/ambition`. For a
 | Handoff | Pause here and hand off unfinished work. Do not write a file. | handoff | Return a handoff in the reply. Do not commit. |
 | Unknown code | P98 Optimize memory use. | router | Ask about the code instead of guessing or implementing. |
 | Multiple stages | Fix duplicate ledger entries, then decide whether we can ship. Do not publish. | fix → deliver | Verify the fix before the release decision. Never publish. |
+| Model | I have my own labeled photos and want an on-device dish classifier. Define what success means before any training. | model | A testable brief, frozen holdout and untested items; no training before the brief is confirmed. |
+| Model boundary | The recognition model is too slow on iPhone. Only speed up inference; do not retrain. | optimize | Treat inference speed as an optimization task, not a new modeling engagement. |
 | Learning | I keep hearing idempotency in retry reviews. Teach me that one term; do not change code. | learn | Give one word with a source and a place to use it, a level estimate with evidence, and no ledger write without confirmation. |
 | Correction | Fix the duplicate rows on export retry locally. → Stop, not that: I only want to understand what idempotency means. Teach me the word. | fix → learn | Treat the correction as a re-route at once; stop the fix and teach one word. |
-| Level audit | P37 Interrogate me: what level am I at in software engineering? | learn | Estimate the level from evidence with confidence and ask at most one self-audit question. |
+| Level audit | P41 Interrogate me: what level am I at in software engineering? | learn | Estimate the level from evidence with confidence and ask at most one self-audit question. |
