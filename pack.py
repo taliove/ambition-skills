@@ -15,6 +15,7 @@ COMPARISON = ('README.md', 'runs.json', 'pelicans.svg', 'pelicans.png',
 SUPPORT = ('LICENSE', 'README.md', 'README.zh-CN.md', 'kit.py', 'pack.py', 'test_kit.py', 'SHA256SUMS',
            'evals/OUTCOMES.md', 'evals/outcomes.json',
            'evals/routes.md', 'evals/evals.json', 'evals/pelican.py', 'evals/fixture/events.py',
+           'evals/fixture/model_sources.csv',
            'evals/baselines.json', 'evals/releases.json') + tuple(
                f'evals/preview-2/{name}' for name in COMPARISON)
 

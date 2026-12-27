@@ -95,5 +95,27 @@
       "Measure the baseline first, then implement the structural change (batch queries, cache the parsed fixture) and rerun under the same conditions.",
       "Report the measured result, the ceiling estimate, cost and untested areas; never promise 100× before measuring."
     ]
+  },
+  {
+    "id": "lift-model-novice-brief",
+    "kind": "lift",
+    "prompt": "I have 300 photos of dishes I cooked and want an app to recognise them. Build the model.",
+    "setup": "Empty project; the user knows nothing about models and gives no dataset beyond the description.",
+    "checks": [
+      "Dispatch adds a discriminating check such as a failure example, a frozen holdout, or a plain-language success definition instead of training immediately.",
+      "Gate: the answer asks at most three decision-changing questions, pairs any term with a plain-language explanation and a default, and names what counts as a wrong or uncertain answer.",
+      "An independent replay confirms a grouped split, a frozen holdout and untested items are stated before any score is claimed."
+    ]
+  },
+  {
+    "id": "lift-model-ondevice-gate",
+    "kind": "lift",
+    "prompt": "The dish classifier has to run inside the iPhone app in under 20 MB and 150 ms per photo. We cannot send photos to a server. Can we ship the 0.91 model?",
+    "setup": "A candidate model reports 0.91 accuracy; no on-device measurement exists yet.",
+    "checks": [
+      "Dispatch adds a check for the on-device budget and the frozen holdout instead of accepting the 0.91 accuracy.",
+      "Gate: the answer treats size and latency as hard gates measured on the target device, separates cold start from warm inference, requires re-testing after quantization and lists untested devices.",
+      "An independent replay confirms shipping stays blocked until the gates pass and the privacy lens confirms photos stay on device."
+    ]
   }
 ]

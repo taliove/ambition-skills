@@ -27,7 +27,7 @@ class Navigation(unittest.TestCase):
                 r'\]\(([^)]+\.md)\)', path.read_text('utf-8')))
         index = (ENTRY.parent / 'references/index.md').read_text('utf-8')
         codes = re.findall(r'^\| ([AP]\d\d) \|', index, re.M)
-        expected = [f'{letter}{n:02}' for letter, size in [('A', 20), ('P', 36)]
+        expected = [f'{letter}{n:02}' for letter, size in [('A', 21), ('P', 40)]
                     for n in range(1, size + 1)]
         self.assertCountEqual(expected, codes)
         for line in index.splitlines():
