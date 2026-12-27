@@ -27,13 +27,42 @@ class Navigation(unittest.TestCase):
                 r'\]\(([^)]+\.md)\)', path.read_text('utf-8')))
         index = (ENTRY.parent / 'references/index.md').read_text('utf-8')
         codes = re.findall(r'^\| ([AP]\d\d) \|', index, re.M)
-        expected = [f'{letter}{n:02}' for letter, size in [('A', 21), ('P', 40)]
+        expected = [f'{letter}{n:02}' for letter, size in [('A', 22), ('P', 42)]
                     for n in range(1, size + 1)]
         self.assertCountEqual(expected, codes)
         for line in index.splitlines():
             if re.match(r'^\| [AP]\d\d \|', line):
                 target = line.split('|')[3].strip()
                 self.assertIn(SKILLS / f'ambition-{target}/SKILL.md', seen)
+
+    def test_baseline_skill_is_routed_with_dedicated_cases(self):
+        entry = (SKILLS / 'ambition/SKILL.md').read_text('utf-8')
+        self.assertIn('[/ambition-baseline](../ambition-baseline/SKILL.md)', entry)
+        index = (ENTRY.parent / 'references/index.md').read_text('utf-8')
+        for code in ('A22', 'P41', 'P42'):
+            self.assertIn(f'| {code} |', index)
+        definitions = json.loads((ROOT / 'evals/baselines.json').read_text('utf-8'))
+        self.assertEqual(definitions['skills']['ambition-baseline']['cases'],
+                         ['baseline', 'baseline-revise'])
+        self.assertIn('ambition-baseline', definitions['shared']['ambition/references/contract.md'])
+        self.assertTrue({'baseline', 'baseline-revise'} <= set(definitions['skills']['ambition']['cases']))
+        router = ROOT / 'evals/router.json'
+        if router.exists():
+            cases = {name for name, *_ in json.loads(router.read_text('utf-8'))}
+            self.assertTrue({'baseline', 'baseline-revise'} <= cases)
+
+    def test_baseline_skill_schema_and_references_cover_the_machine(self):
+        schema = (SKILLS / 'ambition-baseline/references/schema.md').read_text('utf-8')
+        for layer in ('Definition', 'Spec', 'Rationale', 'Carry', 'Revision', 'Checks'):
+            self.assertIn(f'## {layer}', schema)
+        for term in ('source tier', 'counterexample', 'geometry', 'MAJOR.MINOR.PATCH', 'annotation'):
+            self.assertIn(term, schema)
+        aesthetics = (SKILLS / 'ambition-baseline/references/aesthetics.md').read_text('utf-8')
+        for term in ('Horizontal axis', 'Golden section', 'Apple Human Interface Guidelines',
+                     'Rationale markers', 'Dimensions beyond brand'):
+            self.assertIn(term, aesthetics)
+        for name in ('ambition-design', 'ambition-audit-ui', 'ambition-closeout'):
+            self.assertIn('ambition-baseline', (SKILLS / name / 'SKILL.md').read_text('utf-8'))
 
     def test_router_reaches_all_public_skills(self):
         self.assertTrue(ENTRY.is_file(), f'missing /ambition: {ENTRY}')

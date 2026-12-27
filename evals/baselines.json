@@ -16,6 +16,7 @@
       "ambition-setup",
       "ambition-verify",
       "ambition-audit-ui",
+      "ambition-baseline",
       "ambition-model"
     ],
     "ambition/references/rebuild.md": [
@@ -54,6 +55,8 @@
         "closeout",
         "pause",
         "audit-ui",
+        "baseline",
+        "baseline-revise",
         "model",
         "model-boundary",
         "terse-fix",
@@ -157,6 +160,13 @@
         "vague-review",
         "review",
         "constraint-flip"
+      ],
+      "drawing": false
+    },
+    "ambition-baseline": {
+      "cases": [
+        "baseline",
+        "baseline-revise"
       ],
       "drawing": false
     }
