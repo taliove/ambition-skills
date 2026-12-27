@@ -66,13 +66,13 @@ python3 -I kit.py check "$project"
 
 <!-- baseline:start -->
 
-**v0.2.11 · a leafy twig · golden stars on the spokes** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.11/evals/latest/report.json)
+**v0.2.12 · a wooden spoon · golden stars on the spokes** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.12/evals/latest/report.json)
 
 入口对话：116/116。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
 
 ↓ A / B / C / D
 
-![v0.2.11 · a leafy twig · golden stars on the spokes](https://github.com/taliove/ambition-skills/releases/download/v0.2.11/pelicans.png)
+![v0.2.12 · a wooden spoon · golden stars on the spokes](https://github.com/taliove/ambition-skills/releases/download/v0.2.12/pelicans.png)
 
 <!-- baseline:end -->
 
