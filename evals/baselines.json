@@ -15,7 +15,8 @@
       "ambition-reframe",
       "ambition-setup",
       "ambition-verify",
-      "ambition-audit-ui"
+      "ambition-audit-ui",
+      "ambition-model"
     ],
     "ambition/references/rebuild.md": [
       "ambition-deliver",
@@ -52,9 +53,17 @@
         "setup",
         "closeout",
         "pause",
-        "audit-ui"
+        "audit-ui",
+        "model",
+        "model-boundary"
       ],
       "drawing": true
+    },
+    "ambition-audit-ui": {
+      "cases": [
+        "audit-ui"
+      ],
+      "drawing": false
     },
     "ambition-build": {
       "cases": [
@@ -107,9 +116,16 @@
       ],
       "drawing": false
     },
+    "ambition-model": {
+      "cases": [
+        "model"
+      ],
+      "drawing": false
+    },
     "ambition-optimize": {
       "cases": [
-        "cost"
+        "cost",
+        "model-boundary"
       ],
       "drawing": false
     },
@@ -135,12 +151,6 @@
       "cases": [
         "vague-review",
         "review"
-      ],
-      "drawing": false
-    },
-    "ambition-audit-ui": {
-      "cases": [
-        "audit-ui"
       ],
       "drawing": false
     }

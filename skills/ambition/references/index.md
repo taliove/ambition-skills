@@ -62,6 +62,11 @@ Find `ambition-` plus the owner in the third column via the [router's links](../
 | P34 | Click-by-click ledger | audit-ui | Record every control and flow step with evidence that can be replayed. |
 | P35 | Before/after UI report | audit-ui | Present same-state before/after evidence, change points, reasons and untested items. |
 | P36 | Ambition level | setup | Record the level (default L3), accepted directions and boundaries in project guidance only after approval. |
+| A21 | Modeling engagement | model | From the user's own data, produce a testable brief, a frozen holdout, baseline R0, bounded candidates, cross-perspective evidence and an on-device model package; stop at delivery or handoff. |
+| P37 | Modeling brief | model | Turn the request into a testable modeling brief with confirmed field terms, primary metric, guardrails, failure examples and non-goals; at most three decision-changing questions; stop at the brief. |
+| P38 | Data sources and holdout freeze | model | Register sources, audit leakage, define group or time splits, and freeze one holdout with hashes before training; stop if provenance is missing. |
+| P39 | Cross-perspective evidence gate | model | Run fresh blinded lenses on evidence and a rubric; keep only evidenced findings; list conflicts and untested items. |
+| P40 | On-device budget gate | model | Export, quantize and measure size, cold and warm latency, memory and energy on target devices; re-check accuracy after quantization; report untested devices. |
 
 ## Named workflows
 
@@ -78,6 +83,7 @@ See the [seven-step rebuild](rebuild.md) for P25–P31. Choose one current owner
 - Run a pre-release quality sprint: A05 A07 A11 A15
 - Maintain a project weekly: A06 A09 A15 A16
 - Rebuild a system: P25 P26 P27 P28 P29 P30 P31
+- Train and ship a model: A21 P37 P38 P25 P30 P40 P39 P14
 - Push performance limits: P01 P18 P19 P21 P14
 - Set the ambition dial: P36 A20
 - Start a project: P03 P20 P24 P04 P11 P14

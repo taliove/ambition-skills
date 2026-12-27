@@ -43,6 +43,7 @@ Invoke the linked command via Skill. If unavailable or unregistered, read its fi
 - Calibrate Ambition to project conventions and verification boundaries, only on request → [/ambition-setup](../ambition-setup/SKILL.md). Never a prerequisite.
 - Understand a system, interview the user, Grill an idea, or challenge assumptions → [/ambition-discover](../ambition-discover/SKILL.md). Explain how a working system behaves; do not use it to find why something broke. For interactive code explorers, trace here first, then render with design.
 - Compare architectures, plan parallel work, or split a brief into testable packages → [/ambition-plan](../ambition-plan/SKILL.md)
+- Train, evaluate, or ship a predictive or recognition model from the user's own data, with baseline iterations, data sources, cross-validation and on-device budgets → [/ambition-model](../ambition-model/SKILL.md)
 - Build a product or feature, refactor locally without changing behavior, or own delivery end to end → [/ambition-build](../ambition-build/SKILL.md)
 - Diagnose why something broke (including diagnosis-only requests), or fix broken behavior, intermittent failures, or failing CI → [/ambition-fix](../ambition-fix/SKILL.md)
 - Improve a UI, reduce friction, refine typography, prototype product flows, test interactions, or craft a polished visual, motion or interactive deliverable → [/ambition-design](../ambition-design/SKILL.md)
