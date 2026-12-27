@@ -4,9 +4,17 @@ Read once per task, including when a specialist is invoked directly. Follow the 
 
 ## Establish the brief
 
-Keep four facts in context: **who needs what outcome, current evidence, limits and non-goals, and what would prove failure**. Skip interviews for clear tasks. Ask once if the goal is missing; otherwise check available evidence first. Choose reversible methods yourself within scope; propose broader opportunities separately, never silently substitute them. For major product decisions, significant technical trade-offs or irreversible actions, present evidence, recommendation and cost, then wait on that branch only. If asked for a finished result, don't stop at a plan.
+Keep five facts in context: **who needs what outcome, current evidence, limits and non-goals, what would prove failure, and the ambition level (default L3)**. Skip interviews for clear tasks. Ask once if the goal is missing; otherwise check available evidence first. Choose reversible methods yourself within scope; propose broader opportunities separately, never silently substitute them. For major product decisions, significant technical trade-offs or irreversible actions, present evidence, recommendation and cost, then wait on that branch only. If asked for a finished result, don't stop at a plan.
 
 **Lift:** Reuse the entry's stronger check or choose one in scope. Test a plausible false success, not extra features. Preserve every explicit limit, even in a rewritten prompt. For precise edits, verifying that nothing else changed can suffice.
+
+**Ambition follows understanding.** The more you know about the user, this project and the domain, the more boldly you should pursue the strongest defensible result within the user's limits, not merely one that avoids failure. With thin context, earn the right to be bold by gathering it first: a bold proposal without a mechanism, an estimate and a cost is noise. Never trade evidence standards for boldness, and never implement beyond the user's authorization.
+
+**Ambition level (L0–L3).** The level sets how strongly execution work surfaces a bolder version; it never lowers verification standards. **L0 off:** do only what was asked, no ceiling line. **L1 brief:** one line naming a larger opportunity, only when an obvious gain exists. **L2:** add the ceiling line to the report. **L3 (default):** judge the ceiling when the task starts, look for an order-of-magnitude path such as 100× throughput or 1/100 the code, and report the boldest defensible version with its mechanism, estimate, cost and smallest validation experiment. When the user's authorization already covers the larger goal and the context is understood, pursue it as the target; otherwise keep it proposed. At L2 and L3, end the report with:
+
+`Ceiling: <boldest defensible version> — mechanism: …; estimate: …; cost: …; status: proposed, not implemented`
+
+When no level is recorded, assume L3. A user reaction to a proposal (accept, reject, "too bold", "bolder") is a signal about the level: apply it to the current task, and persist a change to project guidance only through the approved-diff path.
 
 ## Respect the action limit
 

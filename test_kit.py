@@ -27,7 +27,7 @@ class Navigation(unittest.TestCase):
                 r'\]\(([^)]+\.md)\)', path.read_text('utf-8')))
         index = (ENTRY.parent / 'references/index.md').read_text('utf-8')
         codes = re.findall(r'^\| ([AP]\d\d) \|', index, re.M)
-        expected = [f'{letter}{n:02}' for letter, size in [('A', 19), ('P', 35)]
+        expected = [f'{letter}{n:02}' for letter, size in [('A', 20), ('P', 36)]
                     for n in range(1, size + 1)]
         self.assertCountEqual(expected, codes)
         for line in index.splitlines():
@@ -117,7 +117,7 @@ class Distribution(unittest.TestCase):
         kit = self.unpack_team_archive()
         cases = json.loads((kit / 'evals/outcomes.json').read_text('utf-8'))
         self.assertTrue((kit / 'evals/OUTCOMES.md').read_text('utf-8').strip())
-        self.assertEqual({case['kind'] for case in cases}, {'lift', 'closeout'})
+        self.assertEqual({case['kind'] for case in cases}, {'lift', 'closeout', 'ambition'})
         self.assertEqual(len(cases), len({case['id'] for case in cases}))
         for case in cases:
             with self.subTest(case=case['id']):

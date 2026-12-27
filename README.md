@@ -149,8 +149,11 @@ Ambition uses the [Agent Skills format](https://agentskills.io/specification) fo
 | Choose one owner | The router selects the next specialist. Parallel work has separate write scopes and one owner for integration. |
 | Respect the exit | A request to investigate is not permission to fix. A release verdict is not permission to publish. |
 | Show the evidence | Mark each requirement **pass**, **fail**, or **unverified**. Tie the observation to a version, input, and repeatable check. |
+| Raise the ambition | Name the boldest defensible version within the user's limits — mechanism, estimate, cost — and keep it proposed unless authorized. The ambition level (L0–L3, default L3) sets how boldly execution work surfaces it and never lowers evidence standards. |
 
 **Raise the bar for evidence, not the level of access.** The [shared contract](skills/ambition/references/contract.md) applies even when you invoke a specialist directly. Use the host's permission controls for hard limits; prompts are not a sandbox.
+
+**Ambition follows understanding.** The more the agent knows about the user, this project and the domain, the more boldly it pursues the strongest defensible result. Each execution report ends with a ceiling line — the boldest defensible version, its mechanism, estimate, cost and status. [`/ambition-setup`](skills/ambition-setup/SKILL.md) records the ambition level (default L3), the directions that count as bold and the boundaries; [`/ambition`](skills/ambition/SKILL.md) reads the level, passes it to the specialist, and adjusts it from your reactions to proposals.
 
 For repeatable workflows, `A` selects a responsibility and `P` specifies an action and stopping point. `A05 + P14` means check for regressions and show the evidence for each requirement. `P03` stops after the requirements interview; `P06` stops at cost review. Combining steps never overrides a review gate. See the [protocol index](skills/ambition/references/index.md) and [seven-step rebuild](skills/ambition/references/rebuild.md).
 

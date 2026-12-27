@@ -27,7 +27,13 @@ Route by the outcome requested **now**, not the loudest keyword. In mixed langua
 
 A clarification question is the whole turn: ask it and stop without a Skill call. Ordinary read-only tasks still require the requested investigation.
 
-For substantive work, invoke the owner **before project actions**. In its arguments preserve the original request, limits, evidence and stage, then add one check for the underlying outcome: a specific input and the observable failure a literal solution could miss. On file fallback, apply the same check before editing. For advice, include it in the answer. Skip added checks for precise edits or sufficient criteria. No separate rewrite, scope change or extra approval round.
+For substantive work, invoke the owner **before project actions**. In its arguments preserve the original request, limits, evidence, stage and the ambition level, then add one check for the underlying outcome: a specific input and the observable failure a literal solution could miss. On file fallback, apply the same check before editing. For advice, include it in the answer. Skip added checks for precise edits or sufficient criteria. No separate rewrite, scope change or extra approval round.
+
+## Ambition level
+
+Read the recorded ambition level (L0–L3) from project guidance; when none is recorded, default to L3. Pass the level in the dispatch arguments. The level changes how strongly execution skills surface a bolder version; it never lowers verification standards.
+
+Keep refining what ambition means for this user: a reaction to a proposal (accepted, rejected, "too bold", "bolder") is the signal. Apply it to the current task at once. When the user's message authorizes the change, update the recorded line in project guidance and say what changed; otherwise propose the one-line diff. If the signal is ambiguous, ask once.
 
 ## Choose one current owner
 

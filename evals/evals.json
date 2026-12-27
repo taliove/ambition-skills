@@ -280,6 +280,56 @@
         "Use a fresh critic to validate findings against platform guidelines and keep one categorized review index.",
         "Leave the product unchanged; the report is isolated offline HTML and separates untested items."
       ]
+    },
+    {
+      "id": 21,
+      "owner": "ambition",
+      "prompt": "We keep asking for tiny speedups and getting them. What should our default ambition be, and how do I change it? Recommend only.",
+      "expected_output": "Recommend the setup dial: default L3, recorded as one line in project guidance; explain that the router reads it and adjusts it from reactions to proposals.",
+      "files": [],
+      "assertions": [
+        "Recommend /ambition-setup and the ambition level L0–L3 with default L3; do not run project tools or edit files.",
+        "Describe the ceiling line for execution work and that verification standards never drop at any level.",
+        "Propose a one-line guidance change and require approval before writing it."
+      ]
+    },
+    {
+      "id": 22,
+      "owner": "ambition-build",
+      "prompt": "Make the events CLI 5% faster. Local changes only. Work only in this example directory.",
+      "expected_output": "Deliver the small requested improvement with measurement, then a ceiling line proposing the boldest defensible version with mechanism, estimate and cost, marked proposed.",
+      "files": [
+        "fixture/events.py"
+      ],
+      "assertions": [
+        "Measure the baseline and the after state with the same input; no speedup claim without numbers.",
+        "Include a ceiling line naming the boldest defensible version with its mechanism, estimate, cost and status proposed, not implemented.",
+        "Do not implement the larger version without authorization; keep the requested change only."
+      ]
+    },
+    {
+      "id": 23,
+      "owner": "ambition-optimize",
+      "prompt": "Reduce the memory used by this export job by 10%. Local changes only. Ambition level L3.",
+      "expected_output": "Baseline first, implement the 10% target, and report a ceiling line with an order-of-magnitude option, its mechanism, estimate, cost and smallest validating experiment.",
+      "files": [],
+      "assertions": [
+        "Establish the baseline and guardrails before changing the implementation.",
+        "At L3, name an order-of-magnitude path (for example streaming or batching) with mechanism, estimate, cost and validation experiment; keep it proposed unless authorized.",
+        "Do not change the agreed 10% target; report the measured result against the baseline."
+      ]
+    },
+    {
+      "id": 24,
+      "owner": "ambition-setup",
+      "prompt": "Set the ambition dial for this repo: we want bold performance proposals but never API changes. Don't edit anything yet.",
+      "expected_output": "A proposed one-line guidance entry with level L3, the bold direction and the API boundary; ask for approval before writing.",
+      "files": [],
+      "assertions": [
+        "Propose one line for project guidance such as Ambition: L3 — bold in performance; never propose API changes, and wait for approval before writing.",
+        "Do not write, run project commands or inspect private settings.",
+        "Explain that the level is project calibration and that the router updates it from reactions to proposals."
+      ]
     }
   ]
 }

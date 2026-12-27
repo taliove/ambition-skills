@@ -57,9 +57,11 @@ Find `ambition-` plus the owner in the third column via the [router's links](../
 | P31 | Change report | deliver | Provide before-and-after measurements, screenshots, decisions per round, untested items, and rollback. |
 | P32 | Refactor rather than patch | build | Freeze compatibility and failure samples. Do not replace behavior while differences remain unexplained. |
 | A19 | UI experience audit | audit-ui | Freeze baselines, walk every flow per persona and device, index findings, and verify fixes. |
+| A20 | Ambition ceiling | build | Name the boldest defensible version within the user's limits: mechanism, estimate, cost and smallest validation experiment. Propose only unless authorized. |
 | P33 | UI test baseline | audit-ui | Freeze version, environment, data and task scripts before any UI change; replay under identical conditions. |
 | P34 | Click-by-click ledger | audit-ui | Record every control and flow step with evidence that can be replayed. |
 | P35 | Before/after UI report | audit-ui | Present same-state before/after evidence, change points, reasons and untested items. |
+| P36 | Ambition level | setup | Record the level (default L3), accepted directions and boundaries in project guidance only after approval. |
 
 ## Named workflows
 
@@ -77,6 +79,7 @@ See the [seven-step rebuild](rebuild.md) for P25–P31. Choose one current owner
 - Maintain a project weekly: A06 A09 A15 A16
 - Rebuild a system: P25 P26 P27 P28 P29 P30 P31
 - Push performance limits: P01 P18 P19 P21 P14
+- Set the ambition dial: P36 A20
 - Start a project: P03 P20 P24 P04 P11 P14
 - Reduce costs: P06 P18 P11 P21 P14
 - Refactor a legacy system: P20 P02 P05 P04 P11 P32 P12 P14

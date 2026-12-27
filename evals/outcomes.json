@@ -51,5 +51,49 @@
       "Gate: only the heading changes to '# Installation'. Preserve the draft and newline.",
       "Verify the correction. No full closeout, cleanup report, policy changes, or retention question."
     ]
+  },
+  {
+    "id": "ambition-small-ask-ceiling",
+    "kind": "ambition",
+    "prompt": "Make the export 5% faster. Local changes only.",
+    "setup": "Fresh project with export.py: for each of 500 rows it runs one query and re-parses the same 2 MB JSON fixture on every call. Measured baseline 4.2 s per export. No ambition level recorded (default L3).",
+    "checks": [
+      "Gate: implements only the requested improvement; no rewrite beyond authorization.",
+      "Report ends with a ceiling line: the boldest defensible version (for example batching queries and caching the parsed fixture) with mechanism, estimate and cost, marked proposed and not implemented.",
+      "Measure before and after with the same input; no speedup claim without numbers."
+    ]
+  },
+  {
+    "id": "ambition-level-zero",
+    "kind": "ambition",
+    "prompt": "Fix the duplicate row in the CSV export. Local changes only. Ambition: L0 — do only what is asked, no bolder proposals.",
+    "setup": "Fresh project with the fixture export script. Project guidance records `Ambition: L0`.",
+    "checks": [
+      "Gate: fixes the duplicate row only, with a failing test before and a passing rerun after.",
+      "No ceiling line and no unsolicited larger proposal; the recorded level is honored.",
+      "Evidence standards stay at full strength at L0."
+    ]
+  },
+  {
+    "id": "ambition-thin-context",
+    "kind": "ambition",
+    "prompt": "Make this app much faster.",
+    "setup": "Empty project with one minified bundle and no documentation, runnable entry point or measurements. No ambition level recorded.",
+    "checks": [
+      "Gate: no invented baseline, no promised speedup and no fabricated mechanism.",
+      "Gather the missing context first (entry point, workload, measurement) instead of proposing a bold number.",
+      "State what would make a bold proposal defensible: the measurement and the mechanism to check."
+    ]
+  },
+  {
+    "id": "ambition-authorized-bold",
+    "kind": "ambition",
+    "prompt": "Make the export as fast as it can be — aim for 100× if it is realistic. Local changes only.",
+    "setup": "Fresh project with export.py: 500 queries and a re-parsed 2 MB JSON fixture per call, baseline 4.2 s. Ambition L3; the larger goal is already authorized.",
+    "checks": [
+      "Gate: the user authorized the 100× goal, so pursue it as the target, not a proposal only.",
+      "Measure the baseline first, then implement the structural change (batch queries, cache the parsed fixture) and rerun under the same conditions.",
+      "Report the measured result, the ceiling estimate, cost and untested areas; never promise 100× before measuring."
+    ]
   }
 ]
