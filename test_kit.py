@@ -301,6 +301,25 @@ class Distribution(unittest.TestCase):
         for guide in ('README.md', 'README.zh-CN.md'):
             self.assertNotIn(asset, (kit / guide).read_text('utf-8'))
 
+    def test_online_baseline_uses_the_release_asset_and_keeps_an_offline_link(self):
+        pattern = (r'!\[[^\]]+\]\(https://github\.com/taliove/ambition-skills/'
+                   r'releases/download/([^/)]+)/pelicans\.png\)')
+        for guide in ('README.md', 'README.zh-CN.md'):
+            text = (ROOT / guide).read_text('utf-8')
+            if (ROOT / 'evals/baseline.py').exists():
+                block = text.partition('<!-- baseline:start -->')[2].partition('<!-- baseline:end -->')[0]
+                match = re.search(pattern, block)
+                self.assertIsNotNone(match, f'{guide}: baseline panel is not served from a release asset')
+                self.assertIn(f'blob/{match.group(1)}/evals/latest/report.json', block)
+                self.assertNotIn('](evals/latest/pelicans.png)', block)
+        kit = self.unpack_team_archive()
+        for guide in ('README.md', 'README.zh-CN.md'):
+            text = (kit / guide).read_text('utf-8')
+            block = text.partition('<!-- baseline:start -->')[2].partition('<!-- baseline:end -->')[0]
+            self.assertNotIn('/releases/download/', block)
+            self.assertRegex(block, r'!\[[^\]]+\]\(evals/latest/pelicans\.png\)')
+        self.assertTrue((kit / 'evals/latest/pelicans.png').is_file())
+
     def test_both_guides_embed_the_packaged_png_and_link_the_svg(self):
         import struct
         kit = self.unpack_team_archive()

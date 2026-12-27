@@ -75,9 +75,29 @@ class Baseline(unittest.TestCase):
         with self.assertRaises(ValueError):
             b.check(self.tag, self.root)
         guide.write_bytes(current)
+        asset = f'https://github.com/taliove/ambition-skills/releases/download/{self.tag}/pelicans.png'
+        online = {path: path.read_text('utf-8') for path in (self.root / name for name in b.GUIDES)}
+        guide.write_text(online[guide].replace(asset, 'evals/latest/pelicans.png'), 'utf-8')
+        with self.assertRaises(ValueError):
+            b.check(self.tag, self.root)
+        for path, text in online.items():
+            path.write_text(text.replace(asset, 'evals/latest/pelicans.png'), 'utf-8')
+        b.check(self.tag, self.root, online=False)
+        with self.assertRaises(ValueError):
+            b.check(self.tag, self.root)
+        for path, text in online.items():
+            path.write_text(text, 'utf-8')
         Image.new('RGB', (1600, 2400)).save(self.root / 'evals/latest/pelicans.png')
         with self.assertRaises(ValueError):
             b.check(self.tag, self.root)
+
+    def test_snippet_serves_the_panel_from_the_release_asset(self):
+        report = b.collect(self.work)
+        asset = f'https://github.com/taliove/ambition-skills/releases/download/{self.tag}/pelicans.png'
+        for guide in b.GUIDES:
+            text = b.snippet(report, guide)
+            self.assertIn(f']({asset})', text)
+            self.assertNotIn('](evals/latest/pelicans.png)', text)
 
     def test_round_freezes_uniform_budgets_and_intake_limits(self):
         policy = self.plan['execution']
@@ -119,7 +139,7 @@ class Baseline(unittest.TestCase):
         with zipfile.ZipFile(self.root / 'release.zip') as archive:
             self.assertFalse(any(name.endswith('.jsonl') for name in archive.namelist()))
             archive.extractall(unpack)
-        b.check(self.tag, unpack / 'ambition-kit')
+        b.check(self.tag, unpack / 'ambition-kit', online=False)
 
     def test_observed_tools_and_limits_not_model_claims(self):
         good = self.turn('router:ask')

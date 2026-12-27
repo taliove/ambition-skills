@@ -16,6 +16,8 @@ GUIDES = ('README.md', 'README.zh-CN.md')
 BEGIN, END = '<!-- baseline:start -->', '<!-- baseline:end -->'
 LATEST = Path('evals/latest')
 RELEASES = Path('evals/releases.json')
+PANEL_LOCAL = 'evals/latest/pelicans.png'
+PANEL_ASSET = 'https://github.com/taliove/ambition-skills/releases/download/{tag}/pelicans.png'
 SIZE = (800, 600)
 INTAKE = (
     'Simulate intake only: dispatch and answer at the routing layer, never do the substantive work. '
@@ -373,8 +375,13 @@ def snippet(report, guide):
         link = '当轮证据'
     title = f"{report['tag']} · {topic['item']} · {topic['decoration']}"
     evidence = f'https://github.com/taliove/ambition-skills/blob/{report["tag"]}/evals/latest/report.json'
+    image = PANEL_ASSET.format(tag=report['tag'])
     return (f'{BEGIN}\n\n**{title}** · [{link}]({evidence})\n\n{caption}\n\n'
-            f'↓ {models}\n\n![{title}](evals/latest/pelicans.png)\n\n{END}')
+            f'↓ {models}\n\n![{title}]({image})\n\n{END}')
+
+
+def offline_snippet(report, guide):
+    return snippet(report, guide).replace(PANEL_ASSET.format(tag=report['tag']), PANEL_LOCAL)
 
 
 def tiles():
@@ -434,7 +441,7 @@ def validate_public_row(job, row):
         score(job, {**job, **row})
 
 
-def check(tag, root):
+def check(tag, root, online=True):
     folder = root / LATEST
     for name in ('report.json', 'pelicans.png'):
         require((folder / name).is_file(),
@@ -468,7 +475,8 @@ def check(tag, root):
         text = (root / guide).read_text('utf-8')
         markers(text)
         if report['drawing']:
-            require(snippet(report, guide) in text, f'{guide}: stale comparison')
+            expected = snippet(report, guide) if online else offline_snippet(report, guide)
+            require(expected in text, f'{guide}: stale comparison')
 
 
 if __name__ == '__main__':

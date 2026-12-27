@@ -72,7 +72,7 @@ python3 -I kit.py check "$project"
 
 ↓ A / B / C / D
 
-![v0.2.11 · a leafy twig · golden stars on the spokes](evals/latest/pelicans.png)
+![v0.2.11 · a leafy twig · golden stars on the spokes](https://github.com/taliove/ambition-skills/releases/download/v0.2.11/pelicans.png)
 
 <!-- baseline:end -->
 
