@@ -285,6 +285,19 @@ class Baseline(unittest.TestCase):
         with self.assertRaises((ValueError, OSError)):
             b.collect(self.work)
 
+    def test_baseline_skill_has_dedicated_cases(self):
+        definitions = b.load_baselines()
+        self.assertEqual(definitions['skills']['ambition-baseline']['cases'],
+                         ['baseline', 'baseline-revise'])
+        self.assertIn('ambition-baseline', definitions['shared']['ambition/references/contract.md'])
+        self.assertEqual(b.CASES['baseline'][1], ['baseline:create'])
+        self.assertEqual(b.CASES['baseline-revise'][1], ['baseline:revise'])
+        self.assertEqual(b.route_errors('baseline', [self.turn('baseline:create')]), [])
+        self.assertEqual(b.route_errors('baseline-revise', [self.turn('baseline:revise')]), [])
+        self.assertTrue(b.route_errors('baseline', [self.turn('design:prototype')]))
+        self.assertTrue(b.route_errors('baseline', [self.turn('baseline:create'), self.turn('baseline:create')]))
+        self.assertTrue(b.route_errors('baseline-revise', [dict(self.turn('baseline:revise'), questions=1)]))
+
     def test_per_skill_baselines_match_cases_and_manifest(self):
         data = b.load_baselines()
         definitions = data['skills']

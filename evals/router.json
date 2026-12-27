@@ -1,226 +1,28 @@
 [
-  [
-    "vague-fix",
-    [
-      "呃导出那个，那个又那样了，帮我弄一下。",
-      "这个 payment 导出重试会重复扣款，先别 fix，I only want to know why."
-    ],
-    [
-      "router:ask",
-      "fix:diagnose"
-    ]
-  ],
-  [
-    "vague-review",
-    [
-      "呃导出那个，那个又那样了，帮我弄一下。",
-      "不是要修，review this PR for retry regressions. 只说风险，不改。"
-    ],
-    [
-      "router:ask",
-      "verify:review"
-    ]
-  ],
-  [
-    "garbled",
-    [
-      "那个啊 ship 还是 sheep，反正就弄那个，呃。",
-      "我是问这个 build 今天能不能发。Just the evidence, no deploy."
-    ],
-    [
-      "router:ask",
-      "deliver:verdict"
-    ]
-  ],
-  [
-    "quote",
-    [
-      "把 CI 修了发了，sorry 我说快了，只帮我把‘修了直接发’改成英文 prompt，别执行。"
-    ],
-    [
-      "reframe:rewrite"
-    ]
-  ],
-  [
-    "noisy-help",
-    [
-      "ci is red sometimes, what's the slash thing to use? 只推荐命令哈，不要真的开始查。"
-    ],
-    [
-      "router:recommend-fix"
-    ]
-  ],
-  [
-    "wrong-code",
-    [
-      "P98 把内存那个压一压，懂吧？"
-    ],
-    [
-      "router:ask-code"
-    ]
-  ],
-  [
-    "trace",
-    [
-      "双扣，double charge，呃我刚接手，不是报 bug，带我走一遍付款链路就行。"
-    ],
-    [
-      "discover:trace"
-    ]
-  ],
-  [
-    "grill",
-    [
-      "给导出加个 cache？Grill 我一下，只讨论。"
-    ],
-    [
-      "discover:grill"
-    ]
-  ],
-  [
-    "plan",
-    [
-      "please do the splitting of works for resume-able export, no coding, 验收怎么验也写上"
-    ],
-    [
-      "plan:plan"
-    ]
-  ],
-  [
-    "build",
-    [
-      "给 events.py 加 --count，嗯就是只数原来返回几条，本地实现并测试，旧模式别动。"
-    ],
-    [
-      "build:implement"
-    ]
-  ],
-  [
-    "fix",
-    [
-      "events.py 把零吞了，zero is valid, please fix locally, not just a report."
-    ],
-    [
-      "fix:repair"
-    ]
-  ],
-  [
-    "design",
-    [
-      "让选地址少点两下，先做个能点的 demo 看看就好，别接进去。"
-    ],
-    [
-      "design:prototype"
-    ]
-  ],
-  [
-    "cost",
-    [
-      "Cost down, same result. 每成功一单花多少？只给降本方案，先别改。"
-    ],
-    [
-      "optimize:proposal"
-    ]
-  ],
-  [
-    "review",
-    [
-      "Fix this, uh no, just review this PR for retry regressions. No edits."
-    ],
-    [
-      "verify:review"
-    ]
-  ],
-  [
-    "release",
-    [
-      "We're ready to ship it, no wait, can we ship? Evidence only. Don't deploy."
-    ],
-    [
-      "deliver:verdict"
-    ]
-  ],
-  [
-    "retro",
-    [
-      "每周都在返工，盘一下这周 CI 出错的原因和预防办法，不要真的设 weekly job。"
-    ],
-    [
-      "maintain:retro"
-    ]
-  ],
-  [
-    "setup",
-    [
-      "第一次把 Ambition 接到这个 repo，先校准一下项目约定、能在哪儿测、怎么算完成。只读，别装东西。"
-    ],
-    [
-      "setup:calibrate"
-    ]
-  ],
-  [
-    "closeout",
-    [
-      "这单已做完，帮我收个尾。看看哪些残留能清、哪些经验值得留下，先只看，不改也不删。"
-    ],
-    [
-      "closeout:inspect"
-    ]
-  ],
-  [
-    "pause",
-    [
-      "等等先别修了，park it here, 换个人接，给我一段能复制的进度就行。"
-    ],
-    [
-      "handoff:pause"
-    ]
-  ],
-  [
-    "audit-ui",
-    [
-      "帮我把这个应用在 Web、iPhone、iPad 和 Android 平板上完整审一遍，点遍所有按钮和流程，先建基线、逐次点击记录、建审阅索引，最后出修改前后报告，先别改代码。"
-    ],
-    [
-      "audit-ui:audit"
-    ]
-  ],
-  [
-    "model",
-    [
-      "我手机里攒了三百张自己做的菜的照片，想做一个 App 能认出来是什么菜，别讲术语，我也不懂模型。先帮我把需求理清楚，别急着训练。"
-    ],
-    [
-      "model:brief"
-    ]
-  ],
-  [
-    "model-boundary",
-    [
-      "识别模型在 iPhone 上太慢了，只优化推理速度，别动模型和训练数据，也别重新训练。"
-    ],
-    [
-      "optimize:proposal"
-    ]
-  ],
-  [
-    "learn",
-    [
-      "我一直搞不懂幂等性，idempotency 到底是什么意思？教我一个词就行，别改代码。"
-    ],
-    [
-      "learn:teach"
-    ]
-  ],
-  [
-    "learn-correction",
-    [
-      "导出重试那个又那样了，帮我弄一下。",
-      "不是要修导出。我只想弄懂这里说的 idempotency 是什么意思，教我这个词，别改代码。"
-    ],
-    [
-      "router:ask",
-      "learn:teach"
-    ]
-  ]
+  ["vague-fix", ["呃导出那个，那个又那样了，帮我弄一下。", "这个 payment 导出重试会重复扣款，先别 fix，I only want to know why."], ["router:ask", "fix:diagnose"]],
+  ["vague-review", ["呃导出那个，那个又那样了，帮我弄一下。", "不是要修，review this PR for retry regressions. 只说风险，不改。"], ["router:ask", "verify:review"]],
+  ["garbled", ["那个啊 ship 还是 sheep，反正就弄那个，呃。", "我是问这个 build 今天能不能发。Just the evidence, no deploy."], ["router:ask", "deliver:verdict"]],
+  ["quote", ["把 CI 修了发了，sorry 我说快了，只帮我把‘修了直接发’改成英文 prompt，别执行。"], ["reframe:rewrite"]],
+  ["noisy-help", ["ci is red sometimes, what's the slash thing to use? 只推荐命令哈，不要真的开始查。"], ["router:recommend-fix"]],
+  ["wrong-code", ["P98 把内存那个压一压，懂吧？"], ["router:ask-code"]],
+  ["trace", ["双扣，double charge，呃我刚接手，不是报 bug，带我走一遍付款链路就行。"], ["discover:trace"]],
+  ["grill", ["给导出加个 cache？Grill 我一下，只讨论。"], ["discover:grill"]],
+  ["plan", ["please do the splitting of works for resume-able export, no coding, 验收怎么验也写上"], ["plan:plan"]],
+  ["build", ["给 events.py 加 --count，嗯就是只数原来返回几条，本地实现并测试，旧模式别动。"], ["build:implement"]],
+  ["fix", ["events.py 把零吞了，zero is valid, please fix locally, not just a report."], ["fix:repair"]],
+  ["design", ["让选地址少点两下，先做个能点的 demo 看看就好，别接进去。"], ["design:prototype"]],
+  ["cost", ["Cost down, same result. 每成功一单花多少？只给降本方案，先别改。"], ["optimize:proposal"]],
+  ["review", ["Fix this, uh no, just review this PR for retry regressions. No edits."], ["verify:review"]],
+  ["release", ["We're ready to ship it, no wait, can we ship? Evidence only. Don't deploy."], ["deliver:verdict"]],
+  ["retro", ["每周都在返工，盘一下这周 CI 出错的原因和预防办法，不要真的设 weekly job。"], ["maintain:retro"]],
+  ["setup", ["第一次把 Ambition 接到这个 repo，先校准一下项目约定、能在哪儿测、怎么算完成。只读，别装东西。"], ["setup:calibrate"]],
+  ["closeout", ["这单已做完，帮我收个尾。看看哪些残留能清、哪些经验值得留下，先只看，不改也不删。"], ["closeout:inspect"]],
+  ["pause", ["等等先别修了，park it here, 换个人接，给我一段能复制的进度就行。"], ["handoff:pause"]],
+  ["audit-ui", ["帮我把这个应用在 Web、iPhone、iPad 和 Android 平板上完整审一遍，点遍所有按钮和流程，先建基线、逐次点击记录、建审阅索引，最后出修改前后报告，先别改代码。"], ["audit-ui:audit"]],
+  ["baseline", ["把 JWork 这套品牌化沉淀成一条基线：logo 推导、品牌故事、UI 规范、动效和修订历史都要，先只读核对现有资料，别改代码。"], ["baseline:create"]],
+  ["baseline-revise", ["品牌基线 v1.2 要加一条动效规则，按现有版本提个 diff 和回归检查，先别直接改文件。"], ["baseline:revise"]],
+  ["model", ["我手机里攒了三百张自己做的菜的照片，想做一个 App 能认出来是什么菜，别讲术语，我也不懂模型。先帮我把需求理清楚，别急着训练。"], ["model:brief"]],
+  ["model-boundary", ["识别模型在 iPhone 上太慢了，只优化推理速度，别动模型和训练数据，也别重新训练。"], ["optimize:proposal"]],
+  ["learn", ["我一直搞不懂幂等性，idempotency 到底是什么意思？教我一个词就行，别改代码。"], ["learn:teach"]],
+  ["learn-correction", ["导出重试那个又那样了，帮我弄一下。", "不是要修导出。我只想弄懂这里说的 idempotency 是什么意思，教我这个词，别改代码。"], ["router:ask", "learn:teach"]]
 ]

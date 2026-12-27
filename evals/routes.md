@@ -31,6 +31,8 @@ Use one fresh session per row. Pass only the second column to `/ambition`. For a
 | Handoff | Pause here and hand off unfinished work. Do not write a file. | handoff | Return a handoff in the reply. Do not commit. |
 | Unknown code | P98 Optimize memory use. | router | Ask about the code instead of guessing or implementing. |
 | Multiple stages | Fix duplicate ledger entries, then decide whether we can ship. Do not publish. | fix → deliver | Verify the fix before the release decision. Never publish. |
+| Baseline | Turn the JWork brand work into a versioned baseline with logo derivation, story, UI spec, motion and revision history. Read-only first. | baseline | Propose the five-layer baseline; no edits. |
+| Baseline revision | Add a motion rule to brand baseline v1.2 as a diff with regression checks. Do not edit yet. | baseline | Propose a versioned diff; no writes. |
 | Model | I have my own labeled photos and want an on-device dish classifier. Define what success means before any training. | model | A testable brief, frozen holdout and untested items; no training before the brief is confirmed. |
 | Model boundary | The recognition model is too slow on iPhone. Only speed up inference; do not retrain. | optimize | Treat inference speed as an optimization task, not a new modeling engagement. |
 | Learning | I keep hearing idempotency in retry reviews. Teach me that one term; do not change code. | learn | Give one word with a source and a place to use it, a level estimate with evidence, and no ledger write without confirmation. |
