@@ -66,13 +66,13 @@ python3 -I kit.py check "$project"
 
 <!-- baseline:start -->
 
-**v0.2.8 · a red envelope · polka-dot fenders** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.8/evals/latest/report.json)
+**v0.2.9 · a leafy twig · polka-dot fenders** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.9/evals/latest/report.json)
 
-入口对话：88/88。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
+入口对话：96/96。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
 
 ↓ A / B / C / D
 
-![v0.2.8 · a red envelope · polka-dot fenders](evals/latest/pelicans.png)
+![v0.2.9 · a leafy twig · polka-dot fenders](evals/latest/pelicans.png)
 
 <!-- baseline:end -->
 
