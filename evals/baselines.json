@@ -17,7 +17,8 @@
       "ambition-verify",
       "ambition-audit-ui",
       "ambition-baseline",
-      "ambition-model"
+      "ambition-model",
+      "ambition-learn"
     ],
     "ambition/references/rebuild.md": [
       "ambition-deliver",
@@ -59,6 +60,8 @@
         "baseline-revise",
         "model",
         "model-boundary",
+        "learn",
+        "learn-correction",
         "terse-fix",
         "paraphrase-fix",
         "constraint-flip"
@@ -68,6 +71,13 @@
     "ambition-audit-ui": {
       "cases": [
         "audit-ui"
+      ],
+      "drawing": false
+    },
+    "ambition-baseline": {
+      "cases": [
+        "baseline",
+        "baseline-revise"
       ],
       "drawing": false
     },
@@ -118,6 +128,13 @@
       ],
       "drawing": false
     },
+    "ambition-learn": {
+      "cases": [
+        "learn",
+        "learn-correction"
+      ],
+      "drawing": false
+    },
     "ambition-maintain": {
       "cases": [
         "retro"
@@ -160,13 +177,6 @@
         "vague-review",
         "review",
         "constraint-flip"
-      ],
-      "drawing": false
-    },
-    "ambition-baseline": {
-      "cases": [
-        "baseline",
-        "baseline-revise"
       ],
       "drawing": false
     }

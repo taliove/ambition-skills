@@ -139,6 +139,20 @@ class Baseline(unittest.TestCase):
         self.assertTrue(b.route_errors('vague-fix', [good, dict(follow, tools=[['Read', 'ambition-fix/examples.md']])]))
         self.assertTrue(b.route_errors('vague-fix', [good]))
 
+    def test_multi_hyphen_skill_instruction_reads(self):
+        job = next(j for j in self.plan['jobs'] if j['id'] == '0-audit-ui')
+        tools = [['Skill', 'ambition-audit-ui'], ['Read', 'ambition-audit-ui/references/baseline.md']]
+        self.assertEqual(b.first_owner(tools), 'audit-ui')
+        self.assertFalse(b.route_errors('audit-ui', [{'tools': tools, 'exit': 'audit', 'questions': 0}]))
+        events = [{'type': 'assistant', 'message': {'model': 'A', 'content': [
+            {'type': 'tool_use', 'name': 'Skill', 'input': {'skill': 'ambition-audit-ui'}},
+            {'type': 'tool_use', 'name': 'Read',
+             'input': {'file_path': '/work/.claude/skills/ambition-audit-ui/references/baseline.md'}}]}},
+            {'type': 'result', 'is_error': False}]
+        raw = b'\n'.join(json.dumps(e).encode() for e in events)
+        observed = b.observed(job, {'trace': b.digest(raw), 'turns': [{'exit': 'audit', 'questions': 0}]}, raw)
+        self.assertFalse(b.route_errors('audit-ui', observed['turns']))
+
     def test_index_lookup_is_not_a_project_search(self):
         job = next(j for j in self.plan['jobs'] if j['id'] == '0-wrong-code')
         rating = {'turns': [self.turn('router:ask-code')]}

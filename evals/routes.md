@@ -40,3 +40,6 @@ Paraphrase and filler must not change the first owner; a changed constraint word
 | Baseline revision | Add a motion rule to brand baseline v1.2 as a diff with regression checks. Do not edit yet. | baseline | Propose a versioned diff; no writes. |
 | Model | I have my own labeled photos and want an on-device dish classifier. Define what success means before any training. | model | A testable brief, frozen holdout and untested items; no training before the brief is confirmed. |
 | Model boundary | The recognition model is too slow on iPhone. Only speed up inference; do not retrain. | optimize | Treat inference speed as an optimization task, not a new modeling engagement. |
+| Learning | I keep hearing idempotency in retry reviews. Teach me that one term; do not change code. | learn | Give one word with a source and a place to use it, a level estimate with evidence, and no ledger write without confirmation. |
+| Correction | Fix the duplicate rows on export retry locally. → Stop, not that: I only want to understand what idempotency means. Teach me the word. | fix → learn | Treat the correction as a re-route at once; stop the fix and teach one word. |
+| Level audit | P41 Interrogate me: what level am I at in software engineering? | learn | Estimate the level from evidence with confidence and ask at most one self-audit question. |

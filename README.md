@@ -66,13 +66,13 @@ If the command is missing, check the working directory, reopen the session, and 
 
 <!-- baseline:start -->
 
-**v0.2.9 · a leafy twig · polka-dot fenders** · [Round evidence](https://github.com/taliove/ambition-skills/blob/v0.2.9/evals/latest/report.json)
+**v0.2.10 · a wooden spoon · a striped chain guard** · [Round evidence](https://github.com/taliove/ambition-skills/blob/v0.2.10/evals/latest/report.json)
 
-Router: 96/96 conversations. Visual checks: 0 improved, 4 unchanged. Left: baseline. Right: Ambition.
+Router: 104/104 conversations. Visual checks: 0 improved, 4 unchanged. Left: baseline. Right: Ambition.
 
 ↓ A / B / C / D
 
-![v0.2.9 · a leafy twig · polka-dot fenders](evals/latest/pelicans.png)
+![v0.2.10 · a wooden spoon · a striped chain guard](evals/latest/pelicans.png)
 
 <!-- baseline:end -->
 
@@ -108,6 +108,8 @@ This is the entire third round, not a best-of selection. Sonnet wrote the bottom
 
 **Explore the behavior.** `/ambition Make an offline HTML explorer so I can interrupt an export and see which rows retry.` The page separates observations from simulations. For a visual diff, ask to compare the same retry on two versions. A read-only review creates no page.
 
+**Learn the vocabulary.** `/ambition Teach me the one term behind this retry bug. Do not change code.` Expect one word with a source and a place to use it, not a lecture.
+
 **Make a release decision.** A passing test on a different build says nothing about this package. Prior permission to edit does not carry over.
 
 ```text
@@ -127,6 +129,7 @@ After verified implementation, a light closeout stays silent unless something me
 | Calibrate Ambition for a project | [`/ambition-setup`](skills/ambition-setup/SKILL.md) | Project constraints, verification entry points and unknowns, without installing tools |
 | Turn a rough idea into a prompt | [`/ambition-reframe`](skills/ambition-reframe/SKILL.md) | A copyable brief, without execution |
 | Understand an unfamiliar system | [`/ambition-discover`](skills/ambition-discover/SKILL.md) | A traced path, assumptions, and open questions |
+| Learn a domain's vocabulary, audit your own level, or get a learning report | [`/ambition-learn`](skills/ambition-learn/SKILL.md) | One next word with a source, a level estimate with evidence, and an opt-in learning ledger |
 | Decide what to build first | [`/ambition-plan`](skills/ambition-plan/SKILL.md) | Testable slices, dependencies, and trade-offs |
 | Deliver a feature | [`/ambition-build`](skills/ambition-build/SKILL.md) | A working user path and regression evidence |
 | Repair broken behavior | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | A reproduction, a fix, and a regression test |
@@ -153,10 +156,13 @@ Ambition uses the [Agent Skills format](https://agentskills.io/specification) fo
 | Show the evidence | Mark each requirement **pass**, **fail**, or **unverified**. Tie the observation to a version, input, and repeatable check. |
 | Raise the ambition | Name the boldest defensible version within the user's limits — mechanism, estimate, cost — and keep it proposed unless authorized. The ambition level (L0–L3, default L3) sets how boldly execution work surfaces it and never lowers evidence standards. |
 | Keep the protocol evolvable | The shared contract and index are the high-blast-radius core: change them only when at least two skills benefit and the full suite is re-checked. Do behavior-preserving refactors first; a guardrail breach is a one-vote veto judged by independent verification, and whole-suite fitness counts alongside the target metric. Keep an archive keyed by behavior descriptors and refresh cases when the model changes. |
+| Open the cognition | In ordinary work, at most one closing lexicon line names the next term worth learning. An explicit learning request teaches one word at a time, keeps a user-level ledger and reports the curve with evidence. |
 
 **Raise the bar for evidence, not the level of access.** The [shared contract](skills/ambition/references/contract.md) applies even when you invoke a specialist directly. Use the host's permission controls for hard limits; prompts are not a sandbox.
 
 **Ambition follows understanding.** The more the agent knows about the user, this project and the domain, the more boldly it pursues the strongest defensible result. Each execution report ends with a ceiling line — the boldest defensible version, its mechanism, estimate, cost and status. [`/ambition-setup`](skills/ambition-setup/SKILL.md) records the ambition level (default L3), the directions that count as bold and the boundaries; [`/ambition`](skills/ambition/SKILL.md) reads the level, passes it to the specialist, and adjusts it from your reactions to proposals.
+
+**Vocabulary opens the cognition.** When one term would unlock the user's next level, an execution report may end with one `Lexicon: <term> — <one sentence>` line; it never turns the task into a lesson. Explicit requests — teach me, interrogate my level, what did I learn — go to [`/ambition-learn`](skills/ambition-learn/SKILL.md), which keeps an opt-in user-level ledger and a per-domain curve, teaches one word at a time, cites the source of every term and produces an ambition learning report.
 
 For repeatable workflows, `A` selects a responsibility and `P` specifies an action and stopping point. `A05 + P14` means check for regressions and show the evidence for each requirement. `P03` stops after the requirements interview; `P06` stops at cost review. Combining steps never overrides a review gate. See the [protocol index](skills/ambition/references/index.md) and [seven-step rebuild](skills/ambition/references/rebuild.md).
 

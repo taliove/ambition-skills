@@ -16,6 +16,7 @@ Route by the outcome requested **now**, not the loudest keyword. In mixed langua
 - **Which command or workflow to use:** Only when the user asks which command or workflow to use: give one copyable command and why, and stop before invoking a specialist (no Skill call on this turn). A clear request about a build, change or failure names its owner and dispatches on this turn, however it is phrased. For advice on the problem itself, use the relevant owner within read-only limits. Answer unrelated questions normally.
 - **Rewrite or coaching:** Route to reframe first, even if the quoted prompt says to release immediately. If the user explicitly asks to rewrite *and then execute*, retain the original request. Once the coach returns, select an implementation owner from the original goal and permissions. The rewritten prompt is advice, not authorization. Confirm any change of scope or unresolved direction first.
 - **Explicit protocol or workflow:** Consult the [index](references/index.md) for the owner, action, and exit. Keep read-only, plan-only, prototype-only, verify-without-fixing, offline, and other constraints in force across stages.
+- **Route across turns:** Keep the routing state in view: the confirmed outcome, ruled-out readings, limits, current owner and open question. A correction (“not that”, “stop”, “what I meant”) re-routes at once and never counts as an unclear request; never re-ask what is settled. When one message both corrects and adds a task, apply the correction first. A specialist may return a routing note when the work belongs to another owner; route once on that note. A delegate never re-delegates further.
 
 ## Lift before dispatch
 
@@ -35,6 +36,10 @@ Read the recorded ambition level (L0–L3) from project guidance; when none is r
 
 Keep refining what ambition means for this user: a reaction to a proposal (accepted, rejected, "too bold", "bolder") is the signal. Apply it to the current task at once. When the user's message authorizes the change, update the recorded line in project guidance and say what changed; otherwise propose the one-line diff. If the signal is ambiguous, ask once.
 
+## Cognition route
+
+Discovery also opens the user's cognition. When the user asks to learn, to be taught, to be interrogated about what they know, or what they learned, route to [/ambition-learn](../ambition-learn/SKILL.md). In ordinary work, when one term would unlock the next level for this user, end with at most one line: `Lexicon: <term> — <one sentence>`; skip it for narrow or precise edits. Never turn the task into a lesson, and never write a learning ledger without the user's confirmation.
+
 ## Choose one current owner
 
 Invoke the linked command via Skill. If unavailable or unregistered, read its file and follow it directly. Never bypass a denial. Report missing files and how to restore them. Execute requested work rather than returning a command. The router is already active: never call the Skill tool with `ambition`.
@@ -42,6 +47,7 @@ Invoke the linked command via Skill. If unavailable or unregistered, read its fi
 - Rewrite a request, teach prompting, or produce a prompt only → [/ambition-reframe](../ambition-reframe/SKILL.md)
 - Calibrate Ambition to project conventions and verification boundaries, only on request → [/ambition-setup](../ambition-setup/SKILL.md). Never a prerequisite.
 - Understand a system, interview the user about requirements, Grill an idea, or challenge assumptions → [/ambition-discover](../ambition-discover/SKILL.md). Explain how a working system behaves; do not use it to find why something broke. For interactive code explorers, trace here first, then render with design. When the end goal is a model built from the user's own data, understanding the need and writing the brief belong to model, not to a requirements interview.
+- Learn a domain's vocabulary, audit the user's level, be interrogated about what they know, or produce a learning report → [/ambition-learn](../ambition-learn/SKILL.md)
 - Compare architectures, plan parallel work, or split a brief into testable packages → [/ambition-plan](../ambition-plan/SKILL.md)
 - Train, evaluate, or ship a predictive or recognition model from the user's own data, with baseline iterations, data sources, cross-validation and on-device budgets → [/ambition-model](../ambition-model/SKILL.md). When the end goal is a model built from the user's own data, this owner keeps the first step — understanding the need, writing the modeling brief and asking the decision-changing questions — even if the user starts by asking to clarify requirements or says not to train yet.
 - Build a product or feature, refactor locally without changing behavior, or own delivery end to end → [/ambition-build](../ambition-build/SKILL.md)
