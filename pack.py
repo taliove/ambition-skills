@@ -1,6 +1,7 @@
 """Build a deterministic standalone bundle from an explicit allowlist."""
 import argparse
 import hashlib
+import re
 import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -20,6 +21,8 @@ SUPPORT = ('LICENSE', 'README.md', 'README.zh-CN.md', 'kit.py', 'pack.py', 'test
                f'evals/preview-2/{name}' for name in COMPARISON)
 
 PREVIEW_ASSET = b'https://github.com/taliove/ambition-skills/releases/download/v0.1.0-preview.2/pelicans.png'
+PANEL_ASSET = re.compile(
+    rb'https://github\.com/taliove/ambition-skills/releases/download/[^/)\s]+/pelicans\.png')
 
 
 def checksums():
@@ -36,6 +39,7 @@ def pack(destination):
         for name, data in sorted({**docs, **skills}.items()):
             if name in ('README.md', 'README.zh-CN.md'):
                 data = data.replace(PREVIEW_ASSET, b'evals/preview-2/pelicans.png')
+                data = PANEL_ASSET.sub(b'evals/latest/pelicans.png', data)
             item = ZipInfo(f'ambition-kit/{name}')
             item.create_system = 3
             item.external_attr = 0o100644 << 16
