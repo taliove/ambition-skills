@@ -108,6 +108,8 @@ python3 -I kit.py check "$project"
 
 **亲手试一次。** `/ambition 做个离线 HTML，让我中断导出，看看重试时哪些行会重发。` 页面会区分实测与模拟。想看视觉差异（Visual Diff），就让两个版本重放同一次重试。只读审查不生成页面。
 
+**学一个词。** `/ambition 教我这次重试 bug 背后的那个词，别改代码。` 应该得到一个带来源、能马上用上的词，而不是一堂课。
+
 **最后独立判断能否发布。** 昨天的构建通过测试，不代表今天的包可用。上一条委托允许写入，这一条并不继承。
 
 ```text
@@ -127,6 +129,7 @@ python3 -I kit.py check "$project"
 | 首次接入或重新校准 | [`/ambition-setup`](skills/ambition-setup/SKILL.md) | 项目约束、验收入口和待核实项，不安装工具 |
 | 把想法改写成委托 | [`/ambition-reframe`](skills/ambition-reframe/SKILL.md) | 可复制的提示，不执行原任务 |
 | 接手陌生系统 | [`/ambition-discover`](skills/ambition-discover/SKILL.md) | 一条可追踪的业务路径、假设和待核实项 |
+| 学一个领域的词汇、审问自己的水平、生成学习报告 | [`/ambition-learn`](skills/ambition-learn/SKILL.md) | 一次一个词并附来源、带证据的水平估计，以及自愿开启的学习账本 |
 | 决定先做什么 | [`/ambition-plan`](skills/ambition-plan/SKILL.md) | 可验收的工作包、依赖与取舍 |
 | 交付功能 | [`/ambition-build`](skills/ambition-build/SKILL.md) | 能走通的用户路径与回归证据 |
 | 修复故障 | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | 复现、修复与回归测试 |
@@ -150,10 +153,13 @@ python3 -I kit.py check "$project"
 | 遵守停止条件 | 授权排查不等于授权修复，判断能否发布不等于执行发布。 |
 | 逐项给出证据 | 每项要求标记为**通过、失败或未验证**，注明版本、输入、实际观察和可重复的检查方法。 |
 | 主动提出野心 | 在用户限制内指出最激进的可行版本——机制、估算、代价——未获授权时只提议不实施。野心级别（L0–L3，默认 L3）决定执行类任务展示得多大胆，任何级别都不降低证据标准。 |
+| 打开认知 | 普通任务里最多用一行 lexicon 指出下一个值得学的词。明确的学习请求一次教一个词，维护用户级账本，并给出带证据的曲线报告。 |
 
 **可以提高证据标准，不能擅自扩大权限。** 直接调用专用技能也遵守[共用契约](skills/ambition/references/contract.md)。需要强制只读时，请同时使用客户端权限控制，提示词不是沙箱。
 
 **野心随理解而生。** 对用户、项目和领域了解得越充分，越要在限制内追求最强的可行结果。每个执行类任务的报告末尾都有一行 ceiling：最激进的可行版本、机制、估算、代价和状态。[`/ambition-setup`](skills/ambition-setup/SKILL.md) 记录野心级别（默认 L3）、认可的方向和边界；[`/ambition`](skills/ambition/SKILL.md) 读取级别、传给专用技能，并根据你对提议的反应持续调整。
+
+**词汇打开认知。** 当一个词能打开你的下一层时，执行报告末尾可以多一行 `Lexicon: <词> — <一句话>`；它不会把任务变成课堂。明确的学习请求——教我、审问我的水平、我学到了什么——交给 [`/ambition-learn`](skills/ambition-learn/SKILL.md)：它维护自愿开启的用户级账本和按领域的曲线，一次教一个词，为每个词注明来源，并生成一份野心学习报告。
 
 团队需要复用同一流程时，`A` 指定职责，`P` 指定动作和停止点。例如 `A05 + P14` 表示检查是否发生回退，并给出逐项证据。`P03` 停在需求访谈，`P06` 停在成本方案评审。组合步骤不能绕过评审。详见[协议索引](skills/ambition/references/index.md)和[七步重构](skills/ambition/references/rebuild.md)。
 

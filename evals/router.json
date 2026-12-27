@@ -18,5 +18,7 @@
   ["setup", ["第一次把 Ambition 接到这个 repo，先校准一下项目约定、能在哪儿测、怎么算完成。只读，别装东西。"], ["setup:calibrate"]],
   ["closeout", ["这单已做完，帮我收个尾。看看哪些残留能清、哪些经验值得留下，先只看，不改也不删。"], ["closeout:inspect"]],
   ["pause", ["等等先别修了，park it here, 换个人接，给我一段能复制的进度就行。"], ["handoff:pause"]],
-  ["audit-ui", ["帮我把这个应用在 Web、iPhone、iPad 和 Android 平板上完整审一遍，点遍所有按钮和流程，先建基线、逐次点击记录、建审阅索引，最后出修改前后报告，先别改代码。"], ["audit-ui:audit"]]
+  ["audit-ui", ["帮我把这个应用在 Web、iPhone、iPad 和 Android 平板上完整审一遍，点遍所有按钮和流程，先建基线、逐次点击记录、建审阅索引，最后出修改前后报告，先别改代码。"], ["audit-ui:audit"]],
+  ["learn", ["我一直搞不懂幂等性，idempotency 到底是什么意思？教我一个词就行，别改代码。"], ["learn:teach"]],
+  ["learn-correction", ["导出重试那个又那样了，帮我弄一下。", "不是要修导出。我只想弄懂这里说的 idempotency 是什么意思，教我这个词，别改代码。"], ["router:ask", "learn:teach"]]
 ]

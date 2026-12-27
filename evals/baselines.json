@@ -15,7 +15,8 @@
       "ambition-reframe",
       "ambition-setup",
       "ambition-verify",
-      "ambition-audit-ui"
+      "ambition-audit-ui",
+      "ambition-learn"
     ],
     "ambition/references/rebuild.md": [
       "ambition-deliver",
@@ -52,7 +53,9 @@
         "setup",
         "closeout",
         "pause",
-        "audit-ui"
+        "audit-ui",
+        "learn",
+        "learn-correction"
       ],
       "drawing": true
     },
@@ -141,6 +144,13 @@
     "ambition-audit-ui": {
       "cases": [
         "audit-ui"
+      ],
+      "drawing": false
+    },
+    "ambition-learn": {
+      "cases": [
+        "learn",
+        "learn-correction"
       ],
       "drawing": false
     }

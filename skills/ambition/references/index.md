@@ -58,10 +58,14 @@ Find `ambition-` plus the owner in the third column via the [router's links](../
 | P32 | Refactor rather than patch | build | Freeze compatibility and failure samples. Do not replace behavior while differences remain unexplained. |
 | A19 | UI experience audit | audit-ui | Freeze baselines, walk every flow per persona and device, index findings, and verify fixes. |
 | A20 | Ambition ceiling | build | Name the boldest defensible version within the user's limits: mechanism, estimate, cost and smallest validation experiment. Propose only unless authorized. |
+| A21 | Learning cognition | learn | Calibrate the user's level from evidence, teach one next word, keep the ledger and the curve. |
 | P33 | UI test baseline | audit-ui | Freeze version, environment, data and task scripts before any UI change; replay under identical conditions. |
 | P34 | Click-by-click ledger | audit-ui | Record every control and flow step with evidence that can be replayed. |
 | P35 | Before/after UI report | audit-ui | Present same-state before/after evidence, change points, reasons and untested items. |
 | P36 | Ambition level | setup | Record the level (default L3), accepted directions and boundaries in project guidance only after approval. |
+| P37 | Level audit | learn | Estimate the level per domain from evidence with confidence; ask at most one self-audit question. |
+| P38 | Vocabulary ledger | learn | Record term, source, status and evidence; separate demonstrated from inferred. |
+| P39 | Learning report | learn | Give the curve, inflection points, ledger and next three words, each linked to an event. |
 
 ## Named workflows
 
@@ -80,6 +84,8 @@ See the [seven-step rebuild](rebuild.md) for P25–P31. Choose one current owner
 - Rebuild a system: P25 P26 P27 P28 P29 P30 P31
 - Push performance limits: P01 P18 P19 P21 P14
 - Set the ambition dial: P36 A20
+- Learn a domain: P37 P38 P39
+- Learn from a task: A21 P38
 - Start a project: P03 P20 P24 P04 P11 P14
 - Reduce costs: P06 P18 P11 P21 P14
 - Refactor a legacy system: P20 P02 P05 P04 P11 P32 P12 P14

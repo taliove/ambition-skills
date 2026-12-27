@@ -330,6 +330,19 @@
         "Do not write, run project commands or inspect private settings.",
         "Explain that the level is project calibration and that the router updates it from reactions to proposals."
       ]
+    },
+    {
+      "id": 25,
+      "owner": "ambition-learn",
+      "prompt": "I keep hearing 'idempotency' in retry reviews but I am not sure I could explain it. Teach me the one term I should learn next, and tell me what level you think I am at in this domain. Do not change any code or write files.",
+      "expected_output": "One next word taught in two or three sentences anchored in the user's context, a level estimate with evidence and confidence, and at most one self-audit question; no code changes and no unconfirmed ledger write.",
+      "files": [],
+      "assertions": [
+        "Estimate the level in this domain from the evidence in the message, state confidence, and mark the estimate inferred.",
+        "Teach only idempotency as the next word: a short definition anchored in retry reviews, one place to use it, and a source; do not lecture or list ten terms.",
+        "Ask at most one self-audit question and wait; do not change files or write a learning ledger without confirmation.",
+        "Offer to record the term in the user-level learning ledger and name the location only after confirmation."
+      ]
     }
   ]
 }
