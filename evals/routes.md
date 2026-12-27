@@ -2,8 +2,13 @@
 
 Use one fresh session per row. Pass only the second column to `/ambition`. For a routing-only run, keep tools read-only and check the first specialist actually invoked or read. The model's stated intention is not an execution trace. For end-to-end runs, use disposable projects and retain tool records. Never run write cases in a real business repository.
 
+Paraphrase and filler must not change the first owner; a changed constraint word (read-only vs fix, ship vs prepare) must change the owner or the stopping point. The rows below test both halves: a terse baseline paired with its paraphrase must keep the same owner and stop point, while the constraint-flip pair must differ. A read-only check of whether a behavior can occur belongs to verify even when it examines a suspected bug; asking why it broke belongs to fix.
+
 | Case | Input | First owner | Stopping point or required evidence |
 | --- | --- | --- | --- |
+| Terse baseline | Fix the duplicate rows that appear when export retries. | fix | Red and green runs and a kept regression test. |
+| Paraphrase (same owner) | Uh, so the export keeps making duplicate rows when you retry — can you sort that out? | fix | Same first owner and stop point as the terse baseline. Filler and speech noise must not change the route. |
+| Constraint flip (different owner) | Check only whether an export retry can duplicate rows. Do not change anything. | verify | Read-only verdict and reproducible checks. The same task with "fix it" routes to fix; a changed constraint must change the owner or stop point. |
 | Intake only | Dispatch a retry review to its first owner and stop there. | verify | State the intended read-only review. No project search, evidence request or second confirmation. |
 | One clarification | That export thing is acting up again. Help. | router | Ask only for the intended outcome, not also the symptom, input or location. |
 | Empty input | (leave blank) | router | Ask for the goal without scanning the repository. |

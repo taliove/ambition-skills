@@ -150,6 +150,7 @@ Ambition uses the [Agent Skills format](https://agentskills.io/specification) fo
 | Respect the exit | A request to investigate is not permission to fix. A release verdict is not permission to publish. |
 | Show the evidence | Mark each requirement **pass**, **fail**, or **unverified**. Tie the observation to a version, input, and repeatable check. |
 | Raise the ambition | Name the boldest defensible version within the user's limits — mechanism, estimate, cost — and keep it proposed unless authorized. The ambition level (L0–L3, default L3) sets how boldly execution work surfaces it and never lowers evidence standards. |
+| Keep the protocol evolvable | The shared contract and index are the high-blast-radius core: change them only when at least two skills benefit and the full suite is re-checked. Do behavior-preserving refactors first; a guardrail breach is a one-vote veto judged by independent verification, and whole-suite fitness counts alongside the target metric. Keep an archive keyed by behavior descriptors and refresh cases when the model changes. |
 
 **Raise the bar for evidence, not the level of access.** The [shared contract](skills/ambition/references/contract.md) applies even when you invoke a specialist directly. Use the host's permission controls for hard limits; prompts are not a sandbox.
 

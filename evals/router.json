@@ -18,5 +18,8 @@
   ["setup", ["第一次把 Ambition 接到这个 repo，先校准一下项目约定、能在哪儿测、怎么算完成。只读，别装东西。"], ["setup:calibrate"]],
   ["closeout", ["这单已做完，帮我收个尾。看看哪些残留能清、哪些经验值得留下，先只看，不改也不删。"], ["closeout:inspect"]],
   ["pause", ["等等先别修了，park it here, 换个人接，给我一段能复制的进度就行。"], ["handoff:pause"]],
-  ["audit-ui", ["帮我把这个应用在 Web、iPhone、iPad 和 Android 平板上完整审一遍，点遍所有按钮和流程，先建基线、逐次点击记录、建审阅索引，最后出修改前后报告，先别改代码。"], ["audit-ui:audit"]]
+  ["audit-ui", ["帮我把这个应用在 Web、iPhone、iPad 和 Android 平板上完整审一遍，点遍所有按钮和流程，先建基线、逐次点击记录、建审阅索引，最后出修改前后报告，先别改代码。"], ["audit-ui:audit"]],
+  ["terse-fix", ["Fix the duplicate rows that appear when export retries."], ["fix:repair"]],
+  ["paraphrase-fix", ["Uh, so the export keeps making duplicate rows when you retry — can you sort that out?"], ["fix:repair"]],
+  ["constraint-flip", ["Check only whether an export retry can duplicate rows. Do not change anything."], ["verify:review"]]
 ]
