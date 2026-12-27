@@ -195,7 +195,7 @@ def first_owner(tools):
             if target in ('ambition/references/index.md', 'ambition/references/contract.md',
                           'ambition/references/rebuild.md'):
                 continue
-            match = re.fullmatch(r'(?:\.claude/skills/)?(ambition(?:-[a-z]+)?)/SKILL\.md', target)
+            match = re.fullmatch(r'(?:\.claude/skills/)?(ambition(?:-[a-z]+)*)/SKILL\.md', target)
             if not match and owners:
                 continue
             require(match, 'unexpected project read before dispatch')
@@ -215,7 +215,7 @@ def first_owner(tools):
 
 def instruction_path(path):
     match = re.fullmatch(
-        r'(?:.*/)?\.claude/skills/(ambition(?:-[a-z]+)?/(?:SKILL|examples|references/[a-z]+)\.md)',
+        r'(?:.*/)?\.claude/skills/(ambition(?:-[a-z]+)*/(?:SKILL|examples|references/[a-z]+)\.md)',
         path.replace('\\', '/'))
     return match[1] if match else '<project>'
 
@@ -223,7 +223,7 @@ def instruction_path(path):
 def check_intake(tools):
     for tool, target in tools:
         if tool == 'Read':
-            require(re.fullmatch(r'(?:\.claude/skills/)?ambition(?:-[a-z]+)?/'
+            require(re.fullmatch(r'(?:\.claude/skills/)?ambition(?:-[a-z]+)*/'
                                  r'(?:SKILL|examples|references/[a-z]+)\.md', target),
                     'project inspection during intake')
         elif tool in ('Grep', 'Glob'):
