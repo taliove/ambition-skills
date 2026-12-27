@@ -31,7 +31,7 @@ For substantive work, invoke the owner **before project actions**. In its argume
 
 ## Ambition level
 
-Read the recorded ambition level (L0–L3) from project guidance; when none is recorded, default to L3. Pass the level in the dispatch arguments. The level changes how strongly execution skills surface a bolder version; it never lowers verification standards.
+Read the recorded ambition level (L0–L3) from project guidance; when none is recorded, default to L3. Pass the level in the dispatch arguments. During routing-only intake, including a simulated intake, never read or search project files for it: use a level already stated in the request, otherwise the default L3. The level changes how strongly execution skills surface a bolder version; it never lowers verification standards.
 
 Keep refining what ambition means for this user: a reaction to a proposal (accepted, rejected, "too bold", "bolder") is the signal. Apply it to the current task at once. When the user's message authorizes the change, update the recorded line in project guidance and say what changed; otherwise propose the one-line diff. If the signal is ambiguous, ask once.
 
