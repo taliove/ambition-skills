@@ -133,6 +133,7 @@ python3 -I kit.py check "$project"
 | 改进界面布局或排版，或打磨视觉与交互作品 | [`/ambition-design`](skills/ambition-design/SKILL.md) | 按委托交付隔离原型、打磨过的成品或实测过的交互 |
 | 跨 Web、iOS、iPadOS、Android 手机与平板、桌面端做多角色 UI 审计，建立基线、点击记录与审阅索引 | [`/ambition-audit-ui`](skills/ambition-audit-ui/SKILL.md) | 分门别类的证据化审阅索引，以及修改前后的对照说明与未测项 |
 | 为品牌、交互、动效、文案或可访问性等品味维度建立或修订带版本的基线 | [`/ambition-baseline`](skills/ambition-baseline/SKILL.md) | 含定义、规范、依据标识、承载物与修订历史的五层基线 |
+| 从自己的数据训练、评估、校准并交付识别或预测模型，含基线迭代、新数据源、分组交叉验证、冻结盲测集与端侧预算 | [`/ambition-model`](skills/ambition-model/SKILL.md) | 可测试的建模 brief、冻结盲测集、分组验证证据、端侧预算报告，以及带未测项的模型包 |
 | 提速、降本、缩小体积或优化 CI / 智能体工作流耗时 | [`/ambition-optimize`](skills/ambition-optimize/SKILL.md) | 同口径实测，以及保留或淘汰改动的理由 |
 | 独立验收或审计测试价值 | [`/ambition-verify`](skills/ambition-verify/SKILL.md) | 反例和逐项结论 |
 | 判断能否发布 | [`/ambition-deliver`](skills/ambition-deliver/SKILL.md) | 针对具体版本的结论、缺口和回退步骤 |

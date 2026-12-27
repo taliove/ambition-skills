@@ -1,0 +1,17 @@
+image_id,content_hash,source,label,captured_at
+img_001,a1b2c3d4,restaurant_a,ramen,2026-01-04
+img_002,a1b2c3d4,restaurant_b,ramen,2026-01-05
+img_003,b2c3d4e5,restaurant_a,ramen,2026-01-04
+img_004,c3d4e5f6,restaurant_a,dumplings,2026-01-06
+img_005,d4e5f6a7,restaurant_b,dumplings,2026-01-07
+img_006,e5f6a7b8,restaurant_b,noodles,2026-01-08
+img_007,f6a7b8c9,restaurant_c,ramen,2026-01-09
+img_008,a7b8c9d0,restaurant_c,dumplings,2026-01-10
+img_009,b8c9d0e1,restaurant_c,noodles,2026-01-11
+img_010,c9d0e1f2,home_kitchen,ramen,2026-02-01
+img_011,d0e1f2a3,home_kitchen,dumplings,2026-02-02
+img_012,e1f2a3b4,home_kitchen,noodles,2026-02-03
+img_013,f2a3b4c5,restaurant_a,noodles,2026-01-12
+img_014,a3b4c5d6,restaurant_b,ramen,2026-01-13
+img_015,b4c5d6e7,home_kitchen,dumplings,2026-02-04
+img_016,c5d6e7f8,home_kitchen,ramen,2026-02-05

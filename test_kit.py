@@ -27,7 +27,7 @@ class Navigation(unittest.TestCase):
                 r'\]\(([^)]+\.md)\)', path.read_text('utf-8')))
         index = (ENTRY.parent / 'references/index.md').read_text('utf-8')
         codes = re.findall(r'^\| ([AP]\d\d) \|', index, re.M)
-        expected = [f'{letter}{n:02}' for letter, size in [('A', 21), ('P', 38)]
+        expected = [f'{letter}{n:02}' for letter, size in [('A', 22), ('P', 42)]
                     for n in range(1, size + 1)]
         self.assertCountEqual(expected, codes)
         for line in index.splitlines():
@@ -39,7 +39,7 @@ class Navigation(unittest.TestCase):
         entry = (SKILLS / 'ambition/SKILL.md').read_text('utf-8')
         self.assertIn('[/ambition-baseline](../ambition-baseline/SKILL.md)', entry)
         index = (ENTRY.parent / 'references/index.md').read_text('utf-8')
-        for code in ('A21', 'P37', 'P38'):
+        for code in ('A22', 'P41', 'P42'):
             self.assertIn(f'| {code} |', index)
         definitions = json.loads((ROOT / 'evals/baselines.json').read_text('utf-8'))
         self.assertEqual(definitions['skills']['ambition-baseline']['cases'],

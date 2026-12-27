@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-COMMANDS = ('ambition', 'ambition-reframe', 'ambition-discover', 'ambition-plan',
+COMMANDS = ('ambition', 'ambition-reframe', 'ambition-discover', 'ambition-plan', 'ambition-model',
             'ambition-build', 'ambition-fix', 'ambition-design', 'ambition-audit-ui', 'ambition-optimize',
             'ambition-verify', 'ambition-deliver', 'ambition-maintain', 'ambition-handoff',
             'ambition-closeout', 'ambition-setup', 'ambition-baseline')
@@ -15,6 +15,12 @@ FILES = tuple(Path(name, 'SKILL.md') for name in COMMANDS) + (
     Path('ambition/references/rebuild.md'), Path('ambition-reframe/examples.md'),
     Path('ambition-design/references/layout.md'),
     Path('ambition-design/references/visual-system.md'),
+    Path('ambition-model/references/brief.md'),
+    Path('ambition-model/references/data-and-validation.md'),
+    Path('ambition-model/references/training-and-data.md'),
+    Path('ambition-model/references/on-device.md'),
+    Path('ambition-model/references/cross-check.md'),
+    Path('ambition-model/references/model-card.md'),
     Path('ambition-audit-ui/references/baseline.md'),
     Path('ambition-audit-ui/references/device-matrix.md'),
     Path('ambition-audit-ui/references/personas.md'),
