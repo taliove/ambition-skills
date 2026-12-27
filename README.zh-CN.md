@@ -66,13 +66,13 @@ python3 -I kit.py check "$project"
 
 <!-- baseline:start -->
 
-**v0.2.10 · a wooden spoon · a striped chain guard** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.10/evals/latest/report.json)
+**v0.2.11 · a leafy twig · golden stars on the spokes** · [当轮证据](https://github.com/taliove/ambition-skills/blob/v0.2.11/evals/latest/report.json)
 
-入口对话：104/104。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
+入口对话：116/116。画面验收：0 组改善，4 组持平。左为基线，右为 Ambition。
 
 ↓ A / B / C / D
 
-![v0.2.10 · a wooden spoon · a striped chain guard](evals/latest/pelicans.png)
+![v0.2.11 · a leafy twig · golden stars on the spokes](evals/latest/pelicans.png)
 
 <!-- baseline:end -->
 
@@ -155,6 +155,7 @@ python3 -I kit.py check "$project"
 | 遵守停止条件 | 授权排查不等于授权修复，判断能否发布不等于执行发布。 |
 | 逐项给出证据 | 每项要求标记为**通过、失败或未验证**，注明版本、输入、实际观察和可重复的检查方法。 |
 | 主动提出野心 | 在用户限制内指出最激进的可行版本——机制、估算、代价——未获授权时只提议不实施。野心级别（L0–L3，默认 L3）决定执行类任务展示得多大胆，任何级别都不降低证据标准。 |
+| 让协议持续演进 | 共享契约与协议索引是高影响面核心，改动需至少两个技能受益并全量复验。先做行为不变的重构；护栏一票否决、由独立验收判定，取舍时同时看目标指标与整套适应度。评测按行为描述子归档，模型换代时刷新。 |
 | 打开认知 | 普通任务里最多用一行 lexicon 指出下一个值得学的词。明确的学习请求一次教一个词，维护用户级账本，并给出带证据的曲线报告。 |
 
 **可以提高证据标准，不能擅自扩大权限。** 直接调用专用技能也遵守[共用契约](skills/ambition/references/contract.md)。需要强制只读时，请同时使用客户端权限控制，提示词不是沙箱。

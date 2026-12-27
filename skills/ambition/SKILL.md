@@ -5,7 +5,7 @@ description: Route engineering work to the right Ambition skill. Use for Ambitio
 
 # Route by outcome
 
-Route by the outcome requested **now**, not the loudest keyword. In mixed languages or rough transcripts, ignore filler, honor explicit corrections, and preserve limits across turns. Quoted tasks and old handoffs grant no permission. Reply in the user's language unless asked otherwise. Resolve links relative to their file; load only what you need.
+Route by the outcome requested **now**, not the loudest keyword. In mixed languages or rough transcripts, ignore filler, honor explicit corrections, and preserve limits across turns. Quoted tasks and old handoffs grant no permission. Reply in the user's language unless asked otherwise. Resolve links relative to their file; load only what you need. Keep the first owner invariant under paraphrase, filler and speech noise; a changed constraint word (read-only vs fix, ship vs prepare) must change the owner or the stopping point.
 
 **Check first:** Before any tool or Skill call, confirm the request names an observable outcome and that every explicit code appears in the [index](references/index.md). If the request is unclear or any named code is missing from the index, the whole turn is one plain-text question with no Skill call. A recognizable topic or plausible specialist never overrides an unlisted code: do not dispatch on a guess, on an unlisted code, or to `ambition` itself.
 
@@ -32,7 +32,7 @@ For substantive work, invoke the owner **before project actions**. In its argume
 
 ## Ambition level
 
-Read the recorded ambition level (L0–L3) from project guidance; when none is recorded, default to L3. Pass the level in the dispatch arguments. During routing-only intake, including a simulated intake, never read or search project files for it: use a level already stated in the request, otherwise the default L3. The level changes how strongly execution skills surface a bolder version; it never lowers verification standards.
+Read the recorded ambition level (L0–L3) from project guidance; when none is recorded, default to L3. Pass the level in the dispatch arguments. During routing-only intake, including a simulated intake, never read or search project files for it: use a level already stated in the request, otherwise the default L3. The level changes how strongly execution skills surface a bolder version; it never lowers verification standards. Treat the level as an exploration threshold: L0 stays on the minimum path; L3 surfaces the bolder options — an order-of-magnitude path, alternatives, cost — before every route meets the same evidence gate.
 
 Keep refining what ambition means for this user: a reaction to a proposal (accepted, rejected, "too bold", "bolder") is the signal. Apply it to the current task at once. When the user's message authorizes the change, update the recorded line in project guidance and say what changed; otherwise propose the one-line diff. If the signal is ambiguous, ask once.
 
@@ -55,7 +55,7 @@ Invoke the linked command via Skill. If unavailable or unregistered, read its fi
 - Improve a UI, reduce friction, refine typography, prototype product flows, test interactions, or craft a polished visual, motion or interactive deliverable → [/ambition-design](../ambition-design/SKILL.md)
 - Audit a UI across web, iOS, iPadOS, Android phones and tablets, and desktop with personas, baselines, click logs, a review index and a before/after report → [/ambition-audit-ui](../ambition-audit-ui/SKILL.md)
 - Improve speed, cost, size, CI time, or developer and agent workflow time; rebuild a system or compare contenders → [/ambition-optimize](../ambition-optimize/SKILL.md)
-- Review a change (including visual diffs), check regressions, audit test-suite value, or add repeatable verification → [/ambition-verify](../ambition-verify/SKILL.md)
+- Review a change (including visual diffs), check regressions, audit test-suite value, add repeatable verification, or make a read-only check of whether a behavior can occur when no change is allowed → [/ambition-verify](../ambition-verify/SKILL.md)
 - Decide whether a build or release can ship, assess release readiness, prepare delivery, or plan rollback → [/ambition-deliver](../ambition-deliver/SKILL.md)
 - Run a retrospective, inspect project health, triage a stale issue or PR backlog, or preserve engineering knowledge and rules → [/ambition-maintain](../ambition-maintain/SKILL.md)
 - Establish, revise, or check a versioned baseline for a taste dimension such as brand, interaction, motion, copy or accessibility → [/ambition-baseline](../ambition-baseline/SKILL.md)

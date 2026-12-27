@@ -36,6 +36,14 @@ Understand the goal, decide from evidence, implement the smallest testable slice
 
 Address root causes. Check commands for out-of-scope effects before running them. Run focused tests before the full suite. Never skip tests to claim success, weaken assertions, or fabricate a pass.
 
+## Keep the protocol evolvable
+
+- **Shared core vs local rules.** `contract.md` and `index.md` are the shared core read by every skill; treat an edit there as a high-blast-radius change. Change the shared core only with evidence that at least two skills benefit and a full-suite re-check that no skill regresses; put domain-specific rules in the owning skill file instead.
+- **Split rather than overload.** When one skill takes on a second distinct outcome class, duplicate it, specialize the copy, and register it everywhere the suite requires (router link, index code, kit command list, baseline entry) instead of stacking conditions in the original.
+- **Neutral changes first.** A behavior-preserving refactor or simplification that leaves every behavior case identical is a cheap, neutral change. Make it before adding capability, and record whether the follow-up needs less change.
+- **Independent checks.** Prefer a structurally different second check over a copy of the first; a copied check shares its blind spots. Count a check as observing an error only when it reaches the changed path and the difference shows in its output or observable state.
+- **One evidence gate at every level.** The ambition level decides how strongly a bolder option is surfaced, never the evidence gate. Stress runs — stripped context, rough transcript, a changed constraint — can add cases, never lower one.
+
 ## Report what the evidence supports
 
 For each hard requirement, record **pass / fail / unverified**, version and input, observed behavior, and a rerunnable command or evidence location. Separate estimates, stretch goals, and measurements. Disclose decision-changing facts immediately. Limit conclusions to what you tested.

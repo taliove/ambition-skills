@@ -79,6 +79,92 @@ class Navigation(unittest.TestCase):
             self.assertTrue(body.strip())
 
 
+class ProtocolEvolution(unittest.TestCase):
+    """The protocol-evolution rules stay executable in the shipped sources."""
+    MEDICAL = re.compile(
+        r'\b(cancer\w*|tumou?r\w*|apopto\w*|immun\w*|metasta\w*|oncogen\w*|malignan\w*|'
+        r'leukemi\w*|neoplas\w*|carcinog\w*|sarcoma\w*|organism\w*|pathogen\w*|toxin\w*|virus\w*)\b'
+        r'|\u80bf\u7624|\u764c|\u51cb\u4ea1|\u514d\u75ab|\u75c5\u539f|\u75c5\u6bd2|\u6bd2\u7d20',
+        re.I)
+
+    def scan_paths(self):
+        return tuple(sorted(SKILLS.rglob('*.md'))) + (
+            ROOT / 'README.md', ROOT / 'README.zh-CN.md', ROOT / 'evals/routes.md')
+
+    def read(self, *parts):
+        return SKILLS.joinpath(*parts).read_text('utf-8')
+
+    def test_skill_sources_use_no_medical_terms(self):
+        for path in self.scan_paths():
+            with self.subTest(path=path.relative_to(ROOT).as_posix()):
+                self.assertIsNone(self.MEDICAL.search(path.read_text('utf-8')))
+
+    def test_shared_core_rules_are_documented(self):
+        contract = self.read('ambition/references/contract.md')
+        for phrase in ('Shared core vs local rules', 'high-blast-radius', 'Split rather than overload',
+                       'Neutral changes first', 'Independent checks', 'One evidence gate at every level',
+                       'stripped context, rough transcript, a changed constraint'):
+            self.assertIn(phrase, contract)
+        self.assertIn('behavior-preserving refactor as a neutral change',
+                      self.read('ambition-build/SKILL.md'))
+
+    def test_guardrails_have_veto_ownership_and_whole_suite_fitness(self):
+        index = self.read('ambition/references/index.md')
+        p18 = next(line for line in index.splitlines() if line.startswith('| P18 |'))
+        optimize = self.read('ambition-optimize/SKILL.md')
+        for phrase in ('one-vote veto', 'verify owns the guardrail check', 'whole-suite fitness'):
+            self.assertIn(phrase, p18)
+            self.assertIn(phrase, optimize)
+
+    def test_verify_measures_detection_strength_and_stress(self):
+        verify = self.read('ambition-verify/SKILL.md')
+        for phrase in ('verify owns the guardrail check and its verdict', 'whole-suite fitness',
+                       'mutation campaign', 'kill rate', 'structurally different second check',
+                       'under stress'):
+            self.assertIn(phrase, verify)
+
+    def test_optimize_keeps_a_behavior_descriptor_archive(self):
+        optimize = self.read('ambition-optimize/SKILL.md')
+        for phrase in ('archive keyed by behavior descriptors', 'empty cells',
+                       'version each case was written against'):
+            self.assertIn(phrase, optimize)
+        self.assertIn('version each case was written against', self.read('ambition-maintain/SKILL.md'))
+
+    def test_levels_are_an_exploration_threshold_not_an_evidence_gate(self):
+        router = self.read('ambition/SKILL.md')
+        setup = self.read('ambition-setup/SKILL.md')
+        for text in (router, setup):
+            self.assertIn('exploration threshold', text)
+            self.assertIn('same evidence gate', text)
+        self.assertIn('invariant under paraphrase', router)
+
+    def test_router_evals_pair_paraphrase_with_constraint_flip(self):
+        routes = (ROOT / 'evals/routes.md').read_text('utf-8')
+        rows = {}
+        for line in routes.splitlines():
+            cells = [cell.strip() for cell in line.split('|')]
+            if len(cells) > 4 and cells[1]:
+                rows[cells[1]] = cells
+        pairs = {
+            'Terse baseline': ('terse-fix', 'fix', 'repair'),
+            'Paraphrase (same owner)': ('paraphrase-fix', 'fix', 'repair'),
+            'Constraint flip (different owner)': ('constraint-flip', 'verify', 'review'),
+        }
+        for label, (_, owner, _) in pairs.items():
+            self.assertEqual(rows[label][3], owner)
+        self.assertIn('must not change the first owner', routes)
+        self.assertIn('must change the owner or the stopping point', routes)
+        router_file = ROOT / 'evals/router.json'
+        if router_file.exists():
+            # routes.md ships in the offline kit; router.json stays repo-only.
+            router = {name: (prompts, goals) for name, prompts, goals in
+                      json.loads(router_file.read_text('utf-8'))}
+            for label, (case, owner, stop) in pairs.items():
+                with self.subTest(row=label):
+                    self.assertEqual(rows[label][2], router[case][0][0])
+                    self.assertEqual(router[case][1], [f'{owner}:{stop}'])
+
+
 class Distribution(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()

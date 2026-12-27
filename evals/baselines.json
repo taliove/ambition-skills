@@ -61,7 +61,10 @@
         "model",
         "model-boundary",
         "learn",
-        "learn-correction"
+        "learn-correction",
+        "terse-fix",
+        "paraphrase-fix",
+        "constraint-flip"
       ],
       "drawing": true
     },
@@ -113,7 +116,9 @@
     "ambition-fix": {
       "cases": [
         "vague-fix",
-        "fix"
+        "fix",
+        "terse-fix",
+        "paraphrase-fix"
       ],
       "drawing": false
     },
@@ -170,7 +175,8 @@
     "ambition-verify": {
       "cases": [
         "vague-review",
-        "review"
+        "review",
+        "constraint-flip"
       ],
       "drawing": false
     }

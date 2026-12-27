@@ -334,7 +334,8 @@ class Baseline(unittest.TestCase):
     def test_scope_selects_cases_and_drawing(self):
         plan = b.plan_for('v1.2.4-test', 7, ['ambition-fix'], False)
         self.assertEqual([j['id'] for j in plan['jobs']],
-                         [f'{i}-{case}' for i in range(len(b.MODELS)) for case in ('vague-fix', 'fix')])
+                         [f'{i}-{case}' for i in range(len(b.MODELS))
+                          for case in ('vague-fix', 'fix', 'terse-fix', 'paraphrase-fix')])
         self.assertTrue(all('arm' not in job for job in plan['jobs']))
         plan = b.plan_for('v1.2.4-test', 7, ['ambition-design'], True)
         ids = [job['id'] for job in plan['jobs']]
@@ -384,7 +385,7 @@ class Baseline(unittest.TestCase):
         report = json.loads((self.root / b.LATEST / 'report.json').read_bytes())
         self.assertEqual(report['scope'], ['ambition-fix'])
         self.assertFalse(report['drawing'])
-        self.assertEqual(len(report['rows']), len(b.MODELS) * 2)
+        self.assertEqual(len(report['rows']), len(b.MODELS) * 4)
         for guide in b.GUIDES:
             self.assertEqual((self.root / guide).read_bytes(), guides_before[guide])
         self.assertEqual((self.root / b.LATEST / 'pelicans.png').read_bytes(), panel_before)

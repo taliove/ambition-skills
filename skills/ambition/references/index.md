@@ -41,7 +41,7 @@ Find `ambition-` plus the owner in the third column via the [router's links](../
 | P15 | Visual verification | design | Inspect light and dark themes on desktop and narrow screens. Complete the keyboard path. |
 | P16 | Reduce friction by 90% | design | Compare only in isolation. Keep necessary confirmations. Record steps, time, and recovery. |
 | P17 | Avoid generic design | design | Produce three inexpensive prototypes for the same task. Recommend one and await selection. Leave production untouched. |
-| P18 | Prevent metric gaming | optimize | Freeze the primary metric, guardrails, control, and a holdout separate from exploratory data first. |
+| P18 | Prevent metric gaming | optimize | Freeze the primary metric, guardrails, control, and a holdout separate from exploratory data first. Any guardrail breach is a one-vote veto; verify owns the guardrail check; score whole-suite fitness alongside the target metric. |
 | P19 | Simple oracle | optimize | Compare with a reference implementation in isolation. Minimize any discrepancy in output or side effects before continuing. |
 | P20 | Minimal context pack | discover | Give a one-page entry point, sample, contract, and reproduction. Check understanding in a fresh session or mark it unverified. |
 | P21 | Blind comparison | optimize | Freeze versions before comparing groups. Use new samples if tuning resumes. |
