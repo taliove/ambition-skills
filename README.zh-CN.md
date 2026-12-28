@@ -131,6 +131,7 @@ python3 -I kit.py check "$project"
 | 接手陌生系统 | [`/ambition-discover`](skills/ambition-discover/SKILL.md) | 一条可追踪的业务路径、假设和待核实项 |
 | 学一个领域的词汇、审问自己的水平、生成学习报告 | [`/ambition-learn`](skills/ambition-learn/SKILL.md) | 一次一个词并附来源、带证据的水平估计，以及自愿开启的学习账本 |
 | 决定先做什么 | [`/ambition-plan`](skills/ambition-plan/SKILL.md) | 可验收的工作包、依赖与取舍 |
+| 并行铺开多个 worker 做覆盖、候选竞速、轮番批评或独立验证汇总 | [`/ambition-swarm`](skills/ambition-swarm/SKILL.md) | 一份带逐片结果、排序后的发现和明确缺口的证据报告 |
 | 交付功能 | [`/ambition-build`](skills/ambition-build/SKILL.md) | 能走通的用户路径与回归证据 |
 | 修复故障 | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | 复现、修复与回归测试 |
 | 改进界面布局或排版，或打磨视觉与交互作品 | [`/ambition-design`](skills/ambition-design/SKILL.md) | 按委托交付隔离原型、打磨过的成品或实测过的交互 |

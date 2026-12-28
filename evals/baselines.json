@@ -18,7 +18,8 @@
       "ambition-audit-ui",
       "ambition-baseline",
       "ambition-model",
-      "ambition-learn"
+      "ambition-learn",
+      "ambition-swarm"
     ],
     "ambition/references/rebuild.md": [
       "ambition-deliver",
@@ -62,6 +63,8 @@
         "model-boundary",
         "learn",
         "learn-correction",
+        "swarm",
+        "swarm-race",
         "terse-fix",
         "paraphrase-fix",
         "constraint-flip"
@@ -169,6 +172,13 @@
     "ambition-setup": {
       "cases": [
         "setup"
+      ],
+      "drawing": false
+    },
+    "ambition-swarm": {
+      "cases": [
+        "swarm",
+        "swarm-race"
       ],
       "drawing": false
     },

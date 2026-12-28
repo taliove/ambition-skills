@@ -74,6 +74,10 @@ Find `ambition-` plus the owner in the third column via the [router's links](../
 | P43 | Level audit | learn | Estimate the level per domain from evidence with confidence; ask at most one self-audit question. |
 | P44 | Vocabulary ledger | learn | Record term, source, status and evidence; separate demonstrated from inferred. |
 | P45 | Learning report | learn | Give the curve, inflection points, ledger and next three words, each linked to an event. |
+| A24 | Parallel swarm | swarm | Execute a bounded fan-out on one goal: declare the shape and selection rule, give each worker an exclusive scope, and return one evidence-backed report. |
+| P46 | Swarm frame | swarm | Fix the done predicate, shape (partition, race, gauntlet, exploration), worker count, budget and selection rule before spawning. |
+| P47 | Swarm drain | swarm | Give each worker a standalone brief with exact scope, verification method and report contract; check each result for evidence, SHAs and method. |
+| P48 | Swarm report | swarm | Deduplicate, attribute and rank findings; gaps and dropouts never count as passes; return one consolidated report. |
 
 ## Named workflows
 
@@ -95,6 +99,9 @@ See the [seven-step rebuild](rebuild.md) for P25–P31. Choose one current owner
 - Set the ambition dial: P36 A20
 - Learn a domain: P43 P44 P45
 - Learn from a task: A23 P44
+- Fan out a swarm: A24 P46 P47 P48 P14
+- Race candidates: A24 P46 P47 P21 P48
+- Independent verification swarm: A24 P47 P48 P12 P14
 - Start a project: P03 P20 P24 P04 P11 P14
 - Reduce costs: P06 P18 P11 P21 P14
 - Refactor a legacy system: P20 P02 P05 P04 P11 P32 P12 P14

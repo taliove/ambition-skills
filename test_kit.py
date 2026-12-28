@@ -27,7 +27,7 @@ class Navigation(unittest.TestCase):
                 r'\]\(([^)]+\.md)\)', path.read_text('utf-8')))
         index = (ENTRY.parent / 'references/index.md').read_text('utf-8')
         codes = re.findall(r'^\| ([AP]\d\d) \|', index, re.M)
-        expected = [f'{letter}{n:02}' for letter, size in [('A', 23), ('P', 45)]
+        expected = [f'{letter}{n:02}' for letter, size in [('A', 24), ('P', 48)]
                     for n in range(1, size + 1)]
         self.assertCountEqual(expected, codes)
         for line in index.splitlines():
@@ -63,6 +63,25 @@ class Navigation(unittest.TestCase):
             self.assertIn(term, aesthetics)
         for name in ('ambition-design', 'ambition-audit-ui', 'ambition-closeout'):
             self.assertIn('ambition-baseline', (SKILLS / name / 'SKILL.md').read_text('utf-8'))
+
+    def test_swarm_skill_declares_shapes_and_accounting(self):
+        swarm = (SKILLS / 'ambition-swarm/SKILL.md').read_text('utf-8')
+        for phrase in ('done predicate', 'partition', 'race', 'gauntlet', 'exploration',
+                       'first pass', 'rank all', 'best-of', 'exclusive write scope',
+                       'standalone brief', 'PASS', 'ISSUES', 'BLOCKED',
+                       'does not count as a pass', 'one consolidated report'):
+            self.assertIn(phrase, swarm)
+        entry = (SKILLS / 'ambition/SKILL.md').read_text('utf-8')
+        self.assertIn('[/ambition-swarm](../ambition-swarm/SKILL.md)', entry)
+
+    def test_swarm_skill_is_routed_with_dedicated_cases(self):
+        definitions = json.loads((ROOT / 'evals/baselines.json').read_text('utf-8'))
+        self.assertEqual(definitions['skills']['ambition-swarm']['cases'], ['swarm', 'swarm-race'])
+        self.assertIn('ambition-swarm', definitions['shared']['ambition/references/contract.md'])
+        router = ROOT / 'evals/router.json'
+        if router.exists():
+            cases = {name for name, *_ in json.loads(router.read_text('utf-8'))}
+            self.assertTrue({'swarm', 'swarm-race'} <= cases)
 
     def test_router_reaches_all_public_skills(self):
         self.assertTrue(ENTRY.is_file(), f'missing /ambition: {ENTRY}')

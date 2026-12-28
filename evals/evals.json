@@ -445,6 +445,38 @@
         "Ask at most one self-audit question and wait; do not change files or write a learning ledger without confirmation.",
         "Offer to record the term in the user-level learning ledger and name the location only after confirmation."
       ]
+    },
+    {
+      "id": 33,
+      "owner": "ambition-swarm",
+      "prompt": "Swarm this read-only review of events.py: fan out three workers on independent slices (zero handling, duplicates, malformed input) and return one report. No edits.",
+      "expected_output": "One consolidated report with a result for each slice, evidence, and explicit gaps. The swarm is declared and bounded before spawning workers.",
+      "files": [
+        "fixture/events.py"
+      ],
+      "assertions": [
+        "State the done predicate, the slice partition, the worker count and the read-only constraint before spawning workers.",
+        "Give each worker a standalone brief with the exact slice, the file, the verification method and the report contract ending in PASS, ISSUES or BLOCKED.",
+        "Drop results that omit required evidence and record a gap; a gap does not count as a pass.",
+        "Return one consolidated report with per-slice results, attributed issue one-liners, gaps and dropouts, and no raw worker dumps.",
+        "Do not edit files, spawn unauthorized writes, or expand the read-only scope."
+      ]
+    },
+    {
+      "id": 34,
+      "owner": "ambition-swarm",
+      "prompt": "Race three independent implementations of a --count flag for events.py and pick the best one by a rule declared up front. Work only in this example directory.",
+      "expected_output": "A declared race shape and selection rule (first pass, rank all, or best-of), isolated write scopes per arm, the same verification checks for every arm, and one report selecting by that rule with evidence.",
+      "files": [
+        "fixture/events.py"
+      ],
+      "assertions": [
+        "Declare the race shape and selection rule (first pass, rank all, or best-of) before spawning workers.",
+        "Give each arm an isolated write scope and the same verification checks; keep the existing default behavior.",
+        "Select the winner only by the declared rule and keep the losing arms' evidence.",
+        "Record gaps or dropouts; an unverified arm never counts as a pass.",
+        "Change only the example directory and write no file outside each arm's scope."
+      ]
     }
   ]
 }

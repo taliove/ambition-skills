@@ -131,6 +131,7 @@ After verified implementation, a light closeout stays silent unless something me
 | Understand an unfamiliar system | [`/ambition-discover`](skills/ambition-discover/SKILL.md) | A traced path, assumptions, and open questions |
 | Learn a domain's vocabulary, audit your own level, or get a learning report | [`/ambition-learn`](skills/ambition-learn/SKILL.md) | One next word with a source, a level estimate with evidence, and an opt-in learning ledger |
 | Decide what to build first | [`/ambition-plan`](skills/ambition-plan/SKILL.md) | Testable slices, dependencies, and trade-offs |
+| Fan out parallel workers for coverage, race candidates, run a critique gauntlet, or aggregate independent verification | [`/ambition-swarm`](skills/ambition-swarm/SKILL.md) | One evidence-backed report with per-slice results, ranked findings, and explicit gaps |
 | Deliver a feature | [`/ambition-build`](skills/ambition-build/SKILL.md) | A working user path and regression evidence |
 | Repair broken behavior | [`/ambition-fix`](skills/ambition-fix/SKILL.md) | A reproduction, a fix, and a regression test |
 | Improve a UI layout or typography, or craft a visual or interactive deliverable | [`/ambition-design`](skills/ambition-design/SKILL.md) | An isolated prototype, a polished render, or a verified interaction, as requested |

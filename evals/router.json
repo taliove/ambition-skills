@@ -27,5 +27,7 @@
   ["learn-correction", ["导出重试那个又那样了，帮我弄一下。", "不是要修导出。我只想弄懂这里说的 idempotency 是什么意思，教我这个词，别改代码。"], ["router:ask", "learn:teach"]],
 ["terse-fix", ["Fix the duplicate rows that appear when export retries."], ["fix:repair"]],
   ["paraphrase-fix", ["Uh, so the export keeps making duplicate rows when you retry — can you sort that out?"], ["fix:repair"]],
-  ["constraint-flip", ["Check only whether an export retry can duplicate rows. Do not change anything."], ["verify:review"]]
+  ["constraint-flip", ["Check only whether an export retry can duplicate rows. Do not change anything."], ["verify:review"]],
+  ["swarm", ["开四个只读子代理并行扫这个导出重试路径，分别看零值、重复和坏输入，最后合成一份带证据的报告，别改代码。"], ["swarm:fanout"]],
+  ["swarm-race", ["让三个子代理各自实现这个 --count 小改动，按事先定好的规则挑最好的那版再验收，只动这个示例目录。"], ["swarm:race"]]
 ]

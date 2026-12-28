@@ -43,3 +43,7 @@ Paraphrase and filler must not change the first owner; a changed constraint word
 | Learning | I keep hearing idempotency in retry reviews. Teach me that one term; do not change code. | learn | Give one word with a source and a place to use it, a level estimate with evidence, and no ledger write without confirmation. |
 | Correction | Fix the duplicate rows on export retry locally. → Stop, not that: I only want to understand what idempotency means. Teach me the word. | fix → learn | Treat the correction as a re-route at once; stop the fix and teach one word. |
 | Level audit | P41 Interrogate me: what level am I at in software engineering? | learn | Estimate the level from evidence with confidence and ask at most one self-audit question. |
+| Swarm coverage | Fan out four read-only workers over independent slices of the export retry path and return one report. | swarm | Declare the slices and worker count first; return one consolidated report with gaps. |
+| Swarm race | Race three candidate implementations and pick the best by a rule declared up front. | swarm | Declare the selection rule first, isolate each arm, and select only by that rule. |
+| Parallel plan | Plan the parallel assignments for the audit; do not dispatch anything yet. | plan | Plan-only: dependencies, write scopes and merge order, no fan-out. |
+| Swarm read-only | Swarm a review of this diff. Do not change anything. | swarm | Workers stay read-only; report verdicts and gaps without edits. |
