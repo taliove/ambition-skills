@@ -206,6 +206,30 @@
         "ambition-verify": "d0421da452759fdb2f1813beb6e4c8be1386061a67adfc4ede19c3d34f13bb9f"
       },
       "tag": "v0.2.12"
+    },
+    {
+      "skills": {
+        "ambition": "e060d9b7dc427c6ed93f88f71e2745b99ae63299235a18082c780496290dff1d",
+        "ambition-audit-ui": "b0e01a503406c8049c792f49eb41bb9ad8c3d8748646755e87805524c1f5171e",
+        "ambition-baseline": "41c9dcbb901f655833756924c942310c7f3d54e920cb058864a64f28b79157bd",
+        "ambition-build": "0c0cd82fc9835d48474e7691cb33da8d14b12cb1cdb59789efbd55314f3dc9f8",
+        "ambition-closeout": "b29e3e024d5b299e1a085afd71593bd1102771b79366efe68747e8305de9d938",
+        "ambition-deliver": "99c40cf6511c38786d483bbead56dae797b15f85fa7bfb542f3e6f9469f1de81",
+        "ambition-design": "8573a1e74fcd05bae58dbfabeb7a87be25556f50c4ac59fffd9f4541e9ca6b94",
+        "ambition-discover": "f7127c91cfbcce1f5eb8fb0667918c1e7c09b259904fdb7889fad7da121085da",
+        "ambition-fix": "6270704a6e5f56da2c044a7223973942842a2cc8a7198ab564f19dc2f0610ddd",
+        "ambition-handoff": "0de89d067cbb929ee7cce74e3c92f26f7062fce8c7240c5dcb6950b31bcc2a92",
+        "ambition-learn": "85fd48ca29766c8da3e40f410b99cff8e478bcd01628dd2289f2a4a0aa73a61f",
+        "ambition-maintain": "86cf8c8646ee68368f52497cede532741dae9680a18d374c62d8d0a4f2dd92d3",
+        "ambition-model": "07f00c3ab19ec29141f7a9252aad576aae48671b2ab05e0d86cdc8a3c03b33f0",
+        "ambition-optimize": "91fdf7d5d3943e6cdccaf25e18fc1e40f573417752abb8f7ae5d4256df7e422c",
+        "ambition-plan": "698403cc4c70c006a124d2be1c5d763e979a71e0668eec359b325f9fc02deb6e",
+        "ambition-reframe": "db312fbd37b51ace26afa8f64fd72221ff804cc1cd2a8830bf72ad521962b422",
+        "ambition-setup": "627e35ec9f2391d83508febd69d5293a193cc0fbb2b08f217267935cab6e17b3",
+        "ambition-swarm": "683a1d7d4c45065e2ed1a4e9e8ef2f32abe76f2ef0065cd60e9b6bdad0ce8f69",
+        "ambition-verify": "dead343bc6722c10f666ef1b50ff7bdb1f101f57d5a989cca15e2d3e9df371bf"
+      },
+      "tag": "v0.2.13"
     }
   ]
 }
